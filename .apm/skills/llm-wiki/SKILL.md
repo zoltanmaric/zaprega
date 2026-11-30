@@ -7,11 +7,11 @@ description: Recall project knowledge and automatically record durable, evidence
 
 ## Obsidian vault
 
-Keep the project wiki in a top-level folder named `<repo-name>-wiki`. Use
+Keep the primary project wiki in a top-level folder named `<repo-name>-wiki`. Use
 the repository name across clones and worktrees. Open that folder as an
-Obsidian vault so the vault switcher identifies the project. When adopting
-an existing wiki, move its notes together and update references to the old
-folder so the project retains one index and history.
+Obsidian vault so the vault switcher identifies the project. A repository can also have component wikis. Follow the owning component’s
+routing instructions and use its index and log for its findings. Preserve
+each wiki’s location and history when adopting the shared workflow.
 
 In chat, give one link to the note in the checkout you are citing. For the
 primary checkout’s vault, use an [Obsidian open URI](https://help.obsidian.md/uri)
@@ -41,6 +41,10 @@ idea for investigation, label it as a proposal or untested hypothesis.
 If the wiki is new, create a topic page, link it from
 the vault’s `index.md`, and start `log.md` with the dated change in understanding.
 Leave the wiki alone when the work adds no knowledge.
+
+When reading a source produces durable knowledge, create or update its digest.
+Record what you actually read, the evidence and its limits. Link the digest
+from the topic that uses the finding. A passing citation alone needs no digest.
 
 Cite the source near the claim with its revision, date or relevant section.
 State what you inspected and any access limits. Distinguish the source's
