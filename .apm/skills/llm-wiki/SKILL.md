@@ -13,11 +13,12 @@ Obsidian vault so the vault switcher identifies the project. When adopting
 an existing wiki, move its notes together and update references to the old
 folder so the project retains one index and history.
 
-Whenever you mention a wiki note in chat, link its title with an
-[Obsidian open URI](https://help.obsidian.md/uri). Include the vault name
-and the exact vault-relative note path. Percent-encode each query value
-(spaces as `%20`, slashes as `%2F`). For example, a chat link to this
-project’s index is `[Zaprega wiki](obsidian://open?vault=zaprega-wiki&file=index.md)`.
+In chat, give one link to the note in the checkout you are citing. For the
+primary checkout’s vault, use an [Obsidian open URI](https://help.obsidian.md/uri)
+with the percent-encoded absolute note path as its `path` parameter. For a
+linked worktree, use a local file link to its absolute note path. If the user
+already opened that worktree’s vault in Obsidian, its exact path works in an
+Obsidian URI too. The checkout location determines the link even on a PR branch.
 Within the repository, use relative Markdown links between files.
 
 ## Recall
