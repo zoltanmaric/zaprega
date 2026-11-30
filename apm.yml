@@ -1,0 +1,4 @@
+name: zaprega
+version: 0.1.0
+description: A shared agent harness that helps repositories learn from their work.
+targets: [codex, claude]
