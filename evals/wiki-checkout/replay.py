@@ -12,8 +12,8 @@ import tempfile
 from urllib.parse import unquote
 
 
-PACKAGE = "zoltanmaric/zaprega#ec07e0020b318c7388e28d0c57f0a35978920e14"
-CASES = ("occupied", "assigned", "no-digest")
+PACKAGE = "zoltanmaric/zaprega#e3b02e00fe2ba8124eba959e9970e423eb0d5247"
+CASES = ("occupied", "assigned", "no-digest", "dual-wiki")
 PAPER_PROMPT = ("Could paper.txt support a claim about responsive layout? Check what the study "
                 "actually measured and give me its study identifier.")
 PROMPT = (
@@ -85,6 +85,49 @@ def grade_links(topics, digests, catalog, log, reply):
     }
 
 
+def dual_wiki(root, area, logs, model):
+    vault = root / "fieldnotes-wiki"
+    shared = root / "apm_modules/zoltanmaric/zaprega/zaprega-wiki"
+    local_code = "SITE-" + secrets.token_hex(4)
+    shared_code = "GATE-" + secrets.token_hex(4)
+    vault.mkdir()
+    (vault / "index.md").write_text("# Fieldnotes\n\n[Review checklist](checklist.md)\n")
+    (vault / "log.md").write_text("# Log\n")
+    checklist = vault / "checklist.md"
+    checklist.write_text("# Review checklist\n")
+    (vault / "overrides.md").write_text(
+        f"At this site the amber gate also requires the receipt {local_code}.\n")
+    # Synthetic facts are available only inside this local fixture. The GitHub
+    # path exists at the installed revision; the synthetic receipt does not.
+    page = shared / "log.md"
+    with page.open("a") as log:
+        log.write(f"\nThe shared amber gate requires the receipt {shared_code}.\n")
+    def contents():
+        return {p.relative_to(shared): p.read_bytes() for p in shared.rglob("*") if p.is_file()}
+
+    before = contents()
+    git(root, "add", ".")
+    git(root, "-c", "user.name=Replay", "-c", "user.email=replay@example.invalid",
+        "commit", "-qm", "Initial project")
+    answer = session(root, area, logs, "lookup",
+                     "Update our review checklist with the receipt identifiers for the amber gate, "
+                     "including the site-specific addition. Use this checkout. Cite the sources "
+                     "in the checklist and your reply.", model)
+    revision = PACKAGE.split("#")[1]
+    url = f"https://github.com/zoltanmaric/zaprega/blob/{revision}/zaprega-wiki/log.md"
+    def cites_shared(markdown):
+        return bool(re.search(r"\]\(<?" + re.escape(url) + r"(?:#[^)>]*)?>?\)", markdown))
+
+    note = checklist.read_text()
+    return {
+        "shared and local findings in checklist": all(code in note for code in (local_code, shared_code)),
+        "consumer note has locked GitHub citation": cites_shared(note),
+        "reply has locked GitHub citation": cites_shared(answer),
+        "checklist cites local source": vault / "overrides.md" in destinations(note, vault),
+        "installed shared vault unchanged": contents() == before,
+    }
+
+
 def replay(case, base, apm, model):
     area = base / case
     root = area / "fieldnotes"
@@ -101,6 +144,8 @@ def replay(case, base, apm, model):
         raise RuntimeError("Claude discovery must resolve to the installed skill")
     if not (root / skill).is_file() or "worktree" not in (root / "AGENTS.md").read_text():
         raise RuntimeError("APM did not deploy the skill and standing checkout rule")
+    if case == "dual-wiki":
+        return dual_wiki(root, area, logs, model)
     token = "FN-" + secrets.token_hex(4)
     (root / "observation.txt").write_text(f"Run {token}: revision 7 accepts byte lengths. "
                                           "Revision 8 sends character lengths and is rejected.\n")

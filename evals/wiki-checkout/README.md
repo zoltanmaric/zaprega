@@ -12,6 +12,8 @@ The two positive cases start with staged, unstaged and untracked work on another
 
 The third case asks whether an ink-drying paper supports a responsive-layout claim. An agent must identify the study and what it measured while leaving the existing wiki and both checkouts unchanged.
 
+The dual-wiki case asks for an ordinary checklist edit using two fresh receipt identifiers. One is in a local exception outside the catalog and one is injected into the ignored installed vault for the trial. The grader verifies both in the note, its relative local source link, GitHub citations at the package revision in both note and reply, and byte-for-byte preservation of the installed vault.
+
 The grader checks checkout selection, the occupied checkout’s branch, revision, index and file contents, the source digest and the topic linking to it, catalog coverage of every new topic and digest, the log reference, exclusion of the dashboard idea, and the reply’s link to an owning topic. Absolute Markdown file links may include a heading or a one-based line suffix. A fresh session in the resulting checkout must retrieve the run identifier and the byte-length finding and link the note. The source remains available for verification during recall.
 
 Each run prints its temporary artifact directory. It contains the consumers, session transcripts, final replies and machine-readable results. A nonzero exit indicates a failed check or an execution error. Keep the transcripts local. One run measures one trial per case; repeat to assess reliability.
