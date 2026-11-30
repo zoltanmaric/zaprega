@@ -8,9 +8,11 @@ Start from a request the service must answer. Publish the artifacts it needs wit
 
 ## Can someone explain one result?
 
-Trace an output back through the steps that produced it. Record the input revisions each step actually read, its effective settings, the code or tool version, and the output revision. If two runs read the same inputs with different settings, each result should lead back to its own run. A lineage record explains what ran. To claim that a workflow can skip a repeated computation, also test which changes invalidate the saved output.
+Trace an output back through the steps that produced it. Record the input revisions each step actually read, its effective settings, the code revision, the runtime and dependency versions, and the output revision. If two runs read the same inputs with different settings, each result should lead back to its own run. A lineage record explains what ran. To claim that a workflow can skip a repeated computation, also test which changes invalidate the saved output.
 
 ## What did validation establish?
+
+Before testing a candidate, decide which data, predictive quality and serving checks must pass for promotion. Set their acceptance criteria and withhold the release if a required check fails or lacks evidence.
 
 Check the data where preparation hands it to the reader. Validate values as well as field types. For related tables, check that references resolve and that expected records are present. Define what an absent observation means before aggregating it. For example, an average of recorded values and an average that fills missing values with zero answer different questions.
 
