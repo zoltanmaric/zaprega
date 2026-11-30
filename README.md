@@ -34,6 +34,14 @@ belong in the [Zaprega wiki](zaprega-wiki/index.md). In Obsidian, choose **Open 
 
 In consumers, the skill reads the local vault and the copy of the Zaprega wiki in the installed APM dependency. It searches both locally and cites a shared page on GitHub at the locked revision. In a new worktree or after switching branches, check the installed Zaprega `.apm-pin` against that checkout’s lockfile. Restore a missing or stale dependency with `apm install --frozen` from its Git root, then verify the revisions match before using shared evidence. Consumer indexes need no additional entries to enable this lookup.
 
-The [pull-request skill](.apm/skills/pull-request/SKILL.md) covers single PRs and native GitHub stacks. APM deploys its review, design and cleanup skills alongside it. The large-change coverage helper reads the consumer’s PR template at the reviewed commit, with a bundled fallback. When adopting the package in a repository with same-named local skills, compare the local policies and scripts before transferring ownership of those paths; verify installation in a disposable copy first.
+The [pull-request skill](.apm/skills/pull-request/SKILL.md) covers single PRs and native GitHub stacks. APM deploys its review, design and cleanup skills alongside it. The coverage helper reads the committed default Markdown PR template from the root, `docs/` or `.github/`. If none exists, it uses the bundled template. When reviewing a PR created from a selected named template, check its additional requirements against the PR body separately.
+
+To use Zaprega’s template in GitHub, create `.github/` if needed and run:
+
+```sh
+cp .agents/skills/pull-request/references/pull_request_template.md .github/pull_request_template.md
+```
+
+Commit the copy, refresh it after package updates, and compare the two files with `diff -u` in CI. When adopting the package in a repository with same-named local skills, compare the local policies and scripts before transferring ownership of those paths; verify installation in a disposable copy first.
 
 Run the [wiki checkout replay](evals/wiki-checkout/README.md) to exercise automatic recording and recall in a consumer with concurrent work.
