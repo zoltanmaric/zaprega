@@ -29,8 +29,9 @@ against the original sources when the answer depends on their accuracy or date.
 
 ## Record
 
-Apply the checkout ownership rule before writing, including when the only
-change is an automatic wiki update.
+For a question about a project result, finish with the wiki citation. If
+the raw source is the only place that records the result, ingest it first.
+Apply the checkout ownership rule before writing.
 
 Before finishing work that establishes or corrects a durable fact, lesson or
 settled decision, update its owning page without waiting for a request.
