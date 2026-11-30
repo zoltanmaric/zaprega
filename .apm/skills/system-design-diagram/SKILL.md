@@ -42,7 +42,7 @@ Update the affected parent and component diagrams in the implementation PR that
 changes their boundaries or data paths. Describe that revision's implemented
 system. Keep proposed dataflows in their spec until implemented.
 
-Use the [Mermaid skill](../mermaid/SKILL.md) for GitHub Markdown. Render the first working slice early,
+Use the Mermaid skill (`.agents/skills/mermaid/SKILL.md`) for GitHub Markdown. Render the first working slice early,
 then inspect it at README width. Shorten labels, combine internal steps or change
 layout when readers must zoom to follow the main paths. Check arrows against the
 implementation.

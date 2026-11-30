@@ -7,8 +7,8 @@ description: Prepares, reviews, publishes and restacks pull requests; assesses m
 
 Use this workflow for standalone PRs and native GitHub stacks, including read-only reviews.
 Resolve the base and repository from the checkout. For access failures, use the
-[GitHub CLI troubleshooting skill](../gh/SKILL.md). Before delegating an independent
-review, follow the [model-selection skill](../model-selection/SKILL.md) and the
+GitHub CLI troubleshooting skill (`.agents/skills/gh/SKILL.md`). Before delegating an independent
+review, follow the model-selection skill (`.agents/skills/model-selection/SKILL.md`) and the
 available host permissions.
 
 ## The principle
@@ -40,7 +40,7 @@ immediate base. Use the checkout-specific record it creates. It lists the skill 
 hierarchy. Assess the PR packet against those questions. Map each material decision to the
 artifacts the applicable rules govern before considering earlier verdicts.
 
-Assign unsupported questions to fresh [implementation reviewers](../spec/SKILL.md#engineering-handoff)
+Assign unsupported questions to fresh implementation reviewers (`.agents/skills/spec/SKILL.md`, engineering handoff)
 by review obligation. Give each a distinct scope and the relevant artifacts.
 For each question, inspect the least convincing instance, then follow it through
 the next consumer. Quote or locate the actual evidence at both ends. A rule
@@ -81,7 +81,7 @@ Give the user the architectural verdict and remaining compromises alongside the 
 
 Check whether raw external representations escape their boundary, or internal callers unnecessarily serialize and reconstruct domain objects.
 
-Run [Reaper discovery](../reaper/SKILL.md#discover) for what the PR makes unnecessary,
+Run Reaper discovery (`.agents/skills/reaper/SKILL.md`, discover) for what the PR makes unnecessary,
 including affected material outside its diff. Choose how to handle candidates within
 the review's authorization: report findings, implement cleanup in the current PR, or
 offer a separate stacked PR using the fission tests. Apply Reaper's execution and
