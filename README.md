@@ -34,4 +34,6 @@ belong in the [Zaprega wiki](zaprega-wiki/index.md). In Obsidian, choose **Open 
 
 In consumers, the skill reads the local vault and the copy of the Zaprega wiki in the installed APM dependency. It searches both locally and cites a shared page on GitHub at the locked revision. In a new worktree or after switching branches, check the installed Zaprega `.apm-pin` against that checkout’s lockfile. Restore a missing or stale dependency with `apm install --frozen` from its Git root, then verify the revisions match before using shared evidence. Consumer indexes need no additional entries to enable this lookup.
 
+The [pull-request skill](.apm/skills/pull-request/SKILL.md) covers single PRs and native GitHub stacks. APM deploys its review, design and cleanup skills alongside it. The large-change coverage helper reads the consumer’s PR template at the reviewed commit, with a bundled fallback. When adopting the package in a repository with same-named local skills, compare the local policies and scripts before transferring ownership of those paths; verify installation in a disposable copy first.
+
 Run the [wiki checkout replay](evals/wiki-checkout/README.md) to exercise automatic recording and recall in a consumer with concurrent work.
