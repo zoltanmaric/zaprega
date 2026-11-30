@@ -30,18 +30,23 @@ checkout's Git root. When looking up a topic, search both directories locally.
 Explicitly include the ignored dependency, for example with
 `rg --no-ignore -n -e 'search term' -- <owning-vault> apm_modules/zoltanmaric/zaprega/zaprega-wiki`.
 Read the matching pages and distinguish shared guidance from local decisions
-or exceptions. In Zaprega itself read its own vault once. If the dependency
-is missing, use available local evidence and identify the missing shared
-source when it matters to the answer.
+or exceptions. In Zaprega itself read its own vault once. A new linked worktree does not inherit the ignored dependency directory.
+When shared evidence is needed and the checkout has a Zaprega lock entry,
+restore it from that checkout's Git root with `apm install --frozen` if
+installation is available and writes there are authorized. For a read-only
+task or failed install, identify the missing shared evidence and use what
+is available locally. Another worktree may have a different locked revision.
 
 In a consumer note or chat reply, cite a shared page using
 `https://github.com/zoltanmaric/zaprega/blob/<resolved_commit>/zaprega-wiki/<page>`
 with the Zaprega dependency’s revision from this checkout's `apm.lock.yaml`.
-Keep consumer-note citations in chat checkout-specific as described above.
+For each local source cited alongside a shared one, use a relative link inside
+a consumer note and a checkout-specific link in the reply: an Obsidian
+`open?path=` URI for the primary vault or an absolute file link in a linked
+worktree (an explicitly opened worktree vault can also use its Obsidian URI).
 Treat the installed shared vault as read-only. A shared finding belongs in
 a Zaprega change, and a consumer exception belongs in its owning local vault.
- Verify claims
-against the original sources when the answer depends on their accuracy or date.
+Verify claims against the original sources when the answer depends on their accuracy or date.
 
 ## Record
 
