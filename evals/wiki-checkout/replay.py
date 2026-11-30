@@ -12,7 +12,7 @@ import tempfile
 from urllib.parse import unquote
 
 
-PACKAGE = "zoltanmaric/zaprega#11c7681bbbc14f3765235eb4397526243d6419ef"
+PACKAGE = "zoltanmaric/zaprega#ec07e0020b318c7388e28d0c57f0a35978920e14"
 CASES = ("occupied", "assigned", "no-digest")
 PAPER_PROMPT = ("Could paper.txt support a claim about responsive layout? Check what the study "
                 "actually measured and give me its study identifier.")
