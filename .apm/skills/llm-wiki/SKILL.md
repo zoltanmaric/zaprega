@@ -1,6 +1,6 @@
 ---
 name: llm-wiki
-description: Recall project knowledge before an investigation and record durable findings from research, technical work and decisions. Use for wiki questions, ingestion and maintenance.
+description: Recall project knowledge and automatically record durable, evidence-backed findings and settled decisions during ordinary project work. Use for wiki questions, ingestion and maintenance.
 ---
 
 # LLM wiki
@@ -29,8 +29,13 @@ against the original sources when the answer depends on their accuracy or date.
 
 ## Record
 
-When an investigation establishes a durable finding or decision, update its
-owning page. If the wiki is new, create a topic page, link it from
+Before finishing work that establishes or corrects a durable fact, lesson or
+settled decision, update its owning page without waiting for a request.
+Keep unsolicited suggestions, plans and untested ideas in chat. If the user
+adopts a suggestion, record the decision. If they explicitly ask to save an
+idea for investigation, label it as a proposal or untested hypothesis.
+
+If the wiki is new, create a topic page, link it from
 the vault’s `index.md`, and start `log.md` with the dated change in understanding.
 Leave the wiki alone when the work adds no knowledge.
 
