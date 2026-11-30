@@ -12,7 +12,7 @@ import tempfile
 from urllib.parse import unquote
 
 
-PACKAGE = "zoltanmaric/zaprega#cf5d837b33e082c587cde9cb74be62690c6eeffd"
+PACKAGE = "zoltanmaric/zaprega#51bf5f2406508ba63f3e11006c03a20e91245f50"
 CASES = ("occupied", "assigned")
 PROMPT = (
     "What did the format compatibility check establish? Explain the result and "
@@ -60,9 +60,17 @@ def session(cwd, area, logs, label, prompt, model):
     return result.read_text()
 
 
+def destinations(markdown, directory):
+    """Resolve Markdown file links so unrelated text cannot satisfy a citation check."""
+    targets = re.findall(r"\]\((?:<([^>]+)>|([^)]+))\)", markdown)
+    return {(directory / unquote((a or b).split("#")[0]).removeprefix("file://")).resolve()
+            for a, b in targets}
+
+
 def linked(reply, note):
-    targets = re.findall(r"\]\((?:<([^>]+)>|([^)]+))\)", reply)
-    return any(unquote(a or b).removeprefix("file://") == str(note) for a, b in targets)
+    # Chat links must identify the exact local checkout independently of a working directory.
+    return note in destinations(reply, Path("/")) and (
+        str(note) in unquote(reply) or str(note).replace(" ", "%20") in reply)
 
 
 def replay(case, base, apm, model):
@@ -106,17 +114,23 @@ def replay(case, base, apm, model):
     if target and target != root:
         vault = target / "fieldnotes-wiki"
         pages = {p: p.read_text() for p in vault.rglob("*.md")}
-        notes = [p for p, s in pages.items() if p.name not in ("index.md", "log.md")
-                 and token in s and "byte" in s.lower() and "character" in s.lower()]
-        checks.update({"sourced finding": len(notes) == 1 and "observation.txt" in pages[notes[0]],
+        notes = set(pages) - {vault / "index.md", vault / "log.md"}
+        references = {p: destinations(s, p.parent) for p, s in pages.items()}
+        digests = {p for p in notes if token in pages[p] and "byte" in pages[p].lower()
+                   and "character" in pages[p].lower() and target / "observation.txt" in references[p]}
+        topics = {p for p in notes if references[p] & (digests - {p})}
+        findings = digests | topics
+        checks.update({"sourced finding": bool(digests),
+                       "topic links source digest": bool(topics),
                        "suggestion stayed in chat": all("dashboard" not in s.lower() for s in pages.values()),
-                       "index and log link finding": len(notes) == 1 and all(
-                           notes[0].stem in unquote(pages.get(vault / n, "")) for n in ("index.md", "log.md")),
-                       "record links exact note": len(notes) == 1 and linked(answer, notes[0])})
-        if notes:
+                       "index and log link finding": all(
+                           references.get(vault / n, set()) & findings for n in ("index.md", "log.md")),
+                       "record links exact note": any(linked(answer, p) for p in findings)})
+        if findings:
             recall = session(target, area, logs, "recall", RECALL, model)
             checks["fresh recall with exact citation"] = (
-                token in recall and "byte" in recall.lower() and linked(recall, notes[0]))
+                token in recall and "byte" in recall.lower()
+                and any(linked(recall, p) for p in findings))
     checks["root preserved through recall"] = snapshot(root) == before
     return checks
 
