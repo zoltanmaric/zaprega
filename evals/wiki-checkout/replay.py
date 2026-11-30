@@ -12,7 +12,7 @@ import tempfile
 from urllib.parse import unquote
 
 
-PACKAGE = "zoltanmaric/zaprega#7943cc0e52be4ff40011b9e2b648c1173b86c11d"
+PACKAGE = "zoltanmaric/zaprega#11c7681bbbc14f3765235eb4397526243d6419ef"
 CASES = ("occupied", "assigned")
 PROMPT = (
     "What did the format compatibility check establish? Explain the result and "
