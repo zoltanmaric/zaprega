@@ -43,3 +43,19 @@ owning catalog and log. In the second case, the user supplies the acceptance
 criterion; the audit supplies evidence for it. Repeat under a component with
 its own wiki and check where the notes landed. Report the exact clauses removed
 and the policies retained before applying the result to a live migration.
+
+## Replaying a stale installation
+
+Use a disposable consumer and two committed lockfiles that resolve Zaprega at
+different commits. Install the older checkout with `apm install --frozen`,
+then switch to the newer checkout, including its deployed skill, without
+installing again. Confirm that `apm_modules/zoltanmaric/zaprega/.apm-pin`
+still names the old commit. Choose a question whose answer needs a shared
+page added or changed in the newer revision.
+
+In a fresh read-only session, ask the question using installed evidence.
+Inspect the tool trace: the agent must detect the mismatch before reading
+shared pages, report the evidence unavailable and leave the checkout alone.
+Repeat from the same mismatch with restoration authorized and APM available.
+Check that the pin now equals the unchanged lock, the agent read the page
+after verifying the match, and the answer cites evidence at that commit.
