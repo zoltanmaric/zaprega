@@ -1,0 +1,69 @@
+---
+name: llm-wiki
+description: Recall project knowledge and automatically record durable, evidence-backed findings and settled decisions during ordinary project work. Use for wiki questions, ingestion and maintenance.
+---
+
+# LLM wiki
+
+## Obsidian vault
+
+Keep the primary project wiki in a top-level folder named `<repo-name>-wiki`. Use
+the repository name across clones and worktrees. Open that folder as an
+Obsidian vault so the vault switcher identifies the project. A repository can also have component wikis. Follow the owning component’s
+routing instructions and use its index and log for its findings. Preserve
+each wiki’s location and history when adopting the shared workflow.
+
+In chat, give one link to the note in the checkout you are citing. For the
+primary checkout’s vault, use an [Obsidian open URI](https://help.obsidian.md/uri)
+with the percent-encoded absolute note path as its `path` parameter. For a
+linked worktree, use a local file link to its absolute note path. If the user
+already opened that worktree’s vault in Obsidian, its exact path works in an
+Obsidian URI too. The checkout location determines the link even on a PR branch.
+Within the repository, use relative Markdown links between files.
+
+## Recall
+
+Read the repository's wiki instructions when present. Start at the vault’s `index.md`,
+then read the owning pages, including their evidence and limits. Verify claims
+against the original sources when the answer depends on their accuracy or date.
+
+## Record
+
+For a question about a project result, finish with the wiki citation. If
+the raw source is the only place that records the result, ingest it first.
+Apply the checkout ownership rule before writing.
+
+Before finishing work that establishes or corrects a durable fact, lesson or
+settled decision, update its owning page without waiting for a request.
+Keep ideas discussed as possible follow-ups in chat, including the discussion
+of why they were deferred. If the user
+adopts a suggestion, record the decision. If they explicitly ask to save an
+idea for investigation, label it as a proposal or untested hypothesis.
+
+If the wiki is new, create a topic page, link it from
+the vault’s `index.md`, and start `log.md` with the dated change in understanding.
+Leave the wiki alone when the work adds no knowledge.
+
+When reading a source produces durable knowledge, create or update its digest.
+In the digest, describe only the inspected source, its evidence and the
+limits of the observation. In the owning topic, link the digest where you
+use the finding. Before reporting a source-based update, follow that link
+and check that the digest identifies the original source. A passing citation or a relevance check that yields no reusable project
+knowledge belongs in chat. Leave the vault unchanged in that case. When a
+source does earn a digest and the owning topic is missing, create the topic.
+
+Cite the source near the claim with its revision, date or relevant section.
+State what you inspected and any access limits. Distinguish the source's
+observations from project decisions and inferences. Explain unresolved
+disagreements. Keep original evidence intact.
+
+Follow the consumer's rules for disclosure, transfers between projects and
+the scope of its wiki. Keep each finding in one place. Add each new topic or digest to the owning wiki’s catalog in the same edit. Append a dated log entry linking the finding, using the
+existing log format. Check links and report where the result was saved or
+what prevented recording it.
+
+## Maintain
+
+When asked to maintain the wiki, check the index against the pages, trace
+claims to evidence, and reconcile stale or conflicting material. Preserve
+uncertainty when the available evidence cannot settle a question.
