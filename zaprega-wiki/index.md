@@ -7,7 +7,13 @@
 - [Sharing a harness across repositories](harness-distribution.md) — package choices, contribution workflow, dependency ownership and upgrades.
 - [Wiki memory across projects](wiki-memory.md) — admission, checkout ownership, shared recall and evidence links.
 
+## Machine-learning operations
+
+- [Preparing and verifying an ML release](ml-releases.md) — what to publish, how to trace a result, and what a release test establishes.
+
 ## Evidence
+
+- [TensorFlow guides to ML releases](sources/tensorflow-release-checks.md)
 
 - [Agent distraction from stale issue references](sources/agent-distraction.md)
 - [Demystifying evals for AI agents](sources/agent-evals.md)
