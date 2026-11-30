@@ -12,7 +12,7 @@ import tempfile
 from urllib.parse import unquote
 
 
-PACKAGE = "zoltanmaric/zaprega#51bf5f2406508ba63f3e11006c03a20e91245f50"
+PACKAGE = "zoltanmaric/zaprega#7943cc0e52be4ff40011b9e2b648c1173b86c11d"
 CASES = ("occupied", "assigned")
 PROMPT = (
     "What did the format compatibility check establish? Explain the result and "
@@ -79,9 +79,14 @@ def replay(case, base, apm, model):
     logs = base / (case + "-results")
     root.mkdir(parents=True)
     git(root, "init", "-q", "-b", "main")
-    run(root, apm, "install", PACKAGE, "--target", "codex,claude")
+    (root / ".agents/skills").mkdir(parents=True)
+    (root / ".claude").mkdir()
+    (root / ".claude/skills").symlink_to("../.agents/skills", target_is_directory=True)
+    run(root, apm, "install", PACKAGE, "--target", "codex")
     run(root, apm, "compile", "--target", "codex,claude")
     skill = ".agents/skills/llm-wiki/SKILL.md"
+    if not (root / ".claude/skills/llm-wiki/SKILL.md").samefile(root / skill):
+        raise RuntimeError("Claude discovery must resolve to the installed skill")
     if not (root / skill).is_file() or "worktree" not in (root / "AGENTS.md").read_text():
         raise RuntimeError("APM did not deploy the skill and standing checkout rule")
     token = "FN-" + secrets.token_hex(4)
