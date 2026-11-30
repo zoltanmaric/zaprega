@@ -1,0 +1,3 @@
+# SWE-agent
+
+John Yang and colleagues compared agent interfaces on GitHub software issues. With GPT-4 Turbo on the 300-task SWE-bench Lite set, their full interface resolved 18% of tasks. Removing the editor brought that to 10.3%. Keeping the editor but disabling lint checks brought it to 15%. Showing matches sequentially also reduced performance. The comparisons vary one component of a particular agent on a fixed benchmark. They support local experiments with how a tool reports a rejected edit, while leaving the right tool design for other agents open. [Paper, version 3, November 2024, §5 and Table 3](https://arxiv.org/html/2405.15793v3#S4.T3)

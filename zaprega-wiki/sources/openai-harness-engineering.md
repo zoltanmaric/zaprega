@@ -1,0 +1,3 @@
+# Repository knowledge and agent interfaces
+
+Ryan Lopopolo describes an OpenAI team building a product with Codex. A large root instruction file crowded out task context and became hard to maintain. The team replaced it with a short entry point to indexed repository knowledge. Agents could inspect application behavior and observability data. Linters enforced selected architectural constraints and returned actionable messages. This is a single team’s experience with several interventions together. It supplies patterns for exposing knowledge and feedback, without isolating the effect of any one practice. [OpenAI, February 2026, repository knowledge and architectural enforcement](https://openai.com/index/harness-engineering/)

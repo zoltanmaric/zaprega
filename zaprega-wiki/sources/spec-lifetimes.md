@@ -1,0 +1,3 @@
+# Specs and document lifetimes
+
+Na’aman Hirschfeld separates product requirements, architectural decisions, implementation plans and executable contracts by how long they remain useful. A finished plan can otherwise stay in a repository alongside a still-valid architectural decision and mislead the next reader. The article describes the author’s workflow. Its practical contribution is the distinction between lifetimes. It presents no measured benefit for adopting a particular ticket system, decision-record format or spec language. [Author’s article, “Specs rot at four different speeds”](https://dev.to/nhirschfeld/stop-writing-specs-for-your-agents-3fan)

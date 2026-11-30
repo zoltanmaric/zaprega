@@ -1,0 +1,3 @@
+# Effective harnesses for long-running agents
+
+Anthropic’s Claude Agent SDK demo split setup from implementation. The initializer left a startup script, feature list, progress record and Git baseline. Later sessions checked a user-visible workflow, worked on an unfinished feature and left a verifiable handoff. Agents sometimes treated a partially working app as complete, and HTTP-level checks missed broken workflows. Browser testing helped in the demo, although the automation could not inspect native browser alerts. This qualitative full-stack example supplies no controlled success rate for any particular artifact. [Justin Young, Anthropic Engineering, November 2025](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents)
