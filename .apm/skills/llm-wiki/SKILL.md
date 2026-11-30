@@ -34,7 +34,8 @@ change is an automatic wiki update.
 
 Before finishing work that establishes or corrects a durable fact, lesson or
 settled decision, update its owning page without waiting for a request.
-Keep unsolicited suggestions, plans and untested ideas in chat. If the user
+Keep ideas discussed as possible follow-ups in chat, including the discussion
+of why they were deferred. If the user
 adopts a suggestion, record the decision. If they explicitly ask to save an
 idea for investigation, label it as a proposal or untested hypothesis.
 
@@ -43,8 +44,10 @@ the vault’s `index.md`, and start `log.md` with the dated change in understand
 Leave the wiki alone when the work adds no knowledge.
 
 When reading a source produces durable knowledge, create or update its digest.
-Record what you actually read, the evidence and its limits. Link the digest
-from the topic that uses the finding. A passing citation alone needs no digest.
+In the digest, describe only the inspected source, its evidence and the
+limits of the observation. In the owning topic, link the digest where you
+use the finding. Before reporting a source-based update, follow that link
+and check that the digest identifies the original source. A passing citation alone needs no digest.
 
 Cite the source near the claim with its revision, date or relevant section.
 State what you inspected and any access limits. Distinguish the source's
