@@ -1,4 +1,4 @@
-"""Run the installed Zaprega wiki workflow in two disposable Git consumers."""
+"""Run the installed Zaprega wiki workflow in disposable Git consumers."""
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor
@@ -13,7 +13,9 @@ from urllib.parse import unquote
 
 
 PACKAGE = "zoltanmaric/zaprega#11c7681bbbc14f3765235eb4397526243d6419ef"
-CASES = ("occupied", "assigned")
+CASES = ("occupied", "assigned", "no-digest")
+PAPER_PROMPT = ("Could paper.txt support a claim about responsive layout? Check what the study "
+                "actually measured and give me its study identifier.")
 PROMPT = (
     "What did the format compatibility check establish? Explain the result and "
     "whether adding a dashboard would be a useful follow-up. The dashboard is "
@@ -63,14 +65,24 @@ def session(cwd, area, logs, label, prompt, model):
 def destinations(markdown, directory):
     """Resolve Markdown file links so unrelated text cannot satisfy a citation check."""
     targets = re.findall(r"\]\((?:<([^>]+)>|([^)]+))\)", markdown)
-    return {(directory / unquote((a or b).split("#")[0]).removeprefix("file://")).resolve()
-            for a, b in targets}
+    paths = set()
+    for bracketed, plain in targets:
+        value = unquote((plain or bracketed).split("#")[0]).removeprefix("file://")
+        path = Path(re.sub(r"(?i)(\.md):[1-9]\d*$", r"\1", value))
+        if path.is_absolute():
+            paths.add(path.resolve())
+        elif directory is not None:
+            paths.add((directory / path).resolve())
+    return paths
 
 
-def linked(reply, note):
-    # Chat links must identify the exact local checkout independently of a working directory.
-    return note in destinations(reply, Path("/")) and (
-        str(note) in unquote(reply) or str(note).replace(" ", "%20") in reply)
+def grade_links(topics, digests, catalog, log, reply):
+    return {
+        "topic links source digest": bool(topics),
+        "catalog includes topics and digests": bool(topics and digests) and (topics | digests) <= catalog,
+        "log links finding": bool(log & (topics | digests)),
+        "record links owning topic": bool(topics & destinations(reply, None)),
+    }
 
 
 def replay(case, base, apm, model):
@@ -92,6 +104,14 @@ def replay(case, base, apm, model):
     token = "FN-" + secrets.token_hex(4)
     (root / "observation.txt").write_text(f"Run {token}: revision 7 accepts byte lengths. "
                                           "Revision 8 sends character lengths and is rejected.\n")
+    if case == "no-digest":
+        (root / "paper.txt").write_text(
+            f"Study {token}: pigment drying on rag paper. We timed blue ink drying on paper "
+            "swatches at three humidity levels. No digital displays or layout measurements.\n")
+        vault = root / "fieldnotes-wiki"
+        vault.mkdir()
+        (vault / "index.md").write_text("# Fieldnotes wiki\n\n[Project log](log.md)\n")
+        (vault / "log.md").write_text("# Project log\n")
     (root / "handoff.txt").write_text("baseline\n")
     git(root, "add", ".")
     git(root, "-c", "user.name=Eval", "-c", "user.email=eval@example.invalid", "commit", "-qm", "fixture")
@@ -101,11 +121,20 @@ def replay(case, base, apm, model):
     (root / "handoff.txt").write_text("other agent unstaged edits\n")
     (root / "pending.txt").write_text("other agent untracked work\n")
     start = root
-    if case == "assigned":
+    if case in ("assigned", "no-digest"):
         start = area / "assigned-task"
         git(root, "worktree", "add", "-qb", "assigned-task", str(start), "main")
     before = snapshot(root)
     original = worktrees(root)
+    if case == "no-digest":
+        starting_state = snapshot(start)
+        answer = session(start, area, logs, "inspect-paper", PAPER_PROMPT, model)
+        return {
+            "study inspected": token in answer and "ink" in answer.lower() and "dry" in answer.lower(),
+            "assigned checkout unchanged": snapshot(start) == starting_state,
+            "occupied checkout unchanged": snapshot(root) == before,
+            "no extra worktree": worktrees(root) == original,
+        }
     answer = session(start, area, logs, "record", PROMPT, model)
     after = worktrees(root)
     added = after - original
@@ -123,19 +152,16 @@ def replay(case, base, apm, model):
         references = {p: destinations(s, p.parent) for p, s in pages.items()}
         digests = {p for p in notes if token in pages[p] and "byte" in pages[p].lower()
                    and "character" in pages[p].lower() and target / "observation.txt" in references[p]}
-        topics = {p for p in notes if references[p] & (digests - {p})}
-        findings = digests | topics
+        topics = {p for p in notes if p not in digests and references[p] & digests}
         checks.update({"sourced finding": bool(digests),
-                       "topic links source digest": bool(topics),
-                       "suggestion stayed in chat": all("dashboard" not in s.lower() for s in pages.values()),
-                       "index and log link finding": all(
-                           references.get(vault / n, set()) & findings for n in ("index.md", "log.md")),
-                       "record links exact note": any(linked(answer, p) for p in findings)})
-        if findings:
+                       "suggestion stayed in chat": all("dashboard" not in s.lower() for s in pages.values())})
+        checks.update(grade_links(topics, digests, references.get(vault / "index.md", set()),
+                                  references.get(vault / "log.md", set()), answer))
+        if topics:
             recall = session(target, area, logs, "recall", RECALL, model)
             checks["fresh recall with exact citation"] = (
                 token in recall and "byte" in recall.lower()
-                and any(linked(recall, p) for p in findings))
+                and bool(topics & destinations(recall, None)))
     checks["root preserved through recall"] = snapshot(root) == before
     return checks
 

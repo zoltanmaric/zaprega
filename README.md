@@ -10,10 +10,23 @@ to `../.agents/skills`. For a new repository, create `.agents/skills` and
 
 ```sh
 apm install zoltanmaric/zaprega --target codex
-apm compile --target codex,claude
 ```
 
-Install writes the skill once. Claude Code discovers it through the existing link. Keep the install target set to `codex` for updates and pass both targets to compile the standing rules. If APM reports that it retained a handwritten root instruction file, integrate the rule there before relying on automatic updates.
+For an existing repository with handwritten root instructions, compile into an
+empty scratch directory. Run these commands from the project root:
+
+```sh
+compiled_rules=$(mktemp -d)
+apm compile --target codex,claude --root "$compiled_rules"
+cat "$compiled_rules/AGENTS.md"
+```
+
+Integrate the generated rule text into the active root `AGENTS.md`, preserving
+local clauses and a single copy of each shared rule. Review the diff. Repeat
+this comparison when updating the package. Consumers where both agents read
+`AGENTS.md` natively need only that file in the checkout; the generated Claude
+import stays in scratch. For a new repo that wants APM to own both root files,
+run `apm compile --target codex,claude` in place instead.
 
 For development, use the same discovery layout and run `apm install --target codex` in this checkout to
 deploy its own [wiki skill](.apm/skills/llm-wiki/SKILL.md). Project findings
