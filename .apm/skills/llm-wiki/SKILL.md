@@ -29,6 +29,9 @@ against the original sources when the answer depends on their accuracy or date.
 
 ## Record
 
+Apply the checkout ownership rule before writing, including when the only
+change is an automatic wiki update.
+
 Before finishing work that establishes or corrects a durable fact, lesson or
 settled decision, update its owning page without waiting for a request.
 Keep unsolicited suggestions, plans and untested ideas in chat. If the user

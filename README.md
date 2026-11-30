@@ -8,7 +8,10 @@ installed, run this from the consuming repository:
 
 ```sh
 apm install zoltanmaric/zaprega --target codex,claude
+apm compile --target codex,claude
 ```
+
+Compilation delivers the standing checkout ownership rule. If APM reports that it retained a handwritten root instruction file, integrate the rule there before relying on automatic updates.
 
 For development, run `apm install --target codex,claude` in this checkout to
 deploy its own [wiki skill](.apm/skills/llm-wiki/SKILL.md). Project findings
