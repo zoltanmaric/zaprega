@@ -48,7 +48,9 @@ When reading a source produces durable knowledge, create or update its digest.
 In the digest, describe only the inspected source, its evidence and the
 limits of the observation. In the owning topic, link the digest where you
 use the finding. Before reporting a source-based update, follow that link
-and check that the digest identifies the original source. A passing citation alone needs no digest.
+and check that the digest identifies the original source. A passing citation or a relevance check that yields no reusable project
+knowledge belongs in chat. Leave the vault unchanged in that case. When a
+source does earn a digest and the owning topic is missing, create the topic.
 
 Cite the source near the claim with its revision, date or relevant section.
 State what you inspected and any access limits. Distinguish the source's
