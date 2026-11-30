@@ -1,0 +1,3 @@
+# Fresh-context design review
+
+Dave Rensin describes using a long-running conversation to develop a technical proposal and fresh sessions to test its readability. A fresh reader explains the design, checks its weaknesses, and judges whether an engineer can act on it. A gap the original author can fill from memory becomes visible when the reader has only the document and its sources. This is an account of the author’s team practice. It supplies a concrete comprehension test and leaves reviewer count, number of rounds and cost-effectiveness to local evaluation. [Dave Rensin, April 2026, “The Goldfish Protocol”](https://drensin.medium.com/elephants-goldfish-and-the-new-golden-age-of-software-engineering-c33641a48874)

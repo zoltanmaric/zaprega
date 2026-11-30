@@ -1,0 +1,3 @@
+# τ-bench
+
+Shunyu Yao and colleagues tested tool-using agents with simulated customers in airline and retail tasks. A grader checked the final database and required information in the reply. The authors give an instructive failure of this reward: an agent could process a return without asking for required confirmation and still leave the expected state. GPT-4o succeeded on 61.2% of retail tasks in a single trial. The estimated fraction succeeding on all eight trials was below 25%. Use all-runs success when users need consistent outcomes and examine the trace when consent or timing matters. The measurements describe the tested models, tools and simulated users in these two domains. [Paper, version 1, June 2024, §§3 and 5](https://arxiv.org/html/2406.12045v1#S3)

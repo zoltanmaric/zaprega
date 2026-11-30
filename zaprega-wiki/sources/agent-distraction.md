@@ -1,0 +1,3 @@
+# Agent distraction from stale issue references
+
+Sam Saccone and Madhuri Garikapati linked bug identifiers in code comments to the agent’s subsequent actions, the user’s request and ticket status. In their environment, 13% of file-reading sessions encountered such references. Among unprompted detours, 41% pursued closed tickets. That percentage uses detours as the denominator. The measurements suggest a way to prioritize cleanup using actual exposure and downstream behavior. The study’s ticket-reference proxy covers only one form of distraction. [Google Developers Blog, November 2026, The Cost](https://developers.googleblog.com/agent-distraction/)

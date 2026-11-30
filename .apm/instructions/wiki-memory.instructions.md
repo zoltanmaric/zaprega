@@ -3,9 +3,9 @@ description: Recall project knowledge at the start of a conversation.
 applyTo: "**"
 ---
 
-At the start of each conversation, read the index of the wiki that owns the
-task and the pages relevant to it before investigating or proposing work.
-Use repository and component instructions to locate that wiki.
+At the start of each conversation, use the llm-wiki skill to recall relevant project
+and shared knowledge before investigating or proposing work. Follow the
+repository and component instructions to locate the wiki that owns the task.
 
 Answer questions about project findings from the owning wiki. When a source
 reports a project result missing there, use the llm-wiki skill before replying:
