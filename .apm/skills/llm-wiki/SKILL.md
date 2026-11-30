@@ -19,12 +19,28 @@ with the percent-encoded absolute note path as its `path` parameter. For a
 linked worktree, use a local file link to its absolute note path. If the user
 already opened that worktree’s vault in Obsidian, its exact path works in an
 Obsidian URI too. The checkout location determines the link even on a PR branch.
-Within the repository, use relative Markdown links between files.
+Within a vault, use relative Markdown links between files.
 
 ## Recall
 
-Read the repository's wiki instructions when present. Start at the vault’s `index.md`,
-then read the owning pages, including their evidence and limits. Verify claims
+Read the repository's wiki instructions and the owning vault’s `index.md`.
+In a consuming checkout, also read the installed shared index at
+`apm_modules/zoltanmaric/zaprega/zaprega-wiki/index.md`, relative to that
+checkout's Git root. When looking up a topic, search both directories locally.
+Explicitly include the ignored dependency, for example with
+`rg --no-ignore -n -e 'search term' -- <owning-vault> apm_modules/zoltanmaric/zaprega/zaprega-wiki`.
+Read the matching pages and distinguish shared guidance from local decisions
+or exceptions. In Zaprega itself read its own vault once. If the dependency
+is missing, use available local evidence and identify the missing shared
+source when it matters to the answer.
+
+In a consumer note or chat reply, cite a shared page using
+`https://github.com/zoltanmaric/zaprega/blob/<resolved_commit>/zaprega-wiki/<page>`
+with the Zaprega dependency’s revision from this checkout's `apm.lock.yaml`.
+Keep consumer-note citations in chat checkout-specific as described above.
+Treat the installed shared vault as read-only. A shared finding belongs in
+a Zaprega change, and a consumer exception belongs in its owning local vault.
+ Verify claims
 against the original sources when the answer depends on their accuracy or date.
 
 ## Record
