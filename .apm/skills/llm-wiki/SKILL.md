@@ -56,8 +56,7 @@ observations from project decisions and inferences. Explain unresolved
 disagreements. Keep original evidence intact.
 
 Follow the consumer's rules for disclosure, transfers between projects and
-the scope of its wiki. Keep each finding in one place. Update the index when
-the catalog changes. Append a dated log entry linking the finding, using the
+the scope of its wiki. Keep each finding in one place. Add each new topic or digest to the owning wiki’s catalog in the same edit. Append a dated log entry linking the finding, using the
 existing log format. Check links and report where the result was saved or
 what prevented recording it.
 
