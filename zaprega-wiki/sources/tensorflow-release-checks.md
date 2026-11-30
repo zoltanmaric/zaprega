@@ -1,0 +1,8 @@
+# TensorFlow guides to ML releases
+
+The following documentation was reviewed on 2026-11-30. It describes supported behavior and example checks.
+
+- **Export.** The SavedModel guide describes exporting trained parameters and computation together. A compatible reader can execute the export without the original model-building code. This establishes what the format carries. The guide does not certify a particular release for a particular reader. [Using the SavedModel format, introduction](https://www.tensorflow.org/guide/saved_model)
+- **Lineage.** ML Metadata represents artifacts, executions and their relationships. Following those relationships can identify the dataset and training run behind a model. The guide describes recording and querying execution history. [ML Metadata, Metadata store](https://www.tensorflow.org/tfx/guide/mlmd)
+- **Data validation.** TensorFlow Data Validation computes statistics from actual examples and checks them against expectations in a schema. An inferred schema provides a starting point for review. The data owner supplies the intended meaning of the fields. [Getting started with TensorFlow Data Validation, schema inference and anomaly detection](https://www.tensorflow.org/tfx/data_validation/get_started)
+- **Serving compatibility.** InfraValidator starts a model server, loads the candidate and can send example requests. How well that exercise represents production depends on the server binary and resources the operator selects. The guide assigns model performance evaluation to a separate component. [InfraValidator, How does it work?](https://www.tensorflow.org/tfx/guide/infra_validator)

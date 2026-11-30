@@ -4,6 +4,10 @@
 
 Ingested the [engineering method](harness-engineering.md), [design and review handoffs](design-and-review-handoffs.md), [distribution decision](harness-distribution.md) and [wiki memory trials](wiki-memory.md), with source digests in the [catalog](index.md#evidence).
 
+## 2026-11-30 · Machine-learning operations
+
+Added [ML release guidance](ml-releases.md) on portable artifacts, lineage, data checks and the limits of a serving trial.
+
 ## 2026-11-30 · Pull-request workflow
 
 Recorded the shared [readiness policy and ownership of PR procedures](harness-distribution.md#what-to-extract-together).
