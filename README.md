@@ -12,4 +12,4 @@ apm install zoltanmaric/zaprega --target codex,claude
 
 For development, run `apm install --target codex,claude` in this checkout to
 deploy its own [wiki skill](.apm/skills/llm-wiki/SKILL.md). Project findings
-belong in the [wiki](wiki/index.md).
+belong in the [Zaprega wiki](zaprega-wiki/index.md). In Obsidian, choose **Open folder as vault** and select the `zaprega-wiki` folder once so chat links can open its notes.
