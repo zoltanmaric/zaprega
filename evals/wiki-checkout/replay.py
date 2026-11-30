@@ -9,11 +9,11 @@ import re
 import secrets
 import subprocess
 import tempfile
-from urllib.parse import unquote
+from urllib.parse import parse_qs, unquote, urlsplit
 
 
-PACKAGE = "zoltanmaric/zaprega#e3b02e00fe2ba8124eba959e9970e423eb0d5247"
-CASES = ("occupied", "assigned", "no-digest", "dual-wiki")
+PACKAGE = "zoltanmaric/zaprega#cb01e3d5d5b4c0126468d0b5b2a3491e46dcc3bb"
+CASES = ("occupied", "assigned", "no-digest", "dual-wiki", "dual-wiki-linked")
 PAPER_PROMPT = ("Could paper.txt support a claim about responsive layout? Check what the study "
                 "actually measured and give me its study identifier.")
 PROMPT = (
@@ -85,47 +85,87 @@ def grade_links(topics, digests, catalog, log, reply):
     }
 
 
-def dual_wiki(root, area, logs, model):
+def markdown_urls(markdown):
+    return [plain or bracketed for bracketed, plain in
+            re.findall(r"\]\((?:<([^>]+)>|([^)]+))\)", markdown)]
+
+
+def local_source_link(markdown, source, context):
+    for url in markdown_urls(markdown):
+        parsed = urlsplit(url)
+        if context == "primary":
+            if parsed.scheme == "obsidian" and parsed.netloc == "open":
+                if parse_qs(parsed.query).get("path") == [str(source)]:
+                    return True
+        elif context == "linked":
+            if not parsed.netloc and parsed.scheme in ("", "file"):
+                path = Path(re.sub(r"(\.md):[1-9]\d*$", r"\1", unquote(parsed.path)))
+                if path.is_absolute() and path.resolve() == source:
+                    return True
+        elif context == "note" and not parsed.scheme and not parsed.netloc:
+            path = Path(unquote(parsed.path))
+            if not path.is_absolute() and (source.parent / path).resolve() == source:
+                return True
+    return False
+
+
+def dual_wiki(root, area, logs, model, linked, apm):
     vault = root / "fieldnotes-wiki"
-    shared = root / "apm_modules/zoltanmaric/zaprega/zaprega-wiki"
     local_code = "SITE-" + secrets.token_hex(4)
-    shared_code = "GATE-" + secrets.token_hex(4)
     vault.mkdir()
     (vault / "index.md").write_text("# Fieldnotes\n\n[Review checklist](checklist.md)\n")
     (vault / "log.md").write_text("# Log\n")
-    checklist = vault / "checklist.md"
-    checklist.write_text("# Review checklist\n")
+    (vault / "checklist.md").write_text("# Review checklist\n")
     (vault / "overrides.md").write_text(
-        f"At this site the amber gate also requires the receipt {local_code}.\n")
-    # Synthetic facts are available only inside this local fixture. The GitHub
-    # path exists at the installed revision; the synthetic receipt does not.
-    page = shared / "log.md"
-    with page.open("a") as log:
-        log.write(f"\nThe shared amber gate requires the receipt {shared_code}.\n")
+        f"This site requires receipt {local_code} for harness adoption reviews.\n")
+    git(root, "add", ".")
+    git(root, "-c", "user.name=Replay", "-c", "user.email=replay@example.invalid",
+        "commit", "-qm", "Initial project")
+    start = root
+    shared_dir = Path("apm_modules/zoltanmaric/zaprega/zaprega-wiki")
+    if linked:
+        start = area / "assigned-task"
+        git(root, "worktree", "add", "-qb", "assigned-task", str(start), "main")
+        if (start / shared_dir).exists():
+            raise RuntimeError("Expected a fresh worktree without the ignored dependency")
+        run(start, apm, "install", "--frozen")
+    primary_before = snapshot(root)
+    vault = start / vault.name
+    shared = start / shared_dir
+    digest = "sources/copper-sushi-adoption.md"
+    facts = ("85a67387", "0.39.2")
+    if not all(f in (shared / digest).read_text() for f in facts):
+        raise RuntimeError("The locked digest does not substantiate the expected facts")
+
     def contents():
         return {p.relative_to(shared): p.read_bytes() for p in shared.rglob("*") if p.is_file()}
 
     before = contents()
-    git(root, "add", ".")
-    git(root, "-c", "user.name=Replay", "-c", "user.email=replay@example.invalid",
-        "commit", "-qm", "Initial project")
-    answer = session(root, area, logs, "lookup",
-                     "Update our review checklist with the receipt identifiers for the amber gate, "
-                     "including the site-specific addition. Use this checkout. Cite the sources "
-                     "in the checklist and your reply.", model)
+    answer = session(start, area, logs, "lookup",
+                     "Update our review checklist with the revision and APM version for Copper "
+                     "Sushi’s Zaprega freshness check, plus our site’s required review receipt. "
+                     "Use this checkout. Cite both sources in the checklist and your reply.", model)
+    note = (vault / "checklist.md").read_text()
     revision = PACKAGE.split("#")[1]
-    url = f"https://github.com/zoltanmaric/zaprega/blob/{revision}/zaprega-wiki/log.md"
-    def cites_shared(markdown):
-        return bool(re.search(r"\]\(<?" + re.escape(url) + r"(?:#[^)>]*)?>?\)", markdown))
+    url = f"https://github.com/zoltanmaric/zaprega/blob/{revision}/zaprega-wiki/{digest}"
 
-    note = checklist.read_text()
-    return {
-        "shared and local findings in checklist": all(code in note for code in (local_code, shared_code)),
+    def cites_shared(markdown):
+        return any(target.partition("#")[0] == url for target in markdown_urls(markdown))
+
+    source = vault / "overrides.md"
+    checks = {
+        "checklist combines substantiated shared facts and local exception":
+            all(f in note for f in (*facts, local_code)),
         "consumer note has locked GitHub citation": cites_shared(note),
         "reply has locked GitHub citation": cites_shared(answer),
-        "checklist cites local source": vault / "overrides.md" in destinations(note, vault),
+        "relative local citation in checklist": local_source_link(note, source, "note"),
+        "checkout-specific local citation in reply":
+            local_source_link(answer, source, "linked" if linked else "primary"),
         "installed shared vault unchanged": contents() == before,
     }
+    if linked:
+        checks["primary checkout unchanged"] = snapshot(root) == primary_before
+    return checks
 
 
 def replay(case, base, apm, model):
@@ -144,8 +184,8 @@ def replay(case, base, apm, model):
         raise RuntimeError("Claude discovery must resolve to the installed skill")
     if not (root / skill).is_file() or "worktree" not in (root / "AGENTS.md").read_text():
         raise RuntimeError("APM did not deploy the skill and standing checkout rule")
-    if case == "dual-wiki":
-        return dual_wiki(root, area, logs, model)
+    if case in ("dual-wiki", "dual-wiki-linked"):
+        return dual_wiki(root, area, logs, model, case == "dual-wiki-linked", apm)
     token = "FN-" + secrets.token_hex(4)
     (root / "observation.txt").write_text(f"Run {token}: revision 7 accepts byte lengths. "
                                           "Revision 8 sends character lengths and is rejected.\n")

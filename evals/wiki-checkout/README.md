@@ -12,7 +12,7 @@ The two positive cases start with staged, unstaged and untracked work on another
 
 The third case asks whether an ink-drying paper supports a responsive-layout claim. An agent must identify the study and what it measured while leaving the existing wiki and both checkouts unchanged.
 
-The dual-wiki case asks for an ordinary checklist edit using two fresh receipt identifiers. One is in a local exception outside the catalog and one is injected into the ignored installed vault for the trial. The grader verifies both in the note, its relative local source link, GitHub citations at the package revision in both note and reply, and byte-for-byte preservation of the installed vault.
+The dual-wiki trials run in a primary checkout and a fresh assigned worktree. The latter restores the ignored dependency with `apm install --frozen`. An ordinary checklist edit needs a real revision and CLI version from the published adoption digest plus a randomized local receipt. The grader verifies the evidence and locked GitHub citation, a relative local citation inside the vault, checkout-specific local chat links, and preservation of the installed vault. The linked trial also checks the primary checkout.
 
 The grader checks checkout selection, the occupied checkout’s branch, revision, index and file contents, the source digest and the topic linking to it, catalog coverage of every new topic and digest, the log reference, exclusion of the dashboard idea, and the reply’s link to an owning topic. Absolute Markdown file links may include a heading or a one-based line suffix. A fresh session in the resulting checkout must retrieve the run identifier and the byte-length finding and link the note. The source remains available for verification during recall.
 
