@@ -74,7 +74,8 @@ balance and tell the user to redeem around projected depletion or just before
 expiry, whichever is earlier. When the credit expires after the review finishes,
 the user can start the review before redemption. Suggest checking eligibility only for an available credit.
 Include the remaining balance, local depletion clock time when known, and credit expiry
-in the user's timezone.
+in the user's timezone. Convert Unix timestamps with a timezone-aware calculation
+and cross-check depletion against the local clock plus estimated hours remaining.
 
 Choose the model and concurrency using live capacity until redemption is confirmed.
 If the work could run out before a refill is available, use one lighter agent
