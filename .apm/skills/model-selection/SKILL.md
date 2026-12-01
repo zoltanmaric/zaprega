@@ -73,7 +73,10 @@ Whenever quota affects your staffing decision, give the user the next action in
 the same update, including while waiting for work to start. If a manual reset
 can cover the work, lead with when to use the earliest eligible credit. Recommend
 redeeming now if the next review or unattended interval could outlast the live
-balance. When the review fits, start on the live balance and give the planner's
+balance. For `beforeExpiry` with a positive measured pace, expiry comes first.
+Use remaining points divided by points per hour to estimate the hours available
+even though the depletion timestamp is empty. When the review fits, start on the live
+balance and give the planner's
 next action: redeem around projected depletion or, if expiry comes first, before
 the credit expires. Suggest checking eligibility only for an available credit.
 Include the remaining balance, estimated depletion when known, and credit expiry
