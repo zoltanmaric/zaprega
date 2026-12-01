@@ -46,8 +46,9 @@ This lets nearby expiries share a pace while giving an urgent first expiry its
 own faster interval. With no qualifying expiry, use the baseline.
 
 Plan for the user to redeem on depletion or just before expiry if eligible.
-Tell them when a launch depends on redemption. Only the live remaining allowance
-is spendable now. After each redemption, check the restored balance, credits and
+If work could outlast the live balance, give the estimated redemption time.
+Size uninterrupted work to the live balance unless the user can redeem in time.
+For work that can pause, resume once the refill appears. After each redemption, check the restored balance, credits and
 new refresh time, then recalculate. See [Codex reset eligibility and timing](https://help.openai.com/en/articles/20001498-how-resets-work-in-codex).
 
 Compare the planned pace with observed consumption. The recorder's early/late rates describe
