@@ -37,20 +37,20 @@ For follow-up reviews of specific fixes, default to the lightest suitable model.
 Match reasoning effort to difficulty. Do not launch duplicate attempts by default.
 
 Use all applicable quota windows: remaining capacity, time until reset and task scope.
-Use the recorder's sustainable rate as the baseline. For the Codex weekly window,
-check the live `rateLimitResetCredits.credits` for available, unexpired
-`codexRateLimits` credits. Assume each will be used by expiry, earliest first.
-For a cluster expiring before the scheduled refresh, budget through its last
-expiry: divide remaining points plus 100 for each earlier credit by hours until
-that deadline. Plan to redeem each credit on depletion or just before expiry.
-Check intermediate expiries: if redemption would discard a balance, subtract
-those unused points or pace that interval separately. The last credit funds
-the following interval. After the cluster, resume weekly pacing unless another
-expiry falls sooner. Recheck live quota, refresh time and credits after redemption.
-Use this planned pace for model and concurrency choices; redemption is up to the user.
+Use the recorder's sustainable rate as the weekly baseline. For the main Codex
+weekly allowance, plan to use available, unexpired `codexRateLimits` full resets
+from `rateLimitResetCredits.credits` earliest first. For each expiry before the
+live scheduled refresh, calculate (remaining weekly points + 100 per earlier
+credit) / hours to expiry. Use the highest of these rates until the next redemption.
+This lets nearby expiries share a pace while giving an urgent first expiry its
+own faster interval. With no qualifying expiry, use the baseline.
 
-Compare the applicable pace with the recorder's observed consumption.
-Its early/late rates describe
+Plan for the user to redeem on depletion or just before expiry if eligible.
+Tell them when a launch depends on redemption. Only the live remaining allowance
+is spendable now. After each redemption, check the restored balance, credits and
+new refresh time, then recalculate. See [Codex reset eligibility and timing](https://help.openai.com/en/articles/20001498-how-resets-work-in-codex).
+
+Compare the planned pace with observed consumption. The recorder's early/late rates describe
 observations, not a forecast or per-model cost. Sparse or brief coverage does not
 establish a full-window trend. Do not infer spare capacity in one bucket from another.
 Respect live availability flags and retry delays even if a percentage suggests room.
@@ -65,10 +65,10 @@ observation when checked, while each summary includes the live reading.
 
 Before each launch, choose the effective model and concurrency from the task and the
 latest quota evidence. When remaining capacity is tight and recent consumption is
-materially above the sustainable rate, default to one delegated agent at a time.
+materially above the planned pace, default to one delegated agent at a time.
 Treat a brief spike as a reason for caution.
 
-If continuing at the current pace is likely to exhaust quota before reset, tell
+If continuing at the current pace is likely to exhaust a live allowance before its next planned refill, tell
 the user before launching. Give the remaining quota, reset time, the lighter
 model you will use and any work it may leave unresolved. Proceed with that model
 on work it can handle. Identify any work that still needs stronger reasoning.
