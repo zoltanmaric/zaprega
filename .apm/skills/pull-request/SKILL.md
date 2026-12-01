@@ -1,6 +1,6 @@
 ---
 name: pull-request
-description: Handles “chisel” on a brainstorming branch, PR or stack. Prepares, reviews, publishes and restacks pull requests, assesses readiness and handles authorized merges.
+description: Handles “chisel” on a brainstorming branch, PR or stack. Prepares, reviews, publishes and restacks pull requests, assesses readiness and handles authorized merges. Use for contributing APM-managed skills upstream from a consumer checkout.
 ---
 
 # Pull requests
@@ -18,6 +18,10 @@ During brainstorming, let unrelated fixes, refactors and harness ideas accumulat
 When the user says **chisel**, read the whole change against its original base, through the cumulative tip for a stack, including pending local edits. Use the PR discussion and available conversation to recover why the work changed direction. State the outcome the exploration showed was worth pursuing. Ask what you would build from the base today if the prototype had never existed. A smaller implementation, a fresh start or shipping nothing can each be the right answer.
 
 Propose cutting roughly 80% of the explored changes. Use that target to challenge whole ideas and layers. Judge each cut by what the user would lose. Keep the behavior and evidence needed for the outcome even when that means retaining more. Name what to keep or rebuild and why, then list concrete cuts and their costs. Let the user push back before applying them. Leave discarded published ideas in the closed PR, where its diff and discussion remain available. Before rewriting its branch or cutting unpublished edits, check what the PR actually preserves. Save any work the cuts would otherwise erase in a local commit or patch. Split surviving work only when it earns separate review.
+
+## Contributing from a consumer checkout
+
+The base harness is Zaprega. When a shared skill needs a change, check its owner in `apm.lock.yaml`. Edit the deployed skill in the consumer checkout and try it on the task that exposed the problem. Before reinstalling or updating the dependency, run `apm export-patch`. Apply the retained edits at the base recorded in the patch when preparing the upstream PR. Export uses the pristine locked package cache. Preserve any edits made directly in that cache before restoring the locked source for export. APM reports skipped files; carry intended changes to compiled instructions into their upstream source explicitly.
 
 ## Lifecycle protocol
 
