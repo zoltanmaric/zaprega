@@ -243,6 +243,7 @@ def recent_pace(run: list[TimedUsage]) -> tuple[datetime | None, float | None]:
 
 def summarize_window(
     current: UsageWindow, observed_at: datetime, observations: list[TimedUsage], expiries: list[int] | None = None,
+    sibling: UsageWindow | None = None,
 ) -> WindowSummary:
     observations = observations.copy()
     collect_observation(observations, observed_at, current, current)
@@ -298,6 +299,10 @@ def summarize_window(
         plan = plan_weekly_resets(
             now=observed_epoch, remaining=remaining, refresh_at=current["resetsAt"],
             points_per_hour=pace, expiries=expiries,
+            short_window_eligible_until=(
+                sibling["resetsAt"] if sibling and sibling["windowDurationMins"] == 300
+                and sibling["usedPercent"] > 20 else None
+            ),
         )
         summary["weeklyProjection"] = WeeklyProjection(
             **plan, paceSince=since.isoformat() if since else None, pointsPerHour=pace,
@@ -363,8 +368,9 @@ def record(value: object, log_path: Path) -> dict[str, dict[str, WindowSummary |
             name: summarize_window(
                 current, observed_at, samples,
                 expiries if bucket == "codex" and current["windowDurationMins"] == 7 * 24 * 60 else None,
+                sibling,
             ) if current is not None else None
-            for name, current, samples in zip(("primary", "secondary"), pair, observations[bucket])
+            for name, current, sibling, samples in zip(("primary", "secondary"), pair, reversed(pair), observations[bucket])
         }
         for bucket, pair in windows.items()
     }

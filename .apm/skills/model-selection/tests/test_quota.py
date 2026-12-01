@@ -139,8 +139,8 @@ class QuotaTest(unittest.TestCase):
         for suggestion, hours, expiry in zip((first, second), (2.8, 22.8), expiries):
             self.assertEqual(suggestion["reason"], "depletion")
             self.assertEqual(suggestion["expiresAt"], expiry)
-            self.assertAlmostEqual(suggestion["checkAt"], epoch + hours * 3600, delta=15)
-        self.assertAlmostEqual(projection["unfundedDepletionAt"], epoch + 42.8 * 3600, delta=20)
+            self.assertAlmostEqual(suggestion["depletesAt"], epoch + hours * 3600, delta=15)
+        self.assertAlmostEqual(projection["depletionWithoutFurtherResetAt"], epoch + 42.8 * 3600, delta=20)
 
     def test_ineligible_expiry_cannot_fund_later_usage(self):
         now = datetime.now(timezone.utc)
@@ -153,7 +153,16 @@ class QuotaTest(unittest.TestCase):
         ]}
         projection = self.record(payload)["codex"]["primary"]["weeklyProjection"]
         self.assertEqual(projection["suggestions"][0]["reason"], "checkEligibility")
-        self.assertAlmostEqual(projection["unfundedDepletionAt"], epoch + 18 * 3600, delta=20)
+        self.assertAlmostEqual(projection["depletionWithoutFurtherResetAt"], epoch + 18 * 3600, delta=20)
+
+        # Either covered allowance can qualify. Ignore an older short-window
+        # reading once it would have refreshed before the credit expires.
+        for short_refresh, expected in [(epoch + 2 * 3600, "beforeExpiry"), (epoch + 60, "checkEligibility")]:
+            payload["rateLimitsByLimitId"]["codex"]["secondary"] = window(90, reset=short_refresh)
+            plan = self.record(payload)["codex"]["primary"]["weeklyProjection"]
+            self.assertEqual(plan["suggestions"][0]["reason"], expected)
+            expected_hours = 21 if expected == "beforeExpiry" else 18
+            self.assertAlmostEqual(plan["depletionWithoutFurtherResetAt"], epoch + expected_hours * 3600, delta=20)
 
     def test_expiry_without_measured_rate_is_a_deadline(self):
         epoch = int(datetime.now(timezone.utc).timestamp())
@@ -167,9 +176,9 @@ class QuotaTest(unittest.TestCase):
         ]}
         projection = self.record(payload)["codex"]["primary"]["weeklyProjection"]
         self.assertIsNone(projection["pointsPerHour"])
-        self.assertIsNone(projection["unfundedDepletionAt"])
+        self.assertIsNone(projection["depletionWithoutFurtherResetAt"])
         self.assertEqual(projection["suggestions"], [
-            {"checkAt": expiry, "expiresAt": expiry, "reason": "beforeExpiry"},
+            {"depletesAt": None, "expiresAt": expiry, "reason": "beforeExpiry"},
         ])
 
     def test_concurrent_writes_persist(self):

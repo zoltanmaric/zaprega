@@ -28,22 +28,22 @@ class WeeklyResetTest(unittest.TestCase):
         first, second = plan["suggestions"]
         # Spend 14 points, refill, then spend another 100. No pacing to expiry.
         self.assertEqual([first["reason"], second["reason"]], ["depletion", "depletion"])
-        self.assertEqual(first["checkAt"], NOW + int(14 / 5.3 * HOUR))
-        self.assertEqual(second["checkAt"], NOW + int(114 / 5.3 * HOUR))
+        self.assertEqual(first["depletesAt"], NOW + int(14 / 5.3 * HOUR))
+        self.assertEqual(second["depletesAt"], NOW + int(114 / 5.3 * HOUR))
 
     def test_slow_work_forfeits_the_balance_left_at_expiry(self):
         plan = project(4, 2, [11 * HOUR, 29 * HOUR])
-        self.assertEqual([s["checkAt"] - NOW for s in plan["suggestions"]], [2 * HOUR, 29 * HOUR])
+        self.assertEqual([s["depletesAt"] for s in plan["suggestions"]], [NOW + 2 * HOUR, None])
         self.assertEqual(plan["suggestions"][1]["reason"], "beforeExpiry")
-        self.assertEqual(plan["unfundedDepletionAt"], NOW + 79 * HOUR)
+        self.assertEqual(plan["depletionWithoutFurtherResetAt"], NOW + 79 * HOUR)
 
     def test_unmeasured_idle_or_empty(self):
         for rate in [None, 0]:
-            self.assertIsNone(project(10, rate, [])["unfundedDepletionAt"])
-            self.assertEqual(project(0, rate, [])["unfundedDepletionAt"], NOW)
+            self.assertIsNone(project(10, rate, [])["depletionWithoutFurtherResetAt"])
+            self.assertEqual(project(0, rate, [])["depletionWithoutFurtherResetAt"], NOW)
             plan = project(0, rate, [HOUR])
-            self.assertEqual(plan["suggestions"][0]["checkAt"], NOW)
-            self.assertIsNone(plan["unfundedDepletionAt"])
+            self.assertEqual(plan["suggestions"][0]["depletesAt"], NOW)
+            self.assertIsNone(plan["depletionWithoutFurtherResetAt"])
         self.assertEqual(project(90, 0, [HOUR])["suggestions"][0]["reason"], "checkEligibility")
 
     def test_exact_eligibility_and_scheduled_refresh_boundaries(self):
@@ -53,16 +53,31 @@ class WeeklyResetTest(unittest.TestCase):
                 self.assertEqual(plan["suggestions"][0]["reason"], reason)
         # Ten points last exactly until the automatic refresh; there is no gap.
         plan = project(10, 5, [0, 2 * HOUR], refresh=2 * HOUR)
-        self.assertEqual(plan, {"suggestions": [], "unfundedDepletionAt": None})
+        self.assertEqual(plan, {"suggestions": [], "depletionWithoutFurtherResetAt": None, "reserveCreditExpiresAt": None})
 
     def test_coincident_expiries_cannot_fund_two_refills_at_the_same_instant(self):
         plan = project(50, 5, [HOUR, HOUR])
         self.assertEqual([s["reason"] for s in plan["suggestions"]], ["beforeExpiry", "checkEligibility"])
-        self.assertEqual(plan["unfundedDepletionAt"], NOW + 21 * HOUR)
+        self.assertEqual(plan["depletionWithoutFurtherResetAt"], NOW + 21 * HOUR)
 
     def test_refresh_moves_after_redemption_and_distant_credit_is_reserved(self):
         plan = project(10, 10, [2 * HOUR, 3 * DAY, 20 * DAY], refresh=DAY)
         self.assertEqual([s["expiresAt"] - NOW for s in plan["suggestions"]], [2 * HOUR, 3 * DAY])
+
+    def test_full_week_keeps_refresh_and_short_window_eligibility_is_spent_once(self):
+        plan = plan_weekly_resets(
+            now=NOW, remaining=100, refresh_at=NOW + DAY, points_per_hour=0,
+            expiries=[NOW + HOUR, NOW + 2 * HOUR, NOW + 2 * DAY],
+            short_window_eligible_until=NOW + 4 * HOUR,
+        )
+        self.assertEqual([s["reason"] for s in plan["suggestions"]], ["beforeExpiry", "checkEligibility"])
+
+    def test_reserved_credit_can_bridge_depletion_before_natural_refresh(self):
+        plan = project(10, 10, [2 * DAY, 3 * DAY], refresh=DAY)
+        self.assertEqual(plan["suggestions"], [])
+        self.assertEqual(plan["depletionWithoutFurtherResetAt"], NOW + HOUR)
+        self.assertEqual(plan["reserveCreditExpiresAt"], NOW + 2 * DAY)
+        self.assertIsNone(project(100, 1, [2 * DAY], refresh=DAY)["reserveCreditExpiresAt"])
 
     def test_pace_uses_observations_nearest_an_hour_even_after_a_burst(self):
         now = datetime.fromtimestamp(NOW, timezone.utc)
@@ -112,7 +127,7 @@ class ResetPropertiesTest(unittest.TestCase):
             with self.subTest(balance=balance, rate=rate, refresh=refresh, deadlines=deadlines):
                 expected, empty = simulate_minutes(balance, rate, deadlines, refresh)
                 plan = project(balance, rate, [d * 60 for d in deadlines], refresh=refresh * 60)
-                actual = [((s["expiresAt"] - NOW) / 60, (s["checkAt"] - NOW) / 60, s["reason"])
+                actual = [((s["expiresAt"] - NOW) / 60, ((s["depletesAt"] or s["expiresAt"]) - NOW) / 60, s["reason"])
                           for s in plan["suggestions"]]
                 self.assertEqual(actual, expected)
-                self.assertEqual(plan["unfundedDepletionAt"], None if empty is None else NOW + empty * 60)
+                self.assertEqual(plan["depletionWithoutFurtherResetAt"], None if empty is None else NOW + empty * 60)

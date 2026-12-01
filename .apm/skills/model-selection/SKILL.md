@@ -40,7 +40,7 @@ Use all applicable quota windows: remaining capacity, time until reset and task 
 For the main Codex weekly allowance, read `weeklyProjection`. It extrapolates
 the observed rate nearest a one-hour interval and shows its start. Suggest the
 first credit at estimated depletion, or before the listed expiry if that comes
-first and the user is eligible. Give times in the user's timezone. Later entries
+first and the user is eligible. Expiry is an exclusive deadline. Give times in the user's timezone. Later entries
 assume eligible manual redemptions and continued usage at that pace. With no
 measured rate, report the expiry and leave the depletion time unknown.
 
@@ -50,7 +50,12 @@ to each expiry before the scheduled refresh and take the highest rate. Faster us
 redemption forward. Suggest slowing down when the projected timing conflicts
 with the user's availability or work that must continue uninterrupted. Recheck
 the live balance, credits and refresh time after redemption or a change in pace.
-The projection reserves credits expiring beyond the projected weekly refresh.
+The planner uses known 5-hour eligibility until that window refreshes.
+For `checkEligibility`, recheck the covered allowances: any one below
+80% remaining can qualify for manual redemption. The projection skips that
+uncertain refill. Treat `depletionWithoutFurtherResetAt` as conditional on
+those skips. At that time, a credit listed in `reserveCreditExpiresAt` could
+bridge the gap; tell the user before suggesting a slowdown.
 Check short observation spans and other applicable windows before relying on it.
 See [Codex reset eligibility and timing](https://help.openai.com/en/articles/20001498-how-resets-work-in-codex).
 
