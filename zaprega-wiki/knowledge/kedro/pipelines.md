@@ -50,6 +50,8 @@ output = SequentialRunner().run(analysis, catalog)
 assert output["summary"].load() == {"total": 7, "source_ids": ["A"]}
 ```
 
+In a two-process replay of this example, the producer saved the CSV archive and JSON summary using versioned `TextDataset` and `JSONDataset` adapters from `kedro-datasets` 10.0.0. It then published a second archive with A = 9 and B = 6. A fresh process ran the same nodes with the same cutoff of 5. Selecting the original archive revision reproduced the stored total of 7 and contributor A. Loading the latest archive produced 15 from A and B. The record IDs explain membership, and the archive revision establishes which values those IDs had. [Versioned datasets](https://docs.kedro.org/en/1.8.0/catalog-data/how_to_configure_the_data_catalog/)
+
 ## Choosing the boundary
 
 Put reusable functions in a pipeline module and expose `create_pipeline()` for discovery. The project registry returns a dictionary of named pipelines. Plain `kedro run` selects `__default__`. The tutorial combines registered pipelines there. A registered pipeline outside that composition requires explicit selection. `kedro registry describe` and `kedro registry list` expose what the CLI sees. Selective discovery saves imports in large projects when registration uses `find_pipelines()` and avoids eager module-level imports. Discovery warns and skips invalid imports by default. Use `raise_errors=True` when a missing pipeline must fail the inventory check. [Modular pipelines](https://docs.kedro.org/en/1.8.0/build/modular_pipelines/) · [Registry](https://docs.kedro.org/en/1.8.0/build/pipeline_registry/) · [Execution](https://docs.kedro.org/en/1.8.0/build/run_a_pipeline/)

@@ -123,18 +123,18 @@ The inventory covers 93 authored pages outside deployment, 18 deployment pages a
 | [Deployment](https://docs.kedro.org/en/1.8.0/deploy/) | Index distinguishes single-machine and distributed routes and marks Argo and Batch legacy. |
 | [Distributed deployment](https://docs.kedro.org/en/1.8.0/deploy/distributed/) | Separate tasks need shared catalog storage and explicit graph scheduling. |
 | [Nodes grouping in Kedro: pipelines, tags, and namespaces](https://docs.kedro.org/en/1.8.0/deploy/nodes_grouping/) | Validate boundaries and cycles in the target environment before deployment. |
-| [Package an entire Kedro project](https://docs.kedro.org/en/1.8.0/deploy/package_a_project/) | Wheel and config archive are separate, with local config excluded. |
+| [Package an entire Kedro project](https://docs.kedro.org/en/1.8.0/deploy/package_a_project/) | Produces a wheel and separate configuration archive. Check the [actual exclusion pattern](deployment.md) before sharing local configuration. |
 | [Single-machine deployment](https://docs.kedro.org/en/1.8.0/deploy/single_machine/) | Container, package and checkout are alternative execution routes. |
-| [Apache Airflow](https://docs.kedro.org/en/1.8.0/deploy/supported-platforms/airflow/) | Plugin can group memory-connected nodes or namespaces into tasks. |
-| [Amazon EMR Serverless](https://docs.kedro.org/en/1.8.0/deploy/supported-platforms/amazon_emr_serverless/) | Spark job uses S3 entrypoint rather than Docker CMD, with aligned image and EMR versions. |
+| [Apache Airflow](https://docs.kedro.org/en/1.8.0/deploy/supported-platforms/airflow/) | The plugin generates an Airflow DAG grouped by memory connections or namespace. Astro uses a shared disk, MWAA needs remote storage, and the Kubernetes examples run selected nodes in separate pods. |
+| [Amazon EMR Serverless](https://docs.kedro.org/en/1.8.0/deploy/supported-platforms/amazon_emr_serverless/) | EMR ignores the image’s `CMD` and `ENTRYPOINT`. The Spark recipe aligns image and EMR versions, supplies an S3 entry point and configuration, and checks job status and stored outputs. Separate jobs need scheduling. |
 | [Amazon SageMaker integration](https://docs.kedro.org/en/1.8.0/deploy/supported-platforms/amazon_sagemaker/) | External kedro-sagemaker plugin supplies integration. |
 | [Argo Workflows (outdated documentation that needs review)](https://docs.kedro.org/en/1.8.0/deploy/supported-platforms/argo/) | Outdated recipe creates one container per node with external storage. |
-| [AWS Batch](https://docs.kedro.org/en/1.8.0/deploy/supported-platforms/aws_batch/) | Custom driver submits namespace jobs and remains online for completion. |
-| [AWS Step Functions](https://docs.kedro.org/en/1.8.0/deploy/supported-platforms/aws_step_functions/) | CDK builds dependency levels from namespace groups as Lambda tasks. |
+| [AWS Batch](https://docs.kedro.org/en/1.8.0/deploy/supported-platforms/aws_batch/) | The driver submits namespace groups with dependencies and stays online until they finish. The deployment index marks the recipe as legacy. |
+| [AWS Step Functions](https://docs.kedro.org/en/1.8.0/deploy/supported-platforms/aws_step_functions/) | CDK maps namespace groups to Lambda tasks that exchange files through S3. Each group must fit Lambda limits, and each level waits for the entire preceding level. |
 | [Azure ML pipelines](https://docs.kedro.org/en/1.8.0/deploy/supported-platforms/azure/) | External kedro-azureml plugin supports image and code-upload workflows. |
 | [Dagster](https://docs.kedro.org/en/1.8.0/deploy/supported-platforms/dagster/) | Community plugin translates a project into Dagster. |
-| [Dask](https://docs.kedro.org/en/1.8.0/deploy/supported-platforms/dask/) | Custom runner uses scheduler datasets and worker hook managers. |
-| [Deploying Kedro on Databricks](https://docs.kedro.org/en/1.8.0/deploy/supported-platforms/databricks/) | Databricks Connect executes Spark remotely and needs remotely accessible data. |
+| [Dask](https://docs.kedro.org/en/1.8.0/deploy/supported-platforms/dask/) | The custom runner uses scheduler-backed datasets and worker hook managers. The scheduler-side `_load` fallback omits a return, and the resume example calls catalog methods absent from the 1.8.0 [catalog API](https://docs.kedro.org/en/1.8.0/api/io/kedro.io.DataCatalog/). |
+| [Deploying Kedro on Databricks](https://docs.kedro.org/en/1.8.0/deploy/supported-platforms/databricks/) | Covers Git folders, Databricks Connect with remote Spark and shared data paths, and the community plugin that builds Asset Bundles and Jobs. |
 | [Kubeflow Pipelines](https://docs.kedro.org/en/1.8.0/deploy/supported-platforms/kubeflow/) | External kedro-kubeflow plugin runs pipelines on Kubeflow. |
 | [Prefect](https://docs.kedro.org/en/1.8.0/deploy/supported-platforms/prefect/) | Flow recipe was tested on Kedro 0.18.10 and Prefect 2.10.17. |
 | [VertexAI](https://docs.kedro.org/en/1.8.0/deploy/supported-platforms/vertexai/) | External kedro-vertexai plugin supplies the Vertex AI route. |
