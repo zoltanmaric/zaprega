@@ -57,7 +57,10 @@ def plan_weekly_resets(
             # Show the first deadline; later eligibility depends on unobserved usage.
             break
         spent = (check - balance_at) * (points_per_hour or 0) / 3600
-        short_window_qualifies = short_window_eligible_until is not None and check < short_window_eligible_until
+        short_window_qualifies = short_window_eligible_until is not None and (
+            check < short_window_eligible_until
+            or (reason == "beforeExpiry" and expiry == short_window_eligible_until)
+        )
         if remaining - spent >= 80 and not short_window_qualifies:
             suggestion["reason"] = "checkEligibility"
             continue

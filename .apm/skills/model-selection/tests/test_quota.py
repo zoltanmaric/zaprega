@@ -157,7 +157,11 @@ class QuotaTest(unittest.TestCase):
 
         # Either covered allowance can qualify. Ignore an older short-window
         # reading once it would have refreshed before the credit expires.
-        for short_refresh, expected in [(epoch + 2 * 3600, "beforeExpiry"), (epoch + 60, "checkEligibility")]:
+        for short_refresh, expected in [
+            (epoch + 2 * 3600, "beforeExpiry"),
+            (epoch + 3600, "beforeExpiry"),
+            (epoch + 60, "checkEligibility"),
+        ]:
             payload["rateLimitsByLimitId"]["codex"]["secondary"] = window(90, reset=short_refresh)
             plan = self.record(payload)["codex"]["primary"]["weeklyProjection"]
             self.assertEqual(plan["suggestions"][0]["reason"], expected)
