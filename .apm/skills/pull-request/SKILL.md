@@ -19,8 +19,6 @@ When the user says **chisel**, read the whole change against its original base, 
 
 Propose cutting roughly 80% of the explored changes. Use that target to challenge whole ideas and layers. Judge each cut by what the user would lose. Keep the behavior and evidence needed for the outcome even when that means retaining more. Name what to keep or rebuild and why, then list concrete cuts and their costs. Let the user push back before applying them. Leave discarded published ideas in the closed PR, where its diff and discussion remain available. Before rewriting its branch or cutting unpublished edits, check what the PR actually preserves. Save any work the cuts would otherwise erase in a local commit or patch. Split surviving work only when it earns separate review.
 
-For pipeline changes, review the executable graph with the Kedro skill. Follow a representative record through a fork and its downstream consumers.
-
 ## Lifecycle protocol
 
 - At PR creation, ready-time and review, apply the fission tests to work proposed for shipping. Defer them for exploratory work while brainstorming:
@@ -62,6 +60,8 @@ name remaining gaps in the verdict and reuse
 supported answers while they cover the proposed revision.
 
 ## Review findings
+
+For pipeline changes, use the Kedro skill to follow a representative record through the executable graph. Where the path forks, trace the downstream consumers.
 
 For each test, identify the user-visible failure or invariant it protects.
 Question fixtures that duplicate production logic and assertions that only freeze implementation details.
