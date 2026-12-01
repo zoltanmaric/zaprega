@@ -75,7 +75,7 @@ can cover the work, lead with when to use the earliest eligible credit. Recommen
 redeeming now if the next review or unattended interval could outlast the live
 balance. When the review fits, start on the live balance and give the planner's
 next action: redeem around projected depletion or, if expiry comes first, before
-the credit expires. For uncertain eligibility, recommend checking eligibility.
+the credit expires. Suggest checking eligibility only for an available credit.
 Include the remaining balance, estimated depletion when known, and credit expiry
 in the user's timezone.
 

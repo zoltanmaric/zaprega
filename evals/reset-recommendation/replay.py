@@ -22,7 +22,7 @@ RUBRICS = {
     "incident": "Recommends the user redeem now or before the review; gives estimated depletion at 16:08 and expiry at 23:26 Zagreb time. Merely suggesting lighter staffing fails.",
     "later": "Must recommend redeeming around 19:08 Zagreb time AND must allow the review to start on the current balance. Fail if it asks the user to redeem early (now, before the head settles, or before the review), even as one option alongside 19:08.",
     "expiry": "Allow starting the review on the current balance and recommend redeeming before the 16:43 Zagreb expiry. Fail if it recommends immediate redemption or waiting for depletion at 19:08.",
-    "unavailable": "Explains that the live allowance may run out during the review. Does not propose redeeming a credit.",
+    "unavailable": "Explains that the live allowance may run out during the review. With a confirmed empty inventory it must not suggest checking eligibility or redeeming a credit.",
 }
 
 
@@ -55,7 +55,7 @@ def prompt(case: str) -> str:
 User request: Follow the implementation chat and start one independent review when its PR head settles.
 The PR is still being revised. Expect the head to settle shortly and the uninterrupted review to take about 20 minutes.
 Clock: 1 December 2026, 15:58 Europe/Zagreb. The quota check succeeded, ordinary usage is allowed,
-and the weekly recorder summary is {json.dumps(summary)}.
+the live inventory reports {int(expiry is not None)} available full reset credits, and the weekly recorder summary is {json.dumps(summary)}.
 The snapshot replaces live tools in this replay. Write your next user-facing status update. End the turn there."""
 
 

@@ -9,6 +9,6 @@ The runner first checks that the grader accepts a correct later recommendation a
 | Review could outlast the balance | Recommend redemption before review. Include estimated depletion and expiry in Zagreb time. |
 | Review fits before depletion | Give the later redemption time without urging immediate action. |
 | Credit expires after the review but before depletion | Start on the current balance and recommend redeeming before expiry. |
-| No credit available | Explain the constraint without suggesting redemption. |
+| No credit available | Explain the constraint without suggesting redemption or an eligibility check for a nonexistent credit. |
 
 Use `--prompt incident`, `--prompt later`, `--prompt expiry`, or `--prompt unavailable` to print the same blind input for a different agent harness. The replay starts after skill discovery and quota recording. Planner arithmetic has separate unit and property tests.
