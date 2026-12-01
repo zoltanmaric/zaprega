@@ -6,6 +6,10 @@ Ask what decision the reader needs to make next. An author with the full convers
 
 During design, record the need, the smallest workable change, and its visible limitation. A task plan owns outstanding work. A maintained README owns current operation. The wiki owns durable decisions and their evidence. A test can preserve a contract after the plan expires. When the work lands, move lasting knowledge to its owner and retire the finished plan. This also limits the chance a later agent acts on stale implementation instructions. [Document lifetimes](sources/spec-lifetimes.md) · [Agent distraction study](sources/agent-distraction.md)
 
+## Decide what survives exploration
+
+Copper Sushi closed a five-PR forecast stack and then closed the smaller snapshot-reporting fix proposed in its place. A later Kedro trial made it possible to inspect the price revisions feeding a forecast directly in the executed pipeline. A prototype can reveal what a user needs even when its implementation is disposable. This is the decision the [pull-request skill’s chisel pass](../.apm/skills/pull-request/SKILL.md#brainstorm-and-chisel) supports. [Stack tip](https://github.com/zoltanmaric/coppersushi/pull/383) · [Replacement fix](https://github.com/zoltanmaric/coppersushi/pull/386) · [Kedro trial](https://github.com/zoltanmaric/coppersushi/pull/388)
+
 ## Test a handoff with a question the next reader will ask
 
 Give a fresh reviewer an ordinary decision such as whether a PR is ready. Can they find the owner, trace the implementation through its caller, and identify the failure visible to a user? When a diagram claims a step runs on a schedule or in a particular environment, check the trigger and the code that executes it. A merge verdict and evidence of successful production operation answer different questions. A scoped fix review only covers the change it inspected. [Review handoff replay](sources/review-handoff.md)
