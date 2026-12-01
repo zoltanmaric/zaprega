@@ -11,3 +11,7 @@ Added [ML release guidance](ml-releases.md) on portable artifacts, lineage, data
 ## 2026-11-30 · Pull-request workflow
 
 Recorded the shared [readiness policy and ownership of PR procedures](harness-distribution.md#what-to-extract-together).
+
+## 2026-12-01 · Pull-request workflow
+
+Recorded the [forecast cleanup behind the chisel decision](design-and-review-handoffs.md#decide-what-survives-exploration).
