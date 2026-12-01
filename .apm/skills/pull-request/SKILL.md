@@ -19,10 +19,6 @@ When the user says **chisel**, read the whole change against its original base, 
 
 Propose cutting roughly 80% of the explored changes. Use that target to challenge whole ideas and layers. Judge each cut by what the user would lose. Keep the behavior and evidence needed for the outcome even when that means retaining more. Name what to keep or rebuild and why, then list concrete cuts and their costs. Let the user push back before applying them. Leave discarded published ideas in the closed PR, where its diff and discussion remain available. Before rewriting its branch or cutting unpublished edits, check what the PR actually preserves. Save any work the cuts would otherwise erase in a local commit or patch. Split surviving work only when it earns separate review.
 
-## Contributing from a consumer checkout
-
-The base harness is Zaprega. When a shared skill needs a change, check its owner in `apm.lock.yaml`. Edit the deployed skill in the consumer checkout and try it on the task that exposed the problem. Before reinstalling or updating the dependency, run `apm export-patch`. Apply the retained edits at the base recorded in the patch when preparing the upstream PR. Export uses the pristine locked package cache. Preserve any edits made directly in that cache before restoring the locked source for export. APM reports skipped files; carry intended changes to compiled instructions into their upstream source explicitly.
-
 ## Lifecycle protocol
 
 - At PR creation, ready-time and review, apply the fission tests to work proposed for shipping. Defer them for exploratory work while brainstorming:
@@ -142,3 +138,7 @@ Prerequisite: `gh extension install github/gh-stack` — official, but not bundl
 - **Fix a lower layer**: `gh stack checkout <layer>`, commit, `gh stack rebase`, `gh stack push`.
 - **Insert or reorder layers**: GitHub only grows a stack at the top, so `submit` and `link` cannot retarget a stacked PR onto a new layer below it, and `init` refuses on a branch that is already stacked. Rewrite ancestry with `git rebase --onto` and push the rebased branches; `gh stack unstack <stack-number>` (PRs and branches untouched; the bare form refuses when the stack holds a merged layer); `gh pr edit <n> --base <lower>` for each PR whose base moves; `gh stack link <b1> … <bn>` to create the stack on GitHub; `gh stack init <b1> … <bn> --base <trunk>` for local tracking.
 - **After a partial merge**: `gh stack sync --prune`.
+
+## Contributing from a consumer checkout
+
+The base harness is Zaprega. When a shared skill needs a change, check its owner in `apm.lock.yaml`. Edit the deployed skill in the consumer checkout and try it on the task that exposed the problem. Before reinstalling or updating the dependency, run `apm export-patch`. Apply the retained edits at the base recorded in the patch when preparing the upstream PR. Export uses the pristine locked package cache. Preserve any edits made directly in that cache before restoring the locked source for export. APM reports skipped files; carry intended changes to compiled instructions into their upstream source explicitly.
