@@ -37,8 +37,20 @@ For follow-up reviews of specific fixes, default to the lightest suitable model.
 Match reasoning effort to difficulty. Do not launch duplicate attempts by default.
 
 Use all applicable quota windows: remaining capacity, time until reset and task scope.
-Compare observed consumption rates with the recorder's sustainable rate (remaining
-percentage points divided by hours until reset). Its early/late rates describe
+Use the recorder's sustainable rate as the baseline. For the Codex weekly window,
+check the live `rateLimitResetCredits.credits` for available, unexpired
+`codexRateLimits` credits. Assume each will be used by expiry, earliest first.
+For a cluster expiring before the scheduled refresh, budget through its last
+expiry: divide remaining points plus 100 for each earlier credit by hours until
+that deadline. Plan to redeem each credit on depletion or just before expiry.
+Check intermediate expiries: if redemption would discard a balance, subtract
+those unused points or pace that interval separately. The last credit funds
+the following interval. After the cluster, resume weekly pacing unless another
+expiry falls sooner. Recheck live quota, refresh time and credits after redemption.
+Use this planned pace for model and concurrency choices; redemption is up to the user.
+
+Compare the applicable pace with the recorder's observed consumption.
+Its early/late rates describe
 observations, not a forecast or per-model cost. Sparse or brief coverage does not
 establish a full-window trend. Do not infer spare capacity in one bucket from another.
 Respect live availability flags and retry delays even if a percentage suggests room.
