@@ -113,7 +113,7 @@ def parse_window(value: object, name: str) -> UsageWindow | None:
     return UsageWindow(windowDurationMins=duration, usedPercent=percent, resetsAt=resets_at)
 
 
-def parse_reading(value: object) -> tuple[str, dict[str, QuotaWindows]]:
+def parse_reading(value: object, *, require_complete_codex: bool = False) -> tuple[str, dict[str, QuotaWindows]]:
     if not isinstance(value, dict):
         raise ValueError("Quota response must be an object")
     account = value.get("accountId")
@@ -144,6 +144,10 @@ def parse_reading(value: object) -> tuple[str, dict[str, QuotaWindows]]:
             parse_window(limits.get("primary"), "primary"),
             parse_window(limits.get("secondary"), "secondary"),
         )
+        if require_complete_codex and bucket == "codex":
+            for name, window in zip(("primary", "secondary"), windows[bucket]):
+                if limits.get(name) is not None and window is None:
+                    raise ValueError(f"incomplete Codex {name} window; retrieve a complete reading before deciding speed")
     return account, windows
 
 
@@ -378,17 +382,18 @@ def record(value: object, log_path: Path) -> dict[str, dict[str, WindowSummary |
 
 
 def speed_decision(reading: object, forecast_data: object, now: int) -> dict:
-    """Compare speed and manual redemption for the live, weekly-only Codex allowance."""
+    """Compare weekly actions and surface any other window that could change the choice."""
     forecast = parse_forecast(forecast_data)
-    _, buckets = parse_reading(reading)
+    _, buckets = parse_reading(reading, require_complete_codex=True)
     if not isinstance(reading, dict) or reading.get("ordinaryUsageAllowed") is not True:
         raise ValueError("ordinary usage must be confirmed available before choosing a speed")
     windows = [window for window in buckets.get("codex", ()) if window is not None]
-    if len(windows) != 1 or windows[0]["windowDurationMins"] != 10080:
-        raise ValueError("speed policy requires a single weekly Codex window; assess other limits separately")
+    weekly = [window for window in windows if window["windowDurationMins"] == 10080]
+    if len(weekly) != 1:
+        raise ValueError("speed policy requires one identifiable weekly Codex window")
     if reading.get("rateLimitResetCredits") is None:
         raise ValueError("speed policy requires the live reset credit inventory")
-    window = windows[0]
+    window = weekly[0]
     balance = int((100 - Decimal(str(window["usedPercent"]))) * 100)
     expiries = tuple(credit_expiries(reading))
     choices = best_actions(forecast, now, balance, window["resetsAt"], expiries)
@@ -396,10 +401,15 @@ def speed_decision(reading: object, forecast_data: object, now: int) -> dict:
         return {"status": "infeasible", "reason": "No policy funds every stated workload and the repeating tail."}
     best = choices[0]
     return {
-        "status": "recommended",
+        "status": "recommended" if len(windows) == 1 else "conditionalOnOtherWindows",
+        "otherWindows": [w for w in windows if w is not window],
         "speed": best.speed,
         "redeemCreditExpiringAt": min(e for e in expiries if e > now) if best.redeem else None,
-        "alternatives": [choice._asdict() for choice in choices],
+        "alternatives": [
+            {"speed": choice.speed, "redeem": choice.redeem,
+             "opportunityCostSeconds": max(0.0, best.relative_seconds - choice.relative_seconds)}
+            for choice in choices
+        ],
     }
 
 

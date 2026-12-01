@@ -2,6 +2,7 @@
 
 import itertools
 import json
+import math
 from pathlib import Path
 import random
 import subprocess
@@ -12,6 +13,7 @@ import unittest
 
 SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
 sys.path.insert(0, str(SCRIPTS))
+from quota import speed_decision
 from speed_policy import Block, Forecast, Work, WEEK, best_actions, parse_forecast
 
 DAY = WEEK // 7
@@ -31,7 +33,7 @@ class SpeedTests(unittest.TestCase):
         blocks = [block(Work(1000, 3500, 100)), block(Work(5000, 6000, 200), True)]
         result = solve(blocks, 4500, credits=(DAY + 1,))
         self.assertEqual(result[0][:2], ("Fast", False))
-        self.assertEqual(result[0].discounted_seconds, 280)
+        self.assertEqual(result[0].relative_seconds, 280)
         at_refill = solve(blocks[1:], 1000, credits=(1,))
         self.assertEqual(at_refill[0][:2], ("Fast", True))
 
@@ -50,8 +52,18 @@ class SpeedTests(unittest.TestCase):
         tail = Work(1000, 3000, 120)
         result = solve([block(Work(1000, 3000, 5))], 9000, 7 * DAY, tail=tail)
         self.assertEqual(result[0][:2], ("Standard", False))
-        self.assertAlmostEqual(result[0].discounted_seconds, 0.9 * 120 + 0.9**7 * 120 / (1 - 0.9**7))
+        self.assertAlmostEqual(result[0].relative_seconds - result[1].relative_seconds, 0.9 * 120 - 5)
         self.assertFalse(solve([block(IDLE)], tail=Work(1500, 1500, 0)))
+
+    def test_expiring_credit_is_kept_when_fast_fits_forever_either_way(self):
+        actions = solve([block(Work(100, 200, 10), True)], 5000, 5 * DAY,
+                        (1,), Work(100, 200, 120), gamma=0.99)
+        self.assertEqual(actions[0][:2], ("Fast", False))
+
+    def test_near_undiscounted_tail_keeps_one_second_upgrade_visible(self):
+        actions = solve([block(Work(0, 0, 1))], tail=Work(0, 0, 100), gamma=math.nextafter(1., 0.))
+        self.assertEqual(actions[0][:2], ("Fast", False))
+        self.assertAlmostEqual(actions[0].relative_seconds - actions[1].relative_seconds, 1)
 
     def test_expected_future_value_and_hard_feasibility_in_every_outcome(self):
         now = block(Work(0, 6000, 45))
@@ -104,7 +116,7 @@ class SpeedTests(unittest.TestCase):
                            natural * DAY, tuple(d * DAY for d in expiry_days))
             self.assertEqual(set(expected), {a[:2] for a in actual})
             for a in actual:
-                self.assertAlmostEqual(expected[a[:2]], a.discounted_seconds)
+                self.assertAlmostEqual(expected[a[:2]], a.relative_seconds)
 
     def test_cli_and_invalid_forecast(self):
         work = dict(standardBps=100, fastBps=200, savedSeconds=60)
@@ -119,6 +131,14 @@ class SpeedTests(unittest.TestCase):
             result = subprocess.run([sys.executable, str(SCRIPTS / "quota.py"), "speed", "--forecast", str(path)],
                                     input=json.dumps(reading), text=True, capture_output=True, check=True)
             self.assertEqual(json.loads(result.stdout)["speed"], "Fast")
+        short = dict(windowDurationMins=300, usedPercent=100, resetsAt=int(time.time()) + 600)
+        reading["rateLimits"]["secondary"] = short
+        conditional = speed_decision(reading, forecast, int(time.time()))
+        self.assertEqual(conditional["status"], "conditionalOnOtherWindows")
+        self.assertEqual(conditional["otherWindows"], [short])
+        short["resetsAt"] = None
+        with self.assertRaisesRegex(ValueError, "incomplete Codex secondary"):
+            speed_decision(reading, forecast, int(time.time()))
         for field, invalid in [("blockSeconds", 11), ("discountPerBlock", 1), ("blocks", []),
                                ("tail", dict(standardBps=True, fastBps=10, savedSeconds=0))]:
             with self.subTest(field=field), self.assertRaises(ValueError):

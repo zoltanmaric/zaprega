@@ -84,7 +84,7 @@ def parse_forecast(data: object) -> Forecast:
 class Action(NamedTuple):
     speed: str
     redeem: bool
-    discounted_seconds: float
+    relative_seconds: float
 
 
 def best_actions(forecast: Forecast, now: int, balance: int, refresh: int,
@@ -152,7 +152,9 @@ def best_actions(forecast: Forecast, now: int, balance: int, refresh: int,
     for state in layers[-1]:
         points, due, _ = state
         count = (due - horizon + step - 1) // step
-        values[state] = tail_cycle(points, count) + gamma ** count * perpetuity
+        # Subtract the same full-week continuation at the forecast boundary.
+        # Near gamma=1 its absolute value can dwarf even whole seconds saved today.
+        values[state] = tail_cycle(points, count) + math.expm1(count * math.log(gamma)) * perpetuity
 
     for i in reversed(range(len(forecast.blocks))):
         previous = {}
@@ -165,12 +167,19 @@ def best_actions(forecast: Forecast, now: int, balance: int, refresh: int,
                     if values[after] != -math.inf
                 ]
                 if i == 0:
-                    # Stable sorting preserves no-redemption then Standard on ties.
-                    return sorted(actions, key=lambda a: a.discounted_seconds, reverse=True)
+                    # Ignore sub-microsecond differences when choosing between actions.
+                    # Stable order preserves the credit first, then prefers Standard.
+                    ranked = []
+                    while actions:
+                        best = max(action.relative_seconds for action in actions)
+                        chosen = next(action for action in actions if best - action.relative_seconds <= 1e-6)
+                        ranked.append(chosen)
+                        actions.remove(chosen)
+                    return ranked
                 if not actions:
                     expected = -math.inf
                     break
-                expected += probability * max(a.discounted_seconds for a in actions)
+                expected += probability * max(a.relative_seconds for a in actions)
             previous[state] = expected
         values = previous
     raise AssertionError("current workload is required")
