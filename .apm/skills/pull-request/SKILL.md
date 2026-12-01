@@ -61,6 +61,8 @@ supported answers while they cover the proposed revision.
 
 ## Review findings
 
+For pipeline changes, use the Kedro skill to follow a representative record through the executable graph. Where the path forks, trace the downstream consumers.
+
 For each test, identify the user-visible failure or invariant it protects.
 Question fixtures that duplicate production logic and assertions that only freeze implementation details.
 For harness changes, check skill discovery, dependencies and whether instructions expand permissions.
