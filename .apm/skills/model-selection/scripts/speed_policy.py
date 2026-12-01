@@ -88,7 +88,7 @@ class Action(NamedTuple):
 
 
 def best_actions(forecast: Forecast, now: int, balance: int, refresh: int,
-                 expiries: tuple[int, ...]) -> list[Action]:
+                 expiries: tuple[int, ...], *, short_window_eligible_now: bool = False) -> list[Action]:
     """Rank feasible current actions. Future actions can adapt when the next workload is revealed."""
     step, gamma, tail = forecast.step, forecast.discount, forecast.tail
     if refresh <= now:
@@ -126,10 +126,11 @@ def best_actions(forecast: Forecast, now: int, balance: int, refresh: int,
         points, due, credit = state
         at = now + index * step
         for redeem in (False, True):
-            if redeem and (not forecast.blocks[index].can_redeem or points >= 8000 or credit == len(credits)):
+            eligible = points < 8000 or (index == 0 and short_window_eligible_now)
+            if redeem and (not forecast.blocks[index].can_redeem or not eligible or credit == len(credits)):
                 continue
             available = FULL if redeem else points
-            next_due = at + WEEK if redeem else due
+            next_due = at + WEEK if redeem and points < FULL else due
             for speed, cost, gain in (("Standard", job.standard, 0), ("Fast", job.fast, job.saved_seconds)):
                 if available >= cost:
                     after = advance(at + step, available - cost, next_due, credit + int(redeem))

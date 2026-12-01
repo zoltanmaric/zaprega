@@ -102,6 +102,6 @@ stopping Fast when Standard wins or Fast cannot keep work funded. If both fit
 equally well, preserve the credit, then prefer Standard. Recheck at the next
 decision or after a refill. A historical burn rate alone cannot identify the
 cost or benefit of Fast. State assumptions or give conditional advice when
-workload evidence is missing. For `conditionalOnOtherWindows`, check both speeds and reset eligibility
+workload evidence is missing. For `conditionalOnOtherWindows` or `weeklyInfeasibleUnderAssumptions`, check both speeds and reset eligibility
 against the returned live windows before recommending an action. Weekly cost in
 percentage points does not give the percentage cost in a five-hour window.

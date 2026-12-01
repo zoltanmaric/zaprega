@@ -396,13 +396,21 @@ def speed_decision(reading: object, forecast_data: object, now: int) -> dict:
     window = weekly[0]
     balance = int((100 - Decimal(str(window["usedPercent"]))) * 100)
     expiries = tuple(credit_expiries(reading))
-    choices = best_actions(forecast, now, balance, window["resetsAt"], expiries)
+    other = [w for w in windows if w is not window]
+    short_eligible = any(w["windowDurationMins"] == 300 and w["usedPercent"] > 20
+                         and w["resetsAt"] > now for w in other)
+    choices = best_actions(forecast, now, balance, window["resetsAt"], expiries,
+                           short_window_eligible_now=short_eligible)
     if not choices:
-        return {"status": "infeasible", "reason": "No policy funds every stated workload and the repeating tail."}
+        return {
+            "status": "weeklyInfeasibleUnderAssumptions" if other else "infeasible",
+            "otherWindows": other,
+            "reason": "No weekly plan funds this forecast under the modeled redemption opportunities.",
+        }
     best = choices[0]
     return {
         "status": "recommended" if len(windows) == 1 else "conditionalOnOtherWindows",
-        "otherWindows": [w for w in windows if w is not window],
+        "otherWindows": other,
         "speed": best.speed,
         "redeemCreditExpiringAt": min(e for e in expiries if e > now) if best.redeem else None,
         "alternatives": [

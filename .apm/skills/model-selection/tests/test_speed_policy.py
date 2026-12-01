@@ -136,6 +136,21 @@ class SpeedTests(unittest.TestCase):
         conditional = speed_decision(reading, forecast, int(time.time()))
         self.assertEqual(conditional["status"], "conditionalOnOtherWindows")
         self.assertEqual(conditional["otherWindows"], [short])
+        # Current five-hour use can unlock a weekly refill. Future short-window
+        # eligibility is unknown and must remain conditional in either direction.
+        now = int(time.time())
+        reading["rateLimitResetCredits"]["credits"] = [
+            {"status": "available", "resetType": "codexRateLimits", "expiresAt": now + 60}]
+        large = dict(standardBps=9500, fastBps=9800, savedSeconds=60, probability=1)
+        forecast["blocks"] = [dict(canRedeem=True, outcomes=[large])]
+        forecast["tail"] = dict(standardBps=0, fastBps=0, savedSeconds=0)
+        funded = speed_decision(reading, forecast, now)
+        self.assertEqual(funded["status"], "conditionalOnOtherWindows")
+        self.assertEqual(funded["redeemCreditExpiringAt"], now + 60)
+        forecast["blocks"][0]["canRedeem"] = False
+        constrained = speed_decision(reading, forecast, now)
+        self.assertEqual(constrained["status"], "weeklyInfeasibleUnderAssumptions")
+        self.assertEqual(constrained["otherWindows"], [short])
         short["resetsAt"] = None
         with self.assertRaisesRegex(ValueError, "incomplete Codex secondary"):
             speed_decision(reading, forecast, int(time.time()))
