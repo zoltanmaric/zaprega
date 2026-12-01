@@ -10,6 +10,8 @@ Start from a request the service must answer. Publish the artifacts it needs wit
 
 Trace an output back through the steps that produced it. Record the input revisions each step actually read, its effective settings, the code revision, the runtime and dependency versions, and the output revision. If two runs read the same inputs with different settings, each result should lead back to its own run. A lineage record explains what ran. To claim that a workflow can skip a repeated computation, also test which changes invalidate the saved output.
 
+For a worked pipeline example, see [following a result through Kedro](knowledge/kedro/index.md). It distinguishes evidence about a run, an artifact version and an individual record.
+
 ## What did validation establish?
 
 Before testing a candidate, decide which data, predictive quality and serving checks must pass for promotion. Set their acceptance criteria and withhold the release if a required check fails or lacks evidence.

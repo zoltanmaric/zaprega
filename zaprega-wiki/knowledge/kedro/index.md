@@ -1,0 +1,39 @@
+# Following a result through a Kedro pipeline
+
+Kedro builds a graph from the same declarations its runner executes. A node calls a Python function. Its named inputs and outputs are datasets. If two nodes read the same dataset, the graph shows the branch. A transformation hidden inside a function has no separate edge to inspect. Those properties make Kedro useful for explaining both model predictions and results assembled from many source files. [Kedro 1.8.0 pipeline introduction](https://docs.kedro.org/en/1.8.0/build/pipeline_introduction/) · [Nodes](https://docs.kedro.org/en/1.8.0/build/nodes/)
+
+## What can a reader actually recover?
+
+| Reader’s question | Where to look | What the answer establishes |
+| --- | --- | --- |
+| What can produce this dataset? | Kedro-Viz Flowchart or a project snapshot built at the relevant code revision | Declared dependencies. The snapshot can locate a node function in a project file. |
+| What ran? | Kedro-Viz Workflow for a supported run | The latest run’s node statuses, durations, dataset operations and failure traceback where available. |
+| What did the reader load? | A persisted dataset at an explicit version, plus its catalog settings | The artifact and how the reader interpreted it. A preview of today’s latest version can differ from the run’s input. |
+| Which records explain this value? | Record keys retained across transforms, join keys or a saved mapping, and the actual input revisions | Membership of a particular result. A dataset dependency alone supplies no row-level mapping. |
+| Can a later process reproduce it? | Load the identified artifacts in a fresh process, rerun with the recorded settings, then compare the result | Evidence for that replay. A successful graph inspection answers a different question. |
+
+The first three rows describe available interfaces. The last two are verification methods a project can build on them. A project snapshot has parameter **names** and configured dataset locations. The HTTP snapshot can return a failure in a 200 response. Inspect its status before consuming the fields. [Project inspection](https://docs.kedro.org/en/1.8.0/inspect/inspect-project/) · [Serving](https://docs.kedro.org/en/1.8.0/extend/serving/) · [Dataset versions](https://docs.kedro.org/en/1.8.0/catalog-data/how_to_configure_the_data_catalog/) · [Kedro-Viz 12.6.0 Workflow](https://github.com/kedro-org/kedro-viz/blob/v12.6.0/docs/workflow-view.md)
+
+## Two ways to test the trace
+
+**Forecast.** Pick one delivery interval and one output quantile. Follow the input revision eligible at the issue cutoff through feature construction to that prediction. At the model input, the trace forks. One branch identifies the fitted artifact, training window and training data revision. The other identifies the features supplied for this interval. If the first visible input is a prepared snapshot, trace its producer back to the original archive. To test a deployed inference boundary, start a new process and load the saved model there. [Release verification](../../ml-releases.md) · [Kedro’s example training pipeline](https://docs.kedro.org/en/1.8.0/tutorials/add_another_pipeline/)
+
+**Batch analysis.** Pick one reported measurement in a summary table. Follow its record ID through the group or join that produced it to the contributing observations, then to the source file revisions. A filename can identify a partition while a record ID identifies a row within it. If a filter discards an observation, an output-only preview cannot tell a reader why. An explicit validation result or rejected-record table can preserve that answer. To test a batch boundary, reload the saved intermediate and check the same IDs and aggregate against the original result. These are illustrative designs for either project to adapt. [Partitioned datasets](https://docs.kedro.org/en/1.8.0/catalog-data/partitioned_and_incremental_datasets/) · [Explicit validation nodes](https://docs.kedro.org/en/1.8.0/integrations-and-plugins/great_expectations/)
+
+## Inspecting a value in Kedro-Viz
+
+Click a dataset to inspect a preview. The tabular guide shows how to set `metadata.kedro-viz.preview_args.nrows`. This changes the displayed sample. The number of rows processed is a separate measurement. A custom dataset can implement `preview()` and return a table with `columns`, `index` and `data`. For a trace, a useful adapter filters by a stable record key before taking the sample and adds observed dtypes to the column labels. Compute full dimensions separately and label them as such. [Tabular previews](https://github.com/kedro-org/kedro-viz/blob/v12.6.0/docs/preview_pandas_datasets.md) · [Custom dataset previews](https://github.com/kedro-org/kedro-viz/blob/v12.6.0/docs/preview_custom_datasets.md)
+
+Click a function to understand its logic. A node can supply an experimental `preview_fn`. A text preview can show the declared output schema, including rules that observed column types cannot express. It has no automatic access to the actual arguments and return value of a historical invocation. To preserve those, record them or their versioned references at execution time. [Node previews in Kedro](https://docs.kedro.org/en/1.8.0/build/nodes/#how-to-add-preview-functions-to-nodes) · [Node previews in Viz](https://github.com/kedro-org/kedro-viz/blob/v12.6.0/docs/preview_nodes.md)
+
+Kedro-Viz 12.6.0 documents Workflow for a full `kedro run` with `SequentialRunner`. It reads `.viz/kedro_pipeline_events.json` for the latest run. Its guide excludes partial selections and the thread and process runners. Keep identifiable run evidence separately when training, inference or independent batch stages must remain inspectable after the next execution. [Workflow view and limits](https://github.com/kedro-org/kedro-viz/blob/v12.6.0/docs/workflow-view.md)
+
+## Read by task
+
+- [Set up a project and resolve its configuration](projects.md)
+- [Declare, select and execute a graph](pipelines.md)
+- [Store, version and validate datasets](catalog.md)
+- [Develop, debug and extend a project](development.md)
+- [Deploy a pipeline across process and storage boundaries](deployment.md)
+- [Look up a Python API contract](api.md)
+- [Find any page in the 1.8.0 manual](sources.md)

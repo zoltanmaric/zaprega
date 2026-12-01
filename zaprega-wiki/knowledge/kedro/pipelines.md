@@ -1,0 +1,75 @@
+# Declaring and executing the graph
+
+A node binds a callable to dataset names. A list of input names supplies positional arguments. A dictionary maps Python argument names to catalog names. For a dictionary output, the keys refer to the function’s returned mapping and the values name the output datasets. One side may be empty, for example when reading an external service. If a reader needs to see the service response, give it a named output and declare its downstream consumers. Kedro derives order from those dependencies. Two producers claiming the same logical output, or a cycle, make the pipeline invalid. [Nodes](https://docs.kedro.org/en/1.8.0/build/nodes/) · [Pipeline API](https://docs.kedro.org/en/1.8.0/api/pipeline/kedro.pipeline.Pipeline/)
+
+This small batch keeps the contributing record IDs when it computes a total. A reader can see why observation A contributes 7 and observation B contributes nothing. It runs with Kedro core and the Python standard library.
+
+```python
+from csv import DictReader
+from io import StringIO
+
+from kedro.io import DataCatalog, MemoryDataset
+from kedro.pipeline import Pipeline, node
+from kedro.runner import SequentialRunner
+
+
+def parse_archive(text):
+    observations = {}
+    for row in DictReader(StringIO(text)):
+        key = row["id"]
+        if key in observations:
+            raise ValueError(f"Duplicate observation ID: {key}")
+        observations[key] = int(row["value"])
+    return observations
+
+
+def select_records(records, rule):
+    return {key: value for key, value in records.items() if value >= rule}
+
+
+def summarise(records):
+    return {"total": sum(records.values()), "source_ids": sorted(records)}
+
+
+analysis = Pipeline([
+    node(parse_archive, "archive", "observations", name="parse_archive"),
+    node(
+        select_records,
+        {"records": "observations", "rule": "params:inclusion_rule"},
+        "eligible_records",
+        name="select_records",
+    ),
+    node(summarise, "eligible_records", "summary", name="summarise"),
+])
+
+catalog = DataCatalog({
+    "archive": MemoryDataset("id,value\nA,7\nB,2\n"),
+    "params:inclusion_rule": MemoryDataset(5),
+})
+output = SequentialRunner().run(analysis, catalog)
+assert output["summary"].load() == {"total": 7, "source_ids": ["A"]}
+```
+
+## Choosing the boundary
+
+Put reusable functions in a pipeline module and expose `create_pipeline()` for discovery. The project registry returns a dictionary of named pipelines. Plain `kedro run` selects `__default__`. The tutorial combines registered pipelines there. A registered pipeline outside that composition requires explicit selection. `kedro registry describe` and `kedro registry list` expose what the CLI sees. Selective discovery saves imports in large projects when registration uses `find_pipelines()` and avoids eager module-level imports. Discovery warns and skips invalid imports by default. Use `raise_errors=True` when a missing pipeline must fail the inventory check. [Modular pipelines](https://docs.kedro.org/en/1.8.0/build/modular_pipelines/) · [Registry](https://docs.kedro.org/en/1.8.0/build/pipeline_registry/) · [Execution](https://docs.kedro.org/en/1.8.0/build/run_a_pipeline/)
+
+Use a pipeline namespace to instantiate the same calculation with different data or parameters. Expose or map inputs and outputs that connect to the enclosing graph. Node names stay distinct, and the viewer can collapse the nested graph. Node-level namespaces group labels visually. Tags select overlapping sets of nodes. For deployment, check the actual dependencies and storage at every group boundary. [Namespaces](https://docs.kedro.org/en/1.8.0/build/namespaces/) · [Deployment](deployment.md)
+
+## Starting partway through
+
+| Intent | Selection | Required input |
+| --- | --- | --- |
+| Run a named training or reporting path | `kedro run --pipelines <name>` | Every free input of that path |
+| Recompute descendants of a transformation | `--from-nodes <name>` | Inputs to the selected starting nodes and other dependencies entering the slice |
+| Stop at a result | `--to-outputs <name>` | Inputs to its selected upstream graph |
+| Revisit one step | `--nodes <name>` | Each of its named inputs must already be loadable |
+| Regenerate absent outputs | `--only-missing-outputs` | Persisted datasets whose existence the adapter can report |
+
+When selecting from several inputs, one selected path can still produce another selected input. Inspect the resulting slice. Missing-output selection uses existence. If code, parameters or source contents change under the same name, an old output can still exist. The slicing tutorial shows an older `run_only_missing()` call. The tagged runner implements `run(..., only_missing_outputs=True)` and returns output **dataset objects**. Call `.load()` for their values. In a one-node 1.8.0 check, doubling 7 saved 14 to JSON. Changing the parameter to 9 and setting `--only-missing-outputs` kept 14. A normal rerun saved 18. [Slicing](https://docs.kedro.org/en/1.8.0/build/slice_a_pipeline/) · [1.8.0 runner implementation](https://github.com/kedro-org/kedro/blob/1.8.0/kedro/runner/runner.py#L60-L101)
+
+## Choosing a runner
+
+The sequential runner is the default. The thread runner allows independent branches to progress together in one process. The process runner uses multiprocessing and a `SharedMemoryDataCatalog`. The CLI chooses the corresponding catalog. Python callers choose it themselves. Check that adapters and objects survive serialization before choosing processes, especially cloud clients and Spark objects. The guide uses the thread runner for Spark. `--runner-params` configures the runner, including worker limits. Asynchronous dataset reads and writes are a separate option for the sequential and process runners and require thread-safe adapters. [Run a pipeline](https://docs.kedro.org/en/1.8.0/build/run_a_pipeline/) · [PySpark](https://docs.kedro.org/en/1.8.0/integrations-and-plugins/pyspark_integration/)
+
+A generator node can stream chunks if the reader provides them and the writer can append them. A decorator that materialises the iterator changes that behavior. The guide excludes asynchronous I/O for generator nodes. An LLM context node is another special case: it builds a dataset containing a model instance, prompts and any constructed tools. A downstream node owns the model call. The graph exposes the context’s declared dependencies. [Generator nodes](https://docs.kedro.org/en/1.8.0/build/nodes/#how-to-use-generator-functions-in-a-node) · [LLM context nodes](https://docs.kedro.org/en/1.8.0/build/llm_context_node/)
