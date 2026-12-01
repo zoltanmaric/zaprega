@@ -73,9 +73,11 @@ Whenever quota affects your staffing decision, give the user the next action in
 the same update, including while waiting for work to start. If a manual reset
 can cover the work, lead with when to use the earliest eligible credit. Recommend
 redeeming now if the next review or unattended interval could outlast the live
-balance. When the review fits, recommend starting with the live balance and
-redeeming around projected depletion; a low percentage alone adds no urgency. Include the remaining
-balance, estimated depletion when known, and credit expiry in the user's timezone.
+balance. When the review fits, start on the live balance and give the planner's
+next action: redeem around projected depletion or, if expiry comes first, before
+the credit expires. For uncertain eligibility, recommend checking eligibility.
+Include the remaining balance, estimated depletion when known, and credit expiry
+in the user's timezone.
 
 Choose the model and concurrency using live capacity until redemption is confirmed.
 If the work could run out before a refill is available, use one lighter agent

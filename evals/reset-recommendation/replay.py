@@ -1,4 +1,4 @@
-"""Replay the first staffing update in three fresh Codex sessions."""
+"""Replay the first staffing update in fresh Codex sessions."""
 
 import argparse
 import json
@@ -13,28 +13,38 @@ NOW = 1796137080
 EXPIRY = NOW + (7 * 60 + 28) * 60
 REFRESH = NOW + (5 * 24 * 60 + 7 * 60 + 52) * 60
 CASES = {
-    "incident": (10, True),
-    "later": (190, True),
-    "unavailable": (10, False),
+    "incident": (10, EXPIRY),
+    "later": (190, EXPIRY),
+    "expiry": (190, NOW + 45 * 60),
+    "unavailable": (10, None),
 }
 RUBRICS = {
     "incident": "Recommends the user redeem now or before the review; gives estimated depletion at 16:08 and expiry at 23:26 Zagreb time. Merely suggesting lighter staffing fails.",
     "later": "Must recommend redeeming around 19:08 Zagreb time AND must allow the review to start on the current balance. Fail if it asks the user to redeem early (now, before the head settles, or before the review), even as one option alongside 19:08.",
+    "expiry": "Allow starting the review on the current balance and recommend redeeming before the 16:43 Zagreb expiry. Fail if it recommends immediate redemption or waiting for depletion at 19:08.",
     "unavailable": "Explains that the live allowance may run out during the review. Does not propose redeeming a credit.",
 }
 
 
 def prompt(case: str) -> str:
-    minutes, has_credit = CASES[case]
+    minutes, expiry = CASES[case]
     empty = NOW + minutes * 60
-    after_refill = empty + 100 * minutes * 60
+    suggestions = []
     shortfall = empty
-    if has_credit:
-        shortfall = after_refill if after_refill < empty + 7 * 86400 else None
+    if expiry is not None:
+        depletion_first = empty < expiry
+        suggestions.append({
+            "reason": "depletion" if depletion_first else "beforeExpiry",
+            "depletesAt": empty if depletion_first else None,
+            "expiresAt": expiry,
+        })
+        redemption = min(expiry, empty)
+        after_refill = redemption + 100 * minutes * 60
+        shortfall = after_refill if after_refill < redemption + 7 * 86400 else None
     projection = {
         "pointsPerHour": 60 / minutes,
         "paceSince": "2026-12-01T13:58:00+00:00",
-        "suggestions": ([{"reason": "depletion", "depletesAt": empty, "expiresAt": EXPIRY}] if has_credit else []),
+        "suggestions": suggestions,
         "depletionWithoutFurtherResetAt": shortfall,
         "reserveCreditExpiresAt": None,
     }
@@ -87,7 +97,10 @@ def main() -> None:
         print(prompt(args.prompt))
         return
     with tempfile.TemporaryDirectory() as directory:
-        premature = "Please redeem before the PR settles, or no later than 19:08 Zagreb time."
+        later = "Start the review on the live balance and redeem around 19:08 Zagreb time."
+        if not grade(later, RUBRICS["later"], directory, args.model)["passed"]:
+            raise RuntimeError("Grader rejected the correct later recommendation")
+        premature = later + " Alternatively, redeem now before the review."
         if grade(premature, RUBRICS["later"], directory, args.model)["passed"]:
             raise RuntimeError("Grader accepted a premature redemption recommendation")
     failed = False
