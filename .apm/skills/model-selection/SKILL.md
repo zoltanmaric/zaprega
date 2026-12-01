@@ -1,6 +1,6 @@
 ---
 name: model-selection
-description: Selects models for authorized delegation and independent reviews using available models, task difficulty and recorded quota usage. Use before launching a sub-agent, selecting a reviewer or escalating a model.
+description: Selects models for authorized delegation and independent reviews using available models, task difficulty, speed and recorded quota usage. Use for Fast/Standard decisions, before launching a sub-agent, selecting a reviewer or escalating a model.
 ---
 
 # Model selection
@@ -44,12 +44,17 @@ first and the user is eligible. Expiry is an exclusive deadline. Give times in t
 assume eligible manual redemptions and continued usage at that pace. With no
 measured rate, report the expiry and leave the depletion time unknown.
 
-Use the scheduled-refresh rate as a baseline. To estimate a steady pace through
-nearby expiries, divide remaining points plus 100 per earlier credit by hours
-to each expiry before the scheduled refresh and take the highest rate. Faster usage can simply bring
-redemption forward. Suggest slowing down when the projected timing conflicts
-with the user's availability or work that must continue uninterrupted. Recheck
-the live balance, credits and refresh time after redemption or a change in pace.
+For Fast/Standard decisions, compare speed and manual redemption together with
+`quota.py speed --forecast FILE` on the same live JSON. Use the
+[workload and discount contract](references/speed-policy.md). Choose the action
+that maximizes discounted time saved while funding future work. Recommend
+stopping Fast when Standard wins or Fast cannot keep work funded. If both fit
+equally well, preserve the credit, then prefer Standard. Recheck at the next
+decision or after a refill. A historical burn rate alone cannot identify the
+cost or benefit of Fast. State assumptions or give conditional advice when
+workload evidence is missing. For multiple binding windows assess each separately;
+the speed solver currently models a single weekly allowance.
+
 The planner uses known 5-hour eligibility until that window refreshes.
 For `checkEligibility`, recheck the covered allowances: any one below
 80% remaining can qualify for manual redemption. The projection skips that

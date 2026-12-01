@@ -22,6 +22,7 @@ from pathlib import Path
 import sys
 from typing import TypedDict
 
+from speed_policy import best_actions, parse_forecast
 from reset_projection import ResetPlan, plan_weekly_resets
 
 
@@ -376,6 +377,32 @@ def record(value: object, log_path: Path) -> dict[str, dict[str, WindowSummary |
     }
 
 
+def speed_decision(reading: object, forecast_data: object, now: int) -> dict:
+    """Compare speed and manual redemption for the live, weekly-only Codex allowance."""
+    forecast = parse_forecast(forecast_data)
+    _, buckets = parse_reading(reading)
+    if not isinstance(reading, dict) or reading.get("ordinaryUsageAllowed") is not True:
+        raise ValueError("ordinary usage must be confirmed available before choosing a speed")
+    windows = [window for window in buckets.get("codex", ()) if window is not None]
+    if len(windows) != 1 or windows[0]["windowDurationMins"] != 10080:
+        raise ValueError("speed policy requires a single weekly Codex window; assess other limits separately")
+    if reading.get("rateLimitResetCredits") is None:
+        raise ValueError("speed policy requires the live reset credit inventory")
+    window = windows[0]
+    balance = int((100 - Decimal(str(window["usedPercent"]))) * 100)
+    expiries = tuple(credit_expiries(reading))
+    choices = best_actions(forecast, now, balance, window["resetsAt"], expiries)
+    if not choices:
+        return {"status": "infeasible", "reason": "No policy funds every stated workload and the repeating tail."}
+    best = choices[0]
+    return {
+        "status": "recommended",
+        "speed": best.speed,
+        "redeemCreditExpiringAt": min(e for e in expiries if e > now) if best.redeem else None,
+        "alternatives": [choice._asdict() for choice in choices],
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(
         description=(
@@ -384,16 +411,24 @@ def main() -> None:
         ),
         epilog="Invalid input or a log error exits with status 1 and a message on stderr.",
     )
-    parser.add_argument("command", choices=("record",))
+    parser.add_argument("command", choices=("record", "speed"))
     parser.add_argument(
         "--log",
         type=Path,
         default=Path("~/.local/state/agent-quota/usage.csv"),
         help="CSV log path (default: %(default)s)",
     )
+    parser.add_argument("--forecast", type=Path, help="workload forecast JSON for the speed command")
     args = parser.parse_args()
+    if (args.command == "speed") != (args.forecast is not None):
+        parser.error("use --forecast with the speed command")
     try:
-        summaries = record(json.load(sys.stdin), args.log.expanduser())
+        reading = json.load(sys.stdin)
+        if args.command == "speed":
+            forecast = json.loads(args.forecast.read_text())
+            summaries = speed_decision(reading, forecast, int(datetime.now(timezone.utc).timestamp()))
+        else:
+            summaries = record(reading, args.log.expanduser())
     except (ValueError, OSError, RuntimeError, csv.Error) as error:
         parser.exit(1, f"{parser.prog}: {error}\n")
     print(json.dumps(summaries))
