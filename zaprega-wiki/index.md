@@ -11,7 +11,14 @@
 
 - [Preparing and verifying an ML release](ml-releases.md) — what to publish, how to trace a result, and what a release test establishes.
 
+## Pipeline engineering
+
+- [Tracing results with Kedro 1.8.0](knowledge/kedro/index.md) — follow a forecast or batch measurement back to the records and artifacts that produced it.
+- [Project configuration](knowledge/kedro/projects.md) · [Pipeline execution](knowledge/kedro/pipelines.md) · [Datasets and validation](knowledge/kedro/catalog.md) · [Development and extensions](knowledge/kedro/development.md) · [Deployment](knowledge/kedro/deployment.md) · [Python API](knowledge/kedro/api.md)
+
 ## Evidence
+
+- [Kedro 1.8.0 documentation inventory](knowledge/kedro/sources.md) — page-level source guide and scope.
 
 - [TensorFlow guides to ML releases](sources/tensorflow-release-checks.md)
 

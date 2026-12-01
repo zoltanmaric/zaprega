@@ -15,3 +15,9 @@ Recorded the shared [readiness policy and ownership of PR procedures](harness-di
 ## 2026-12-01 · Pull-request workflow
 
 Recorded the [forecast cleanup behind the chisel decision](design-and-review-handoffs.md#decide-what-survives-exploration).
+
+## 2026-12-01 · Pipeline engineering
+
+Added [Kedro 1.8.0](knowledge/kedro/index.md) and its [source inventory](knowledge/kedro/sources.md). The guide traces a forecast and a batch measurement across graph definitions, stored versions and record keys, and identifies the run evidence each step needs.
+
+The [Kedro skill](../.apm/skills/kedro/SKILL.md) makes the guide discoverable during system design and pipeline work. This is an explicitly chosen default. In two fresh Codex sessions, both system-design questions opened the guide. The forecast handoff answer used it to trace training and inference. The concurrent document rename answer stayed on HTTP semantics.
