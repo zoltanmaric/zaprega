@@ -2,6 +2,26 @@
 
 A node binds a callable to dataset names. A list of input names supplies positional arguments. A dictionary maps Python argument names to catalog names. For a dictionary output, the keys refer to the function’s returned mapping and the values name the output datasets. One side may be empty, for example when reading an external service. If a reader needs to see the service response, give it a named output and declare its downstream consumers. Kedro derives order from those dependencies. Two producers claiming the same logical output, or a cycle, make the pipeline invalid. [Nodes](https://docs.kedro.org/en/1.8.0/build/nodes/) · [Pipeline API](https://docs.kedro.org/en/1.8.0/api/pipeline/kedro.pipeline.Pipeline/)
 
+## Naming a public step
+
+Read the typed signature as a sentence. Given these inputs, what does the function do, and what can its caller assume about the result? For a collection or table, ask what one item or row represents. A pure function can use a precise verb such as `select`. A result type can carry the unit or state that gives the operation meaning. [Naming research and functional domain modeling](../../sources/naming-functions-and-types.md)
+
+Copper Sushi's historical feature requests illustrate two questions a caller can answer from a signature. The date arguments stay the same in all three versions (abbreviated below).
+
+| Signature | What the caller learns |
+| --- | --- |
+| `historical_issues(...) -> tuple[FeatureIssue, ...]` | “Issue” leaves it unclear whether a forecast has already been issued. |
+| `historical_feature_requests(...) -> tuple[FeatureRequest, ...]` | The function constructs requests for historical feature inputs. |
+| `historical_feature_requests(...) -> list[DeliveryDayFeatureRequest]` | The element type identifies one request per delivery day. The outer type also changed from tuple to list. |
+
+At the second revision, the registered training step passes those requests to `requested_quarters`, which expands each day into quarter-hour intervals. That distinction between a request and the rows it produces matters at the point of use. [First rename](https://github.com/zoltanmaric/coppersushi/commit/f990fd684d8b33b68035ab36a5fce3062553eefb) · [Second rename](https://github.com/zoltanmaric/coppersushi/commit/37a431fb12f6cbc0e0874c0292e3d71a12836660) · [Training consumer](https://github.com/zoltanmaric/coppersushi/blob/37a431fb12f6cbc0e0874c0292e3d71a12836660/forecasts/pipelines/training/pipeline.py#L22-L32)
+
+The three forecast products later shared one `prepare_delivery_intervals` namespace. Expanding it reveals a product-specific wrapper, its `delivery_day_feature_requests` output, and the shared `build_delivery_intervals` function. Training supplies a window. Inference supplies a delivery date and an optional issue time that changes the information cutoff. Both wrappers call the same request builder. The wrapper source shows that call, while the graph exposes the requests that a reader can inspect. Product-qualified dataset keys distinguish the values each product produced. [Shared graph and product wrappers](https://github.com/zoltanmaric/coppersushi/commit/4841ec76b4bf1e4456a94486b52d9eb6198e44ab)
+
+A confusing name can expose a redundant step. An early evaluator called a compatibility check `pin_model_versions` and returned the bundle it received. The revised evaluator selects and validates the versions serving each delivery day once. Forecasting and scoring both read its `scheduled_model_versions` result. Backtest calls this evaluator after training, and a standalone entry point supplies saved versions and features. [Earlier handoff](https://github.com/zoltanmaric/coppersushi/blob/22ebce088771171b484528cff77345d8376ef40c/forecasts/pipelines/evaluate_model_versions/pipeline.py) · [Shared evaluation graph](https://github.com/zoltanmaric/coppersushi/blob/b9b1bfcffd2c877d9d3392797452907e7401c384/forecasts/pipelines/evaluate_model_versions/pipeline.py)
+
+## Worked batch trace
+
 This small batch keeps the contributing record IDs when it computes a total. A reader can see why observation A contributes 7 and observation B contributes nothing. It runs with Kedro core and the Python standard library.
 
 ```python
@@ -54,7 +74,7 @@ In a two-process replay of this example, the producer saved the CSV archive and 
 
 ## Organising public pipelines
 
-Give each workflow that users run by name its own package under `src/<package>/pipelines/`. For example, `kedro pipeline create reporting` scaffolds `pipelines/reporting/` with the following files, plus a parameters file and test structure. One folder per pipeline is Kedro's recommended layout. [Source inventory](sources.md#building-pipelines) · [Kedro 1.8.0 modular pipelines](https://docs.kedro.org/en/1.8.0/build/modular_pipelines/)
+Kedro’s scaffold gives each public workflow its own package under `src/<package>/pipelines/`. Explicit registration also supports keeping a workflow in the package that owns its implementation. For example, `kedro pipeline create reporting` scaffolds `pipelines/reporting/` with the following files, plus a parameters file and test structure. One folder per pipeline is Kedro's recommended layout. [Source inventory](sources.md#building-pipelines) · [Kedro 1.8.0 modular pipelines](https://docs.kedro.org/en/1.8.0/build/modular_pipelines/)
 
 | File in `pipelines/reporting/` | Responsibility |
 | --- | --- |
