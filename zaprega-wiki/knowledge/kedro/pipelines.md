@@ -6,7 +6,15 @@ A node binds a callable to dataset names. A list of input names supplies positio
 
 Read the typed signature as a sentence. Given these inputs, what does the function do, and what can its caller assume about the result? For a collection or table, ask what one item or row represents. A pure function can use a precise verb such as `select`. A result type can carry the unit or state that gives the operation meaning. [Naming research and functional domain modeling](../../sources/naming-functions-and-types.md)
 
-Copper Sushi first renamed `training_issues` to `training_feature_requests`. The training window determined which inputs to request for historical dates. Calling the items “issues” suggested that forecasts had already been issued. A later change renamed `FeatureRequest` to `DeliveryDayFeatureRequest`. A caller reading `list[DeliveryDayFeatureRequest]` can now distinguish a request for a delivery day from the quarter-hour feature rows it produces. The two edits clarify different facts about the same handoff. [Operation rename](https://github.com/zoltanmaric/coppersushi/commit/f990fd684d8b33b68035ab36a5fce3062553eefb) · [Result type and consumer](https://github.com/zoltanmaric/coppersushi/commit/37a431fb12f6cbc0e0874c0292e3d71a12836660)
+Copper Sushi's historical feature requests illustrate two questions a caller can answer from a signature. The date arguments stay the same in all three versions (abbreviated below).
+
+| Signature | What the caller learns |
+| --- | --- |
+| `historical_issues(...) -> tuple[FeatureIssue, ...]` | “Issue” leaves it unclear whether a forecast has already been issued. |
+| `historical_feature_requests(...) -> tuple[FeatureRequest, ...]` | The function requests feature inputs for historical dates. |
+| `historical_feature_requests(...) -> list[DeliveryDayFeatureRequest]` | Each request covers one delivery day. |
+
+The registered training step passes those requests to `requested_quarters`, which expands each day into quarter-hour intervals. That distinction between a request and the rows it produces matters at the point of use. [First rename](https://github.com/zoltanmaric/coppersushi/commit/f990fd684d8b33b68035ab36a5fce3062553eefb) · [Second rename](https://github.com/zoltanmaric/coppersushi/commit/37a431fb12f6cbc0e0874c0292e3d71a12836660) · [Training consumer](https://github.com/zoltanmaric/coppersushi/blob/37a431fb12f6cbc0e0874c0292e3d71a12836660/forecasts/pipelines/training/pipeline.py#L22-L32)
 
 ## Worked batch trace
 
