@@ -6,14 +6,6 @@ A node binds a callable to dataset names. A list of input names supplies positio
 
 Read the typed signature as a sentence. Given these inputs, what does the function do, and what can its caller assume about the result? For a collection or table, ask what one item or row represents. A pure function can use a precise verb such as `select`. A result type can carry the unit or state that gives the operation meaning. [Naming research and functional domain modeling](../../sources/naming-functions-and-types.md)
 
-A mapping key describes which inputs share a result. Two training windows can end on the same day and start on different days, so an end date alone can conflate distinct calibration histories. Shortening the evaluation period leaves the training history unchanged. A date alias would explain how to look up the reference. The existing `TrainingWindow` expresses what the reference belongs to. Publication pairs the models and reference by that window. A regression test exercises different training starts with the same end date. [Implementation and lookup test](https://github.com/zoltanmaric/coppersushi/commit/6cdd9493ecaa5012cac8eeb676c8ebd5d765e661)
-
-For a predicate, read the question at the call site. Copper Sushi changed `reports_only_gateway_connect_timeout(response.body)` to `is_gateway_connect_timeout(response.body)`. The caller asks whether the response qualifies as a gateway connect timeout. The docstring specifies the narrower condition: the connect timeout must be its sole error. [Predicate and caller](https://github.com/zoltanmaric/coppersushi/commit/f804fa9daa0413b431cb435571b7c14d54eb483c)
-
-A dataset can play different roles for different consumers. Copper Sushi calls the observed market price a *price actual*. Training and scoring both read actuals, but select revisions at different cutoffs. The component vocabulary defines the value and the relationship that changes its use. [Price actual](https://github.com/zoltanmaric/coppersushi/blob/100821080fe0ba39c399b78be72f1cf41e0604c0/forecasts/ONTOLOGY.md#price-actual)
-
-A reader inspecting a forecast row can recognise its saved model version by the first delivery date and product in its ID. A fingerprint suffix distinguishes versions built for the same window. Replay retains the ID. A separate publication timestamp orders releases for that window. The row also names the prediction method that supplied the forecast. [Model version and selected model](https://github.com/zoltanmaric/coppersushi/blob/d2355bea0585dfa2f2f9178f5655b9c0504b46e2/forecasts/ONTOLOGY.md#forecast-model-version)
-
 Copper Sushi's historical feature requests illustrate two questions a caller can answer from a signature. The date arguments stay the same in all three versions (abbreviated below).
 
 | Signature | What the caller learns |
