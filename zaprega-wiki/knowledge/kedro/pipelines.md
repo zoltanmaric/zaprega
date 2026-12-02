@@ -6,6 +6,8 @@ A node binds a callable to dataset names. A list of input names supplies positio
 
 Read the typed signature as a sentence. Given these inputs, what does the function do, and what can its caller assume about the result? For a collection or table, ask what one item or row represents. A pure function can use a precise verb such as `select`. A result type can carry the unit or state that gives the operation meaning. [Naming research and functional domain modeling](../../sources/naming-functions-and-types.md)
 
+A dataset can play different roles for different consumers. An observed market price can serve as a training label or as the actual against which a forecast is scored. Naming the value as an observed price lets both readers recognise it. If the consumers select different revisions, the selection step or its cutoff input can make that difference visible.
+
 Copper Sushi's historical feature requests illustrate two questions a caller can answer from a signature. The date arguments stay the same in all three versions (abbreviated below).
 
 | Signature | What the caller learns |
