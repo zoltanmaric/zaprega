@@ -4,7 +4,7 @@ An agent can finish a task successfully and still leave the next session unable 
 
 ## What the admission trials exposed
 
-Two trials exposed different admission errors. A paper about drying ink yielded no finding about responsive layout, but one screening answer still created a digest. In another trial, a digest preserved an unadopted dashboard idea by recording why the team might defer it. The [wiki skill](../.apm/skills/llm-wiki/SKILL.md) owns the admission criteria. [Observed failures and controls](sources/wiki-adoption-trials.md)
+A paper about drying ink yielded no finding about responsive layout, but one screening answer still created a digest. The [replay grader](../evals/wiki-checkout/README.md) also checks that an unadopted dashboard idea stays out of project memory. The [wiki skill](../.apm/skills/llm-wiki/SKILL.md) owns the admission criteria. [Observed failures and controls](sources/wiki-adoption-trials.md)
 
 ## Where to look and write
 
