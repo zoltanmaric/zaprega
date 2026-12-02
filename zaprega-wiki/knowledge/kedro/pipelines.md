@@ -11,8 +11,8 @@ Copper Sushi's historical feature requests illustrate two questions a caller can
 | Signature | What the caller learns |
 | --- | --- |
 | `historical_issues(...) -> tuple[FeatureIssue, ...]` | “Issue” leaves it unclear whether a forecast has already been issued. |
-| `historical_feature_requests(...) -> tuple[FeatureRequest, ...]` | The function requests feature inputs for historical dates. |
-| `historical_feature_requests(...) -> list[DeliveryDayFeatureRequest]` | Each request covers one delivery day. |
+| `historical_feature_requests(...) -> tuple[FeatureRequest, ...]` | The function constructs requests for historical feature inputs. |
+| `historical_feature_requests(...) -> list[DeliveryDayFeatureRequest]` | The element type identifies one request per delivery day. The outer type also changed from tuple to list. |
 
 The registered training step passes those requests to `requested_quarters`, which expands each day into quarter-hour intervals. That distinction between a request and the rows it produces matters at the point of use. [First rename](https://github.com/zoltanmaric/coppersushi/commit/f990fd684d8b33b68035ab36a5fce3062553eefb) · [Second rename](https://github.com/zoltanmaric/coppersushi/commit/37a431fb12f6cbc0e0874c0292e3d71a12836660) · [Training consumer](https://github.com/zoltanmaric/coppersushi/blob/37a431fb12f6cbc0e0874c0292e3d71a12836660/forecasts/pipelines/training/pipeline.py#L22-L32)
 
