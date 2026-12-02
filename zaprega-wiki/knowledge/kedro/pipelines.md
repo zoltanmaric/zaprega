@@ -8,7 +8,7 @@ Read the typed signature as a sentence. Given these inputs, what does the functi
 
 A dataset can play different roles for different consumers. Copper Sushi calls the observed market price a *price actual*. Training and scoring both read actuals, but select revisions at different cutoffs. The component vocabulary defines the value and the relationship that changes its use. [Price actual](https://github.com/zoltanmaric/coppersushi/blob/100821080fe0ba39c399b78be72f1cf41e0604c0/forecasts/ONTOLOGY.md#price-actual)
 
-A reader inspecting a forecast row also needs to recognise the saved model version from its ID. Prefer a concise, readable identifier that distinguishes versions built for the same window and stays stable on replay. The selected prediction method has its own name. [Model version and selected model](https://github.com/zoltanmaric/coppersushi/blob/100821080fe0ba39c399b78be72f1cf41e0604c0/forecasts/ONTOLOGY.md#forecast-model-version)
+A reader inspecting a forecast row can recognise its saved model version by the first delivery date and product in its ID. A fingerprint suffix distinguishes versions built for the same window. Replay retains the ID. A separate publication timestamp orders releases for that window. The row also names the prediction method that supplied the forecast. [Model version and selected model](https://github.com/zoltanmaric/coppersushi/blob/d2355bea0585dfa2f2f9178f5655b9c0504b46e2/forecasts/ONTOLOGY.md#forecast-model-version)
 
 Copper Sushi's historical feature requests illustrate two questions a caller can answer from a signature. The date arguments stay the same in all three versions (abbreviated below).
 
