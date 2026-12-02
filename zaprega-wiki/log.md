@@ -24,6 +24,8 @@ The [Kedro skill](../.apm/skills/kedro/SKILL.md) makes the guide discoverable du
 
 ## 2026-12-02 · Pipeline engineering
 
+Added a fresh-process check of every public dataset preview to the [Kedro skill](../.apm/skills/kedro/SKILL.md#verify-public-dataset-previews). [Rule provenance](sources/rule-provenance.md#kedro-viz-dataset-previews)
+
 Documented [one folder per public Kedro workflow](knowledge/kedro/pipelines.md#organising-public-pipelines), how discovery finds its factory, and when to share a function or compose a graph.
 
 In the [forecast rebuild](https://github.com/zoltanmaric/coppersushi/pull/400), the Viz stages `evaluate_forecasts` and `forecast_delivery_days` had factories called `scoring_pipeline` and `forecast_pipeline`. The [Kedro guide](knowledge/kedro/pipelines.md) now distinguishes single-purpose stage names, discovery factories and shared operations whose names remain visible within each caller.

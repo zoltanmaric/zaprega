@@ -14,3 +14,9 @@ Before implementing a public step, read the function name, input and result type
 Trace each public node parameter from configuration through the registered pipeline. Decode serialized values after configuration overrides are applied and pass the domain type to every consumer. Exercise supported defaults and overrides through the real configuration boundary. A type hint alone does not establish the runtime type.
 
 For a product pipeline review, open the product’s graph for the revision under review. Follow the affected operation’s output through its downstream readers, including forks. Give the reviewer the graph link, the dataset and operation names visible there, and one question they can answer by tracing the change. If the view is missing or stale, identify the affected revision and what you could verify from the registered pipeline. Use run-bound evidence for claims about a particular execution.
+
+## Verify public dataset previews
+
+When verifying dataset previews in Kedro-Viz, start a fresh Viz process for the release or run under review. Inspect the preview for every dataset shown on the collapsed public graph. Check what it contains, which release or run supplied it, and which numbers describe the displayed sample or the full dataset. Report empty or unavailable previews. Distinguish a dataset with zero records from a preview that failed to load.
+
+In Zaprega, see [why this rule exists](../../../zaprega-wiki/sources/rule-provenance.md#kedro-viz-dataset-previews). In a consumer, the same entry is at `apm_modules/zoltanmaric/zaprega/zaprega-wiki/sources/rule-provenance.md#kedro-viz-dataset-previews` in the verified dependency.
