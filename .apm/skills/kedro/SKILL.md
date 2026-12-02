@@ -15,4 +15,4 @@ Trace each public node parameter from configuration through the registered pipel
 
 When verifying a pipeline in Kedro-Viz, start a fresh Viz process for the release or run under review. Inspect the preview for every dataset shown on the collapsed public graph. Check what it contains, which release or run supplied it, and which numbers describe the displayed sample or the full dataset. Report empty or unavailable previews. Distinguish a dataset with zero records from a preview that failed to load.
 
-[Why this rule exists](../../../zaprega-wiki/sources/rule-provenance.md#kedro-viz-dataset-previews) in the Zaprega checkout or its verified dependency copy.
+In Zaprega, see [why this rule exists](../../../zaprega-wiki/sources/rule-provenance.md#kedro-viz-dataset-previews). In a consumer, the same entry is at `apm_modules/zoltanmaric/zaprega/zaprega-wiki/sources/rule-provenance.md#kedro-viz-dataset-previews` in the verified dependency.
