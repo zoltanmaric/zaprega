@@ -52,9 +52,25 @@ assert output["summary"].load() == {"total": 7, "source_ids": ["A"]}
 
 In a two-process replay of this example, the producer saved the CSV archive and JSON summary using versioned `TextDataset` and `JSONDataset` adapters from `kedro-datasets` 10.0.0. It then published a second archive with A = 9 and B = 6. A fresh process ran the same nodes with the same cutoff of 5. Selecting the original archive revision reproduced the stored total of 7 and contributor A. Loading the latest archive produced 15 from A and B. The record IDs explain membership, and the archive revision establishes which values those IDs had. [Versioned datasets](https://docs.kedro.org/en/1.8.0/catalog-data/how_to_configure_the_data_catalog/)
 
-## Choosing the boundary
+## Organising public pipelines
 
-Put reusable functions in a pipeline module and expose `create_pipeline()` for discovery. The project registry returns a dictionary of named pipelines. Plain `kedro run` selects `__default__`. The tutorial combines registered pipelines there. A registered pipeline outside that composition requires explicit selection. `kedro registry describe` and `kedro registry list` expose what the CLI sees. Selective discovery saves imports in large projects when registration uses `find_pipelines()` and avoids eager module-level imports. Discovery warns and skips invalid imports by default. Use `raise_errors=True` when a missing pipeline must fail the inventory check. [Modular pipelines](https://docs.kedro.org/en/1.8.0/build/modular_pipelines/) · [Registry](https://docs.kedro.org/en/1.8.0/build/pipeline_registry/) · [Execution](https://docs.kedro.org/en/1.8.0/build/run_a_pipeline/)
+Give each workflow that users run by name its own package under `src/<package>/pipelines/`. For example, `kedro pipeline create reporting` scaffolds `pipelines/reporting/` with the following files, plus a parameters file and test structure. One folder per pipeline is Kedro's recommended layout. [Source inventory](sources.md#building-pipelines) · [Kedro 1.8.0 modular pipelines](https://docs.kedro.org/en/1.8.0/build/modular_pipelines/)
+
+| File in `pipelines/reporting/` | Responsibility |
+| --- | --- |
+| `nodes.py` | Define the workflow's node functions. |
+| `pipeline.py` | Define `create_pipeline()`, which returns a `Pipeline` with the node and dataset wiring. |
+| `__init__.py` | Export the factory with `from .pipeline import create_pipeline`. |
+
+Let `register_pipelines()` in `src/<package>/pipeline_registry.py` use `find_pipelines()`. Discovery imports the workflow package, calls the exposed factory, checks that it returns a `Pipeline`, and uses the folder name as the registry key. Discovery warns and skips invalid imports by default. Use `raise_errors=True` when a missing pipeline must fail the inventory check. [Registry](https://docs.kedro.org/en/1.8.0/build/pipeline_registry/)
+
+`kedro registry list` shows the key and `kedro registry describe reporting` lists the registered nodes. Run it with `kedro run --pipelines reporting`. Plain `kedro run` selects `__default__`, whose composition is set by the registry. A workflow outside that composition requires explicit selection. Selective discovery saves imports when registration uses `find_pipelines()` and avoids eager module-level imports. [Execution](https://docs.kedro.org/en/1.8.0/build/run_a_pipeline/) · [CLI reference](https://docs.kedro.org/en/1.8.0/getting-started/commands_reference/#kedro-registry)
+
+## Sharing functions and composing graphs
+
+When two workflows need the same calculation with different inputs, import the function from a shared Python module outside the discovery tree. Each workflow wires it into its own node. Give both node declarations distinct names and output datasets if they will run together.
+
+When workflows need the same upstream graph, compose it as a `Pipeline`, for example `Pipeline([prepare, reporting])`. If `prepare` writes `clean_records` and `reporting` reads it, that name connects them. The composed run produces `clean_records` before reporting. Running the reporting pipeline alone requires that input to be loadable through the catalog. An internal subgraph can stay with its owner and be composed without a separate registry entry. [Pipeline objects](https://docs.kedro.org/en/1.8.0/build/pipeline_introduction/#how-to-merge-multiple-pipelines)
 
 Use a pipeline namespace to instantiate the same calculation with different data or parameters. Expose or map inputs and outputs that connect to the enclosing graph. Node names stay distinct, and the viewer can collapse the nested graph. Node-level namespaces group labels visually. Tags select overlapping sets of nodes. For deployment, check the actual dependencies and storage at every group boundary. [Namespaces](https://docs.kedro.org/en/1.8.0/build/namespaces/) · [Deployment](deployment.md)
 
