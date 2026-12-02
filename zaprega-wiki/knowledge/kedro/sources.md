@@ -62,9 +62,9 @@ The inventory covers 93 authored pages outside deployment, 18 deployment pages a
 | [Nodes](https://docs.kedro.org/en/1.8.0/build/nodes/) | Maps function arguments and returned keys to datasets, and covers streaming generators and experimental previews. |
 | [Pipeline objects](https://docs.kedro.org/en/1.8.0/build/pipeline_introduction/) | Resolves independent and dependent calculations from the dataset graph and composes pipelines. |
 | [Run a pipeline](https://docs.kedro.org/en/1.8.0/build/run_a_pipeline/) | Compares process, thread and sequential execution, async I/O and how to retrieve the returned values. |
-| [Modular pipelines](https://docs.kedro.org/en/1.8.0/build/modular_pipelines/) | Scaffolds a pipeline module, tests and parameters and describes custom pipeline templates. |
+| [Modular pipelines](https://docs.kedro.org/en/1.8.0/build/modular_pipelines/) | Recommends one folder per pipeline and shows the scaffold for the factory, node functions, tests and parameters. |
 | [Reuse pipelines and group nodes with namespaces](https://docs.kedro.org/en/1.8.0/build/namespaces/) | Exposes or remaps shared inputs while isolating repeated subgraphs and nested groups. |
-| [The pipeline registry](https://docs.kedro.org/en/1.8.0/build/pipeline_registry/) | Registers named pipelines and shows how selective discovery changes imports. |
+| [The pipeline registry](https://docs.kedro.org/en/1.8.0/build/pipeline_registry/) | Defines the registry mapping, shows how discovery calls a package's factory, and explains how selective discovery changes imports. |
 | [Slice a pipeline](https://docs.kedro.org/en/1.8.0/build/slice_a_pipeline/) | Demonstrates how several starting inputs can still induce recomputation of a supplied input. |
 | [LLM context nodes](https://docs.kedro.org/en/1.8.0/build/llm_context_node/) | Loads prompts, tools and a model into a context object consumed by a separate execution node. |
 
