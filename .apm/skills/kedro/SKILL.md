@@ -9,6 +9,6 @@ Use the `llm-wiki` recall procedure to open `zaprega-wiki/knowledge/kedro/index.
 
 Use the collapsed graph to review the public API. In review, identify any decision or handoff a reader cannot follow. During implementation, use that evidence to improve the operation and its typed result. Expand the public operation with the same steps its callers execute. Choose detail by the questions a reader needs to answer.
 
-Before implementing a public step, read its function name with its input and result types. Say what the step does and what one result represents. If the signature hides a domain distinction, name it.
+Before implementing a public step, read the function name, input and result types, and output dataset name together. For a collection or table, say what one item or row represents. Check whether each qualifier describes the domain or only the current data.
 
 Trace each public node parameter from configuration through the registered pipeline. Decode serialized values after configuration overrides are applied and pass the domain type to every consumer. Exercise supported defaults and overrides through the real configuration boundary. A type hint alone does not establish the runtime type.
