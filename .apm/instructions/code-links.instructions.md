@@ -4,3 +4,5 @@ applyTo: "**"
 ---
 
 When citing code in chat, link to the same file and line in the chat app’s local editor, on GitHub, and in PyCharm. Use the cited checkout for both editor links and a commit permalink for GitHub. If the cited code has not been pushed, give both editor links and say the GitHub version is unavailable.
+
+For standalone PyCharm on macOS, use `pycharm://open?file=<percent-encoded absolute path>&line=<one-based line>` when the app is registered for `pycharm://`.
