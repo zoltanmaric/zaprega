@@ -72,6 +72,8 @@ When two workflows need the same calculation with different inputs, import the f
 
 When workflows need the same upstream graph, compose it as a `Pipeline`, for example `Pipeline([prepare, reporting])`. If `prepare` writes `clean_records` and `reporting` reads it, that name connects them. The composed run produces `clean_records` before reporting. Running the reporting pipeline alone requires that input to be loadable through the catalog. An internal subgraph can stay with its owner and be composed without a separate registry entry. [Pipeline objects](https://docs.kedro.org/en/1.8.0/build/pipeline_introduction/#how-to-merge-multiple-pipelines)
 
+A factory dedicated to a single named stage can use the same name as its namespace. For example, `evaluate_forecasts()` builds the `evaluate_forecasts` stage, so a reader can search for the label shown in Viz. This is a project naming convention. The public discovery factory stays `create_pipeline()`. A shared subpipeline can take a different namespace at each use when those names distinguish its roles.
+
 Use a pipeline namespace to instantiate the same calculation with different data or parameters. Expose or map inputs and outputs that connect to the enclosing graph. Node names stay distinct, and the viewer can collapse the nested graph. Node-level namespaces group labels visually. Tags select overlapping sets of nodes. For deployment, check the actual dependencies and storage at every group boundary. [Namespaces](https://docs.kedro.org/en/1.8.0/build/namespaces/) · [Deployment](deployment.md)
 
 ## Starting partway through
