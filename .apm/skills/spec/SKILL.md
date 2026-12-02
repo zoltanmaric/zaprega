@@ -10,14 +10,14 @@ remaining intent. Commit it for review. Do not create Markdown specs, parallel
 copies, or specs in the wiki. Use the repository’s html-explainer skill (`.agents/skills/html-explainer/SKILL.md`) for visual
 teaching, project styling and rendered verification.
 
-Open with the product, who uses it and the key things they can do. Identify
+Open with the product, who uses it and the capabilities relevant to the proposal. Identify
 which capabilities the proposal adds or changes.
 
 Near the top, show a flowchart for each new or changed workflow, from its entry
 point to the result the user receives. For an existing workflow, show the
 affected slice of the actual flow and mark the changes. For a new workflow,
-sketch the proposed flow. When reviewing Kedro wiring, build the proposed graph
-with stub components so reviewers can inspect the connections. Label proposed
+sketch the proposed flow. For a proposed Kedro connection, build the graph with the actual
+components where available and stub the missing steps so reviewers can inspect the wiring. Label proposed
 steps and stubs.
 
 Keep implementation contracts in linked or expandable detail.
