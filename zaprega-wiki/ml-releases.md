@@ -14,7 +14,7 @@ For a worked pipeline example, see [following a result through Kedro](knowledge/
 
 ## What did validation establish?
 
-Before testing a candidate, decide which data, predictive quality and serving checks must pass for promotion. Set their acceptance criteria and withhold the release if a required check fails or lacks evidence.
+A serving test can establish that a candidate loads and answers a request. Predictive quality and input validity require different evidence. The release owner decides which results are prerequisites for promotion.
 
 Check the data where preparation hands it to the reader. Validate values as well as field types. For related tables, check that references resolve and that expected records are present. Define what an absent observation means before aggregating it. For example, an average of recorded values and an average that fills missing values with zero answer different questions.
 
