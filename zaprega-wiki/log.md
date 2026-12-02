@@ -22,6 +22,12 @@ Added [Kedro 1.8.0](knowledge/kedro/index.md) and its [source inventory](knowled
 
 The [Kedro skill](../.apm/skills/kedro/SKILL.md) makes the guide discoverable during system design and pipeline work. This is an explicitly chosen default. In two fresh Codex sessions, both system-design questions opened the guide. The forecast handoff answer used it to trace training and inference. The concurrent document rename answer stayed on HTTP semantics.
 
+## 2026-12-02 · Pipeline engineering
+
+Documented [one folder per public Kedro workflow](knowledge/kedro/pipelines.md#organising-public-pipelines), how discovery finds its factory, and when to share a function or compose a graph.
+
+In the [forecast rebuild](https://github.com/zoltanmaric/coppersushi/pull/400), the Viz stages `evaluate_forecasts` and `forecast_delivery_days` had factories called `scoring_pipeline` and `forecast_pipeline`. The [Kedro guide](knowledge/kedro/pipelines.md) now distinguishes single-purpose stage names, discovery factories and shared operations whose names remain visible within each caller.
+
 ## 2026-12-02 · Naming pipeline steps
 
 Added [signature review guidance](knowledge/kedro/pipelines.md#naming-a-public-step) with two forecast renames and [sources on naming](sources/naming-functions-and-types.md).
