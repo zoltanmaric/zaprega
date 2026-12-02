@@ -8,6 +8,8 @@ Read the typed signature as a sentence. Given these inputs, what does the functi
 
 A dataset can play different roles for different consumers. An observed market price can serve as a training label or as the actual against which a forecast is scored. Naming the value as an observed price lets both readers recognise it. If the consumers select different revisions, the selection step or its cutoff input can make that difference visible.
 
+Names also matter inside a row. A model version ID shown in a forecast or log should help a reader recognise the saved version. A model family name alone can refer to several versions. A readable identifier can include a stable discriminator, while the full artifact fingerprint remains available for verification. The selected prediction method answers a separate question and can have its own descriptive name. [Forecast artifact identity](https://github.com/zoltanmaric/coppersushi/blob/4841ec76b4bf1e4456a94486b52d9eb6198e44ab/forecasts/evaluation/fit_dataset.py#L75-L82)
+
 Copper Sushi's historical feature requests illustrate two questions a caller can answer from a signature. The date arguments stay the same in all three versions (abbreviated below).
 
 | Signature | What the caller learns |
