@@ -1,29 +1,11 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reviewing products through their Kedro pipelines · Zaprega</title><link rel="stylesheet" href="kedro-product-graphs.css"></head>
-<body><main><header><small>Zaprega · Design proposal</small><h1>Reviewing products through their Kedro pipelines</h1>
-<p>Give a reviewer a link to the computation behind a product result. Start with a saved forecast. The reviewer should be able to follow a dependency, name the handoff that needs work, and return to the result.</p></header>
-<h2>From a saved forecast to its graph</h2>
-<ol class="flow"><li><strong>Python project</strong>Resolve the named pipeline at the run’s source revision.</li><li><strong>Saved export</strong>Package its Viz response beside the forecast evidence.</li><li><strong>Product page</strong>Open the chosen graph in the Observatory’s own navigation.</li></ol>
-<h2>What Zaprega would ask of an agent</h2>
-<p>For each pipeline that produces a core product result, give the reader a product-owned link to its executable graph. During design, use the collapsed graph to agree on the major handoffs. When a change alters one, open the rendered graph and hand the reviewer its link, the named operation or dataset, and one question the change resolves.</p>
-<p>Put that expectation in the existing pipeline instruction. Put the worked review and export guidance in the Kedro skill and its linked guide. This is a proposed owner preference. The first consumer will test whether an agent discovers it during an ordinary request.</p>
-<h2>The first page</h2>
-<p>From a saved run, choose <b>How it works → Explore the executable graph</b>. Backtest opens first. Training and Inference have ordinary links that work in separate tabs. For example, <code>pipeline.html?pipeline=inference</code> opens <b>Inference | Forecast Observatory</b>. The page links back to the run.</p>
-<p>The Observatory owns routing, headings, layout and surrounding CSS. Mount the upstream React component only on this page. Use its supported theme and display options for the graph. Ship the pinned JS, CSS and any required worker assets with the export. An iframe pointing to local Viz would lose the portable saved-run experience.</p>
-<details open><summary>What crosses the Python–browser boundary?</summary>
-<p>Today the exporter checks saved artifact hashes, reconciles scores, reads the review decision and writes an offline directory with <code>data.js</code>. Its hand-authored <code>pipeline.json</code> explains the forecast. Add the executable view alongside that narrative.</p>
-<p>Use the pinned Viz exporter’s <code>api/pipelines/{id}</code> responses for training, inference and backtest. Preserve their node IDs, edges, tags and modular pipeline structure. Package them as local script data so opening from disk needs no JSON fetch. Pass the selected response directly to the component’s <code>data</code> prop. Publish topology only on the first page.</p>
-<p>Record the producing code revision and Viz version with the graphs. Bind the graph set to the saved run’s verified revision. For older or exploratory runs where the source cannot be established, retain the forecast and identify the affected run and reason on its graph page. An unknown pipeline URL must identify the invalid selection.</p>
-</details>
-<details><summary>Which interactions need Python?</summary>
-<p>Search, pan, zoom and expanding modular pipelines use the saved graph. Dataset previews, node details and run status require additional evidence. They could be exported later if bound to the relevant artifacts and execution. Fresh catalog queries and executing a pipeline require a live process. The first page offers only controls backed by the export.</p>
-</details>
-<h2>How to accept the change</h2>
-<ol><li><b>Follow a forecast.</b> In Backtest, start at <code>backtest_delivery_quarters</code>, expand feature preparation and follow the dependency into <code>day_ahead_price_features</code>. Compare the handoff with the registered pipeline at the displayed revision. Give feedback using its actual dataset name.</li>
-<li><b>Reopen offline.</b> With the network and Viz server unavailable, open each named link from a copied export. Verify its title and graph after refresh, search for a node, expand it where applicable, and use browser Back. Check for failed asset or API requests.</li>
-<li><b>Exercise failures.</b> Try an unverifiable run revision and an unknown pipeline ID. Check that the affected identifier and cause are visible and the forecast results remain accessible.</li>
-<li><b>Replay the harness.</b> In a consumer with the proposed Zaprega revision installed, ask a fresh agent to change a forecast dependency without naming the skill. Inspect the graph link and handoff it delivers. A copy-only edit should require no pipeline work.</li></ol>
-<h2>Decision for review</h2>
-<p>Adopt the shared review practice and prove the offline publishing contract in one consumer. Use upstream Kedro-Viz as the reusable renderer. Consider a shared client adapter when a second product demonstrates the same integration work. Node-level permalinks and run-specific previews are separate decisions.</p>
-<footer><p>Design references · <a target="_blank" rel="noopener" href="https://github.com/zoltanmaric/coppersushi/blob/687575c87f045f2a78be99ac1d427120faeefbf9/forecasts/pipelines/README.md">Forecast pipelines</a> · <a target="_blank" rel="noopener" href="https://github.com/zoltanmaric/coppersushi/blob/687575c87f045f2a78be99ac1d427120faeefbf9/forecasts/web/README.md">Saved-run publisher</a> · <a target="_blank" rel="noopener" href="https://github.com/kedro-org/kedro-viz/blob/v12.6.0/README.npm.md">Viz component</a></p></footer>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Review a pipeline handoff · Zaprega</title><link rel="stylesheet" href="kedro-product-graphs.css"></head>
+<body><main><header><small>Zaprega · Harness design</small><h1>Review a pipeline handoff</h1>
+<p>When an agent changes how a product computes a result, give its reviewer a reproducible way to find the affected operation and follow its output.</p></header>
+<h2>What the reviewer receives</h2><ol class="flow">
+<li><strong>Open the graph.</strong> Link to the product’s executable graph for the revision under review.</li>
+<li><strong>Find the handoff.</strong> Name the producer, dataset and affected downstream operations as they appear in the graph.</li>
+<li><strong>Check the change.</strong> Ask one question the reviewer can resolve by following that path.</li></ol>
+<h2>Where this belongs</h2><p>The existing pipeline instruction brings the Kedro skill into design and review. Put the handoff procedure in that skill. The product owns its public page, graph visibility, version binding and renderer. The first consumer’s <a href="https://github.com/zoltanmaric/coppersushi/pull/402">Observatory design</a> owns those decisions. The separate <a href="https://github.com/zoltanmaric/zaprega/pull/27">spec workflow proposal</a> covers presenting affected workflows in a design.</p>
+<h2>How to test it</h2><p>Give an agent an ordinary dependency-review request in a consumer and inspect the handoff. Open the link, find the named dataset and check every claimed reader against the registered pipeline at the displayed revision. A stale graph should yield a specific limitation. A copy-only edit should trigger no graph work.</p>
 </main></body></html>
