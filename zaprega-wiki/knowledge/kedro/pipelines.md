@@ -2,6 +2,14 @@
 
 A node binds a callable to dataset names. A list of input names supplies positional arguments. A dictionary maps Python argument names to catalog names. For a dictionary output, the keys refer to the function’s returned mapping and the values name the output datasets. One side may be empty, for example when reading an external service. If a reader needs to see the service response, give it a named output and declare its downstream consumers. Kedro derives order from those dependencies. Two producers claiming the same logical output, or a cycle, make the pipeline invalid. [Nodes](https://docs.kedro.org/en/1.8.0/build/nodes/) · [Pipeline API](https://docs.kedro.org/en/1.8.0/api/pipeline/kedro.pipeline.Pipeline/)
 
+## Naming a public step
+
+Read the typed signature as a sentence. Given these inputs, what does the function do, and what can its caller assume about the result? For a collection or table, ask what one item or row represents. A pure function can use a precise verb such as `select`. A result type can carry the unit or state that gives the operation meaning. [Naming research and functional domain modeling](../../sources/naming-functions-and-types.md)
+
+Copper Sushi first renamed `training_issues` to `training_feature_requests`. The training window determined which inputs to request for historical dates. Calling the items “issues” suggested that forecasts had already been issued. A later change renamed `FeatureRequest` to `DeliveryDayFeatureRequest`. A caller reading `list[DeliveryDayFeatureRequest]` can now distinguish a request for a delivery day from the quarter-hour feature rows it produces. The two edits clarify different facts about the same handoff. [Operation rename](https://github.com/zoltanmaric/coppersushi/commit/f990fd684d8b33b68035ab36a5fce3062553eefb) · [Result type and consumer](https://github.com/zoltanmaric/coppersushi/commit/37a431fb12f6cbc0e0874c0292e3d71a12836660)
+
+## Worked batch trace
+
 This small batch keeps the contributing record IDs when it computes a total. A reader can see why observation A contributes 7 and observation B contributes nothing. It runs with Kedro core and the Python standard library.
 
 ```python

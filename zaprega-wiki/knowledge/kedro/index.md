@@ -31,6 +31,7 @@ Kedro-Viz 12.6.0 documents Workflow for a full `kedro run` with `SequentialRunne
 ## Read by task
 
 - [Set up a project and resolve its configuration](projects.md)
+- [Name a public step and its result](pipelines.md#naming-a-public-step)
 - [Declare, select and execute a graph](pipelines.md)
 - [Store, version and validate datasets](catalog.md)
 - [Develop, debug and extend a project](development.md)
