@@ -18,6 +18,7 @@
 
 ## Evidence
 
+- [Naming functions and domain types](sources/naming-functions-and-types.md) — identifier selection, typed workflows and Python conventions.
 - [Kedro 1.8.0 documentation inventory](knowledge/kedro/sources.md) — page-level source guide and scope.
 
 - [TensorFlow guides to ML releases](sources/tensorflow-release-checks.md)

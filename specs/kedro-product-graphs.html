@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Review a pipeline handoff · Zaprega</title><link rel="stylesheet" href="kedro-product-graphs.css"></head>
+<body><main><header><small>Zaprega · Harness design</small><h1>Review a pipeline handoff</h1>
+<p>When an agent changes how a product computes a result, give its reviewer a reproducible way to find the affected operation and follow its output.</p></header>
+<h2>What the reviewer receives</h2><ol class="flow">
+<li><strong>Open the graph.</strong> Link to the product’s executable graph for the revision under review.</li>
+<li><strong>Find the handoff.</strong> Name the producer, dataset and affected downstream operations as they appear in the graph.</li>
+<li><strong>Check the change.</strong> Ask one question the reviewer can resolve by following that path.</li></ol>
+<h2>Where this belongs</h2><p>The existing pipeline instruction brings the Kedro skill into design and review. Put the handoff procedure in that skill. The product owns its public page, graph visibility, version binding and renderer. The first consumer’s <a href="https://github.com/zoltanmaric/coppersushi/pull/402">Observatory design</a> owns those decisions. The separate <a href="https://github.com/zoltanmaric/zaprega/pull/27">spec workflow proposal</a> covers presenting affected workflows in a design.</p>
+<h2>How to test it</h2><p>Give an agent an ordinary dependency-review request in a consumer and inspect the handoff. Open the link, find the named dataset and check every claimed reader against the registered pipeline at the displayed revision. A stale graph should yield a specific limitation. A copy-only edit should trigger no graph work.</p>
+</main></body></html>
