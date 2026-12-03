@@ -14,6 +14,8 @@ Copper Sushi closed a five-PR forecast stack and then closed the smaller snapsho
 
 In the forecast review replay, the first fresh reviewer missed a diagram that placed local evaluation in AWS. Later trials traced the diagram to the code that ran the evaluation and exposed the discrepancy. A merge verdict and evidence of successful production operation answer different questions. A scoped fix review only covers the change it inspected. [Review handoff replay](sources/review-handoff.md)
 
+In the Copper Sushi MLflow stack, a full review and a later fix check reported code verdicts without establishing diagram coverage. A separate review found that the forecast README still described one fit per month, the trial drew its reference forecast as an output, and Kedro-Viz omitted the new issued-score workflow. The pull-request brief now asks for separate Mermaid and executable-graph verdicts when each applies and records what the reviewer inspected. [MLflow stack](https://github.com/zoltanmaric/coppersushi/pull/414) · [Diagram and graph fixes](https://github.com/zoltanmaric/coppersushi/commit/0f90e215d93c478c26b6b329ab168761202f00ff)
+
 A checklist exposes unanswered questions. One well-typed object gives little evidence for a claim about every interface. In a Copper Sushi replay, a fresh lead reused a green review at the correct commit and missed several applicable checks. Another reviewer found all three known gaps in one run and missed some in another. [Review handoff replay](sources/review-handoff.md)
 
 ## Decide whether delegation earns its cost
