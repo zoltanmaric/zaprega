@@ -37,3 +37,7 @@ Added [signature review guidance](knowledge/kedro/pipelines.md#naming-a-public-s
 ## 2026-12-03 · Wiki ownership and Kedro plugins
 
 A Copper Sushi plugin survey copied Kedro catalog validation and save-time MLflow logging into the project wiki even though both were already recorded here. The [wiki skill](../.apm/skills/llm-wiki/SKILL.md#record) now assigns ownership before writing each finding. Added the reusable examples to [Kedro deployment](knowledge/kedro/deployment.md#deployment-plugins) and [lineage inspection](knowledge/kedro/index.md#inspecting-a-value-in-kedro-viz).
+
+## 2026-12-03 · Kedro workflow placement
+
+Recorded the shared default for [placing and registering workflow graphs](knowledge/kedro/pipelines.md#organising-public-pipelines). [Rule provenance](sources/rule-provenance.md#kedro-workflow-ownership-and-registration)
