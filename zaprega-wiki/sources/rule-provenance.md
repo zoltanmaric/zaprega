@@ -5,3 +5,7 @@ Copper Sushi’s provenance record distinguishes observed incidents, repeated in
 ## Kedro-Viz dataset previews
 
 The owner requested the [Verify public dataset previews rule](../../.apm/skills/kedro/SKILL.md#verify-public-dataset-previews) after reporting that 9 of 24 dataset previews were empty in a forecast review and that another review checked only an input. Copper Sushi's public PR records a subsequent check of 46 previews across six selectors. The PR does not record the earlier count. [Copper Sushi validation](https://github.com/zoltanmaric/coppersushi/pull/393)
+
+## Remove dangling Docker images
+
+The owner authorized [dangling Docker image cleanup](../../.apm/instructions/docker-cleanup.instructions.md#remove-dangling-docker-images) after a local Czarphage preview build ran out of Docker disk space. Removing dangling images reclaimed 9.8 GB and the build succeeded on retry. The amount reclaimed reflects that local Docker engine at the time of the incident.
