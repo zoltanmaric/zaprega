@@ -9,3 +9,7 @@ The owner requested the [Verify public dataset previews rule](../../.apm/skills/
 ## Remove dangling Docker images
 
 The owner authorized [dangling Docker image cleanup](../../.apm/instructions/docker-cleanup.instructions.md#remove-dangling-docker-images) after a local Czarphage preview build ran out of Docker disk space. Removing dangling images reclaimed 9.8 GB and the build succeeded on retry. The amount reclaimed reflects that local Docker engine at the time of the incident.
+
+## Naming datasets and collections
+
+During a consumer review, two proposed names implied different units: one organism with a list of files, or one link between an organism and a file. Asking what one row represented resolved the choice. The owner requested this question in the [shared naming guidance](../../.apm/instructions/implementation-boundaries.instructions.md).
