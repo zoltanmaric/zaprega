@@ -1,0 +1,25 @@
+name: Dispatch Copper Sushi Zaprega update
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  dispatch:
+    if: github.repository == 'zoltanmaric/zaprega' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: copper-sushi-dispatch
+    steps:
+      - name: Trigger the Copper Sushi updater
+        env:
+          GH_TOKEN: ${{ secrets.COPPER_SUSHI_DISPATCH_TOKEN }}
+        run: |
+          if [[ -z "$GH_TOKEN" ]]; then
+            echo "::error::Set COPPER_SUSHI_DISPATCH_TOKEN in the copper-sushi-dispatch environment."
+            exit 1
+          fi
+          gh api --method POST repos/zoltanmaric/coppersushi/actions/workflows/update-zaprega.yml/dispatches -f ref=main

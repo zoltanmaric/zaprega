@@ -45,3 +45,12 @@ cp .agents/skills/pull-request/references/pull_request_template.md .github/pull_
 Commit the copy, refresh it after package updates, and compare the two files with `diff -u` in CI. When adopting the package in a repository with same-named local skills, compare the local policies and scripts before transferring ownership of those paths; verify installation in a disposable copy first.
 
 Run the [wiki checkout replay](evals/wiki-checkout/README.md) to exercise automatic recording and recall in a consumer with concurrent work.
+
+## Copper Sushi updates
+
+A push to Zaprega main [dispatches Copper Sushi’s pin updater](.github/workflows/dispatch-copper-sushi.yml).
+The `copper-sushi-dispatch` environment allows main and stores
+`COPPER_SUSHI_DISPATCH_TOKEN`, a fine-grained token limited to Copper Sushi with
+Actions write. Rerun a failed dispatch from Actions or run the workflow on main.
+See [Copper Sushi CI](https://github.com/zoltanmaric/coppersushi/blob/main/.github/workflows/README.md#automatic-zaprega-updates)
+for the update and merge checks.
