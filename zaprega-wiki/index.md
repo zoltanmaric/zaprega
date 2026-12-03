@@ -18,6 +18,11 @@
 
 ## Evidence
 
+- [Jaffle Shop column lineage demo](sources/jaffle-shop-lineage.md) — Ibis query plans inside a Kedro graph.
+- [Kedro-OpenLineage README](sources/kedro-openlineage-readme.md) — Archived example of sending run events to Marquez.
+- [Kedro-Docker 0.7.0 release notes](sources/kedro-docker-release.md) — Pipeline selection and dependency inputs.
+- [Kedro AzureML Pipeline package description](sources/kedro-azureml-pipeline-package.md) — Named jobs and graph translation.
+
 - [Naming functions and domain types](sources/naming-functions-and-types.md) — identifier selection, typed workflows and Python conventions.
 - [Kedro 1.8.0 documentation inventory](knowledge/kedro/sources.md) — page-level source guide and scope.
 
