@@ -5,7 +5,8 @@ applyTo: "**"
 
 At the start of each conversation, use the llm-wiki skill to recall relevant project
 and shared knowledge before investigating or proposing work. Follow the
-repository and component instructions to locate the wiki that owns the task.
+repository and component instructions to locate the local wiki. Use the skill
+to choose an owner for each finding.
 
 Answer questions about project findings from the owning wiki. When a source
 reports a project result missing there, use the llm-wiki skill before replying:

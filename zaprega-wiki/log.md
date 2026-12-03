@@ -33,3 +33,7 @@ In the [forecast rebuild](https://github.com/zoltanmaric/coppersushi/pull/400), 
 ## 2026-12-02 · Naming pipeline steps
 
 Added [signature review guidance](knowledge/kedro/pipelines.md#naming-a-public-step) with two forecast renames and [sources on naming](sources/naming-functions-and-types.md).
+
+## 2026-12-03 · Wiki ownership and Kedro plugins
+
+A Copper Sushi plugin survey copied Kedro catalog validation and save-time MLflow logging into the project wiki even though both were already recorded here. The [wiki skill](../.apm/skills/llm-wiki/SKILL.md#record) now assigns ownership before writing each finding. Added the reusable examples to [Kedro deployment](knowledge/kedro/deployment.md#deployment-plugins) and [lineage inspection](knowledge/kedro/index.md#inspecting-a-value-in-kedro-viz).
