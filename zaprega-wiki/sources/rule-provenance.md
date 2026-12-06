@@ -9,3 +9,13 @@ The owner requested the [Verify public dataset previews rule](../../.apm/skills/
 ## Remove dangling Docker images
 
 The owner authorized [dangling Docker image cleanup](../../.apm/instructions/docker-cleanup.instructions.md#remove-dangling-docker-images) after a local Czarphage preview build ran out of Docker disk space. Removing dangling images reclaimed 9.8 GB and the build succeeded on retry. The amount reclaimed reflects that local Docker engine at the time of the incident.
+
+
+## Layout for Zaprega knowledge ingestions
+
+On 2026-12-06, the owner requested that future Zaprega knowledge ingestions
+follow the [topic folder layout](../wiki-memory.md#where-new-zaprega-knowledge-goes).
+The request followed the move of the [medallion research](../knowledge/medallion/index.md)
+into a guide modeled on [Kedro](../knowledge/kedro/index.md). This records an
+explicit preference for new Zaprega topics. It provides no evidence that
+existing pages need migration.
