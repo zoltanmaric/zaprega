@@ -12,6 +12,28 @@ A consuming repository has two sources of memory. Its local wiki owns project fa
 
 A clean Git status cannot establish exclusive use of a checkout. An open Obsidian vault can also point to a different copy of a note from the one a task changed. The checkout instruction identifies the write destination, and the wiki skill defines how the reply links back to it. [Checkout instructions](../.apm/instructions/checkout-ownership.instructions.md) · [Migration trials](sources/wiki-adoption-trials.md)
 
+## Where new Zaprega knowledge goes
+
+Search the [Zaprega wiki catalog](index.md) and update an existing owning
+topic when one covers the finding. For a new reusable technical topic, use a
+descriptive folder under `zaprega-wiki/knowledge/`.
+
+- Use `knowledge/<topic>/index.md` to explain the main finding and guide
+  readers to the relevant pages.
+- Add pages by reader task or question when the topic needs more detail.
+  Include a worked example when it explains how to apply the guidance.
+- Keep topic-specific source digests in `sources.md` or split them into
+  individual files when that improves navigation. Link claims to their
+  evidence where readers use them. If a digest already has a home in the
+  wiki, link to it there.
+- Link the topic and any new source guide from the vault catalog. Append a
+  dated entry to the vault log.
+
+The [Kedro guide](knowledge/kedro/index.md) and the [medallion guide](knowledge/medallion/index.md)
+show this layout at different sizes. Keep existing owning pages at their
+current paths when adding a finding. Consuming repositories follow their
+own wiki layouts. [Rule provenance](sources/rule-provenance.md#layout-for-zaprega-knowledge-ingestions)
+
 ## How to test recall
 
 The recall replay starts a new session and asks it to recover a finding from a previous task. The dual-wiki case puts a shared fact and a local receipt in separate vaults. Its grader checks where the stored note and the reply actually link. A separate screening case detects unwanted writes even when the answer is correct. [Behavioral eval](../evals/wiki-checkout/README.md)

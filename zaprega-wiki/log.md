@@ -43,3 +43,8 @@ A Copper Sushi plugin survey copied Kedro catalog validation and save-time MLflo
 Added [medallion layer promises and intermediate retention guidance](knowledge/medallion/index.md), with source notes on Databricks, the CIDR Lakehouse paper and Google Cloud MLOps metadata.
 
 Expanded the guide into pages on layer promises, persistence and execution, with a worked delivery-report example.
+
+## 2026-12-06 · Wiki layout
+
+Recorded the owner's [layout for new Zaprega knowledge topics](wiki-memory.md#where-new-zaprega-knowledge-goes)
+and linked it from the canonical wiki skill.
