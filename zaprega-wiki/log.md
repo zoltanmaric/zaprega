@@ -40,4 +40,6 @@ A Copper Sushi plugin survey copied Kedro catalog validation and save-time MLflo
 
 ## 2026-12-06 · Pipeline engineering
 
-Added [medallion layer promises and intermediate retention guidance](medallion-architecture.md), with source notes on Databricks, the CIDR Lakehouse paper and Google Cloud MLOps metadata.
+Added [medallion layer promises and intermediate retention guidance](knowledge/medallion/index.md), with source notes on Databricks, the CIDR Lakehouse paper and Google Cloud MLOps metadata.
+
+Expanded the guide into pages on layer promises, persistence and execution, with a worked delivery-report example.

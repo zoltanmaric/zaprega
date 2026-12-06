@@ -13,16 +13,14 @@
 
 ## Pipeline engineering
 
-- [Medallion layers and durable intermediates](medallion-architecture.md) — consumer promises, retention decisions, lineage, retry, reproduction and reuse.
+- [Medallion architecture](knowledge/medallion/index.md) — layer promises, retention decisions, and a worked example of publishing and reproducing a report.
 
 - [Tracing results with Kedro 1.8.0](knowledge/kedro/index.md) — follow a forecast or batch measurement back to the records and artifacts that produced it.
 - [Project configuration](knowledge/kedro/projects.md) · [Pipeline execution](knowledge/kedro/pipelines.md) · [Datasets and validation](knowledge/kedro/catalog.md) · [Development and extensions](knowledge/kedro/development.md) · [Deployment](knowledge/kedro/deployment.md) · [Python API](knowledge/kedro/api.md)
 
 ## Evidence
 
-- [Databricks medallion architecture guide](sources/databricks-medallion-guide.md)
-- [The CIDR 2021 Lakehouse paper](sources/cidr-lakehouse-2021.md)
-- [Google Cloud guidance on MLOps metadata](sources/google-cloud-mlops-metadata.md)
+- [Medallion architecture sources](knowledge/medallion/sources.md) — Databricks, the CIDR Lakehouse paper and Google Cloud MLOps metadata.
 
 - [Jaffle Shop column lineage demo](sources/jaffle-shop-lineage.md) — Ibis query plans inside a Kedro graph.
 - [Kedro-OpenLineage README](sources/kedro-openlineage-readme.md) — Archived example of sending run events to Marquez.
