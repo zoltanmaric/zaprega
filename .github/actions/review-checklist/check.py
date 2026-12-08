@@ -23,7 +23,12 @@ def evaluate(pr: dict, reviews: list[dict]) -> tuple[list[str], str]:
     answers = sections(pr["body"] or "")
     issues = []
     for heading, prompt in prompts.items():
-        lines = [line.strip() for line in answers.get(heading, "").splitlines()
+        question = prompt.split("\n\n", 1)[0]
+        paragraphs = answers.get(heading, "").split("\n\n", 1)
+        if paragraphs[0] != question:
+            issues.append("Restore the visible question above the answer for " + heading)
+        response = paragraphs[1] if len(paragraphs) == 2 else ""
+        lines = [line.strip() for line in response.splitlines()
                  if line.strip() and line.strip() not in prompt.splitlines()]
         if heading.startswith("1. "):
             rows = [line.strip("|").split("|") for line in lines if line.startswith("|")]

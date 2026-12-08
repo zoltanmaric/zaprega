@@ -63,7 +63,7 @@ supported answers while they cover the proposed revision.
 
 ## Review findings
 
-Complete the template's eight answers as implementer. As reviewer, inspect the affected operation, including inherited code. Challenge missing rules and departures. In an authorized submitted review, use one task-list item per question with its exact numbered heading. Tick only the answers you accept. When the repository runs the checklist action, copy the answer digest and checklist from its job summary into the review. Submit approval only when all answers are accepted.
+Start each PR description from the template. Preserve each numbered heading and its full visible question when creating or editing the description. Write the implementer's answer beneath the question. As reviewer, inspect the affected operation, including inherited code. Challenge missing rules and departures. In an authorized submitted review, use one task-list item per question with its exact numbered heading. Tick only the answers you accept. When the repository runs the checklist action, copy the answer digest and checklist from its job summary into the review. Submit approval only when all answers are accepted.
 
 When a diagram, component boundary, store or data path changes, compare the affected root and component Mermaid diagrams before and after the reviewed change. Give both revisions and the diagram links to delegated reviewers. Ask whether the diagrams match the implementation, including owners, stores and arrow directions.
 
