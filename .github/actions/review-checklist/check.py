@@ -1,4 +1,4 @@
-"""Check the current PR description and reviews using read-only GitHub metadata."""
+"""Check the current PR description and reviews using GitHub metadata."""
 
 from dataclasses import dataclass
 from enum import Enum
@@ -117,21 +117,40 @@ def api(path: str, *options: str) -> object:
     return json.loads(subprocess.check_output(["gh", "api", *options, path]))
 
 
+def publish_status(repo: str, head_sha: str, result: ChecklistResult) -> None:
+    state = "failure" if result.issues else "success"
+    description = "Checklist needs attention." if result.issues else "All eight answers accepted."
+    run_url = f'{os.environ["GITHUB_SERVER_URL"]}/{repo}/actions/runs/{os.environ["GITHUB_RUN_ID"]}'
+    api(
+        f"repos/{repo}/statuses/{head_sha}",
+        "--method", "POST",
+        "-f", "context=review-checklist",
+        "-f", f"state={state}",
+        "-f", f"description={description}",
+        "-f", f"target_url={run_url}",
+    )
+
+
 def main() -> None:
     event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
+    repo = os.environ["GITHUB_REPOSITORY"]
     match event:
         case {"pull_request": {"number": int(number)}} if type(number) is int and number > 0:
-            path = f'repos/{os.environ["GITHUB_REPOSITORY"]}/pulls/{number}'
+            path = f"repos/{repo}/pulls/{number}"
         case _:
             raise ValueError("Expected a GitHub pull request number")
     pr = PullRequest.from_api(api(path))
     pages = api(path + "/reviews?per_page=100", "--paginate", "--slurp")
-    issues, checklist = evaluate(pr, review_pages(pages))
+    result = evaluate(pr, review_pages(pages))
+    issues, checklist = result
     summary = "\n".join(issues or ["All eight answers accepted."])
     with Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a") as out:
         print(summary, "\n\nReviewer copy\n\n```markdown\n" + checklist + "\n```", file=out)
     print(summary)
-    raise SystemExit(bool(issues))
+    if os.environ.get("PUBLISH_REVIEW_STATUS") == "true":
+        publish_status(repo, pr.head_sha, result)
+    else:
+        raise SystemExit(bool(issues))
 
 
 if __name__ == "__main__":

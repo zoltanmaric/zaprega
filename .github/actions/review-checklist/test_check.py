@@ -51,3 +51,20 @@ class ChecklistTests(unittest.TestCase):
             self.assertTrue(from_payloads(pr, [review | change])[0])
         self.assertTrue(from_payloads(pr | {"body": pr["body"] + " Updated."}, [review])[0])
         self.assertGreaterEqual(len(from_payloads(pr | {"body": TEMPLATE.read_text()}, [])[0]), 8)
+
+
+class StatusTests(unittest.TestCase):
+    def test_publishes_both_verdicts_to_the_same_head_status(self) -> None:
+        from unittest.mock import patch
+        from check import ChecklistResult, publish_status
+
+        environment = {"GITHUB_SERVER_URL": "https://github.com", "GITHUB_RUN_ID": "42"}
+        with patch.dict("os.environ", environment), patch("check.api") as api:
+            for issues, state in ((["Missing sign-off"], "failure"), ([], "success")):
+                with self.subTest(state=state):
+                    publish_status("owner/repo", "head-sha", ChecklistResult(issues, ""))
+                    endpoint, *options = api.call_args.args
+                    self.assertEqual(endpoint, "repos/owner/repo/statuses/head-sha")
+                    self.assertIn("context=review-checklist", options)
+                    self.assertIn(f"state={state}", options)
+                    self.assertIn("target_url=https://github.com/owner/repo/actions/runs/42", options)

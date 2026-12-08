@@ -9,6 +9,7 @@ on:
 permissions:
   pull-requests: read
   contents: read
+  statuses: write
 
 concurrency:
   group: review-checklist-${{ github.event.pull_request.number }}
@@ -16,7 +17,7 @@ concurrency:
 
 jobs:
   checklist:
-    name: review-checklist
+    name: evaluate-review-checklist
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
@@ -30,3 +31,5 @@ jobs:
           python3 -B -m unittest discover -s .github/actions/review-checklist
           python3 -B -m unittest discover -s evals/pr-review
       - uses: ./.github/actions/review-checklist
+        with:
+          publish-status: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
