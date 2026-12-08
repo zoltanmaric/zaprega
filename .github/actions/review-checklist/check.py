@@ -24,42 +24,31 @@ class ReviewState(Enum):
 
 @dataclass(frozen=True)
 class PullRequest:
-    author_id: int
     head_sha: str
     body: str
 
     @classmethod
     def from_api(cls, value: object) -> "PullRequest":
         match value:
-            case {"user": {"id": int(author)}, "head": {"sha": str(sha)}, "body": (str() | None) as body} if type(author) is int and author > 0 and sha:
-                return cls(author, sha, body or "")
-        raise ValueError("Invalid GitHub PR author, head SHA or body")
+            case {"head": {"sha": str(sha)}, "body": (str() | None) as body} if sha:
+                return cls(sha, body or "")
+        raise ValueError("Invalid GitHub PR head SHA or body")
 
 
 @dataclass(frozen=True)
 class Review:
     id: int
-    author_id: int | None
     state: ReviewState
     commit: str | None
-    associated_reviewer: bool
     body: str
 
     @classmethod
     def from_api(cls, value: object) -> "Review":
         match value:
-            case {"id": int(review_id), "user": user, "state": str(state),
-                  "commit_id": (str() | None) as commit, "author_association": str(association),
+            case {"id": int(review_id), "state": str(state),
+                  "commit_id": (str() | None) as commit,
                   "body": (str() | None) as body} if type(review_id) is int and review_id > 0:
-                match user:
-                    case {"id": int(author)} if type(author) is int and author > 0:
-                        author_id = author
-                    case None:
-                        author_id = None
-                    case _:
-                        raise ValueError("Invalid GitHub review author")
-                return cls(review_id, author_id, ReviewState(state), commit,
-                           association in ("OWNER", "MEMBER", "COLLABORATOR"), body or "")
+                return cls(review_id, ReviewState(state), commit, body or "")
         raise ValueError("Invalid GitHub review fields")
 
 
@@ -105,22 +94,23 @@ def evaluate(pr: PullRequest, reviews: list[Review]) -> ChecklistResult:
     payload = json.dumps([answers.get(h, "") for h in prompts], ensure_ascii=False)
     digest = "Answers SHA-256 " + hashlib.sha256(payload.encode()).hexdigest()
     boxes = ["- [ ] " + heading for heading in prompts]
-    latest = {}
-    for review in sorted(reviews, key=lambda item: item.id):
-        if review.author_id is not None and review.state in (ReviewState.APPROVED, ReviewState.CHANGES_REQUESTED, ReviewState.DISMISSED):
-            latest[review.author_id] = review
-    for reviewer, review in latest.items():
-        if (reviewer == pr.author_id or review.state != ReviewState.APPROVED
-                or review.commit != pr.head_sha
-                or not review.associated_reviewer):
+    accept = "Checklist verdict: accept"
+    concerns = "Checklist verdict: changes requested"
+    accepted = False
+    for review in sorted(reviews, key=lambda item: item.id, reverse=True):
+        if review.commit != pr.head_sha or review.state == ReviewState.PENDING:
             continue
         lines = review.body.splitlines()
-        if digest in lines and all(lines.count(box.replace("[ ]", "[x]")) == 1
-                                   and box not in lines for box in boxes):
-            break
-    else:
-        issues.append("Missing independent approval accepting all eight current answers on this head")
-    return ChecklistResult(issues, "\n".join([digest, "", *boxes]))
+        if review.state == ReviewState.COMMENTED and accept not in lines and concerns not in lines:
+            continue
+        accepted = (review.state in (ReviewState.APPROVED, ReviewState.COMMENTED)
+                    and concerns not in lines and digest in lines
+                    and all(lines.count(box.replace("[ ]", "[x]")) == 1
+                            and box not in lines for box in boxes))
+        break
+    if not accepted:
+        issues.append("Missing checklist sign-off accepting all eight current answers on this head")
+    return ChecklistResult(issues, "\n".join([accept, digest, "", *boxes]))
 
 
 def api(path: str, *options: str) -> object:

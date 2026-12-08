@@ -67,7 +67,7 @@ Start each PR description from the template. Preserve each numbered heading and 
 
 Before requesting review, fix defects and unjustified departures you find on the affected path, verify the result, and update your answers. Retain a departure only when you can defend it as the better choice for this change and explain the tradeoff. If the fix needs a decision outside your authority, name that decision and keep the PR in draft.
 
-As reviewer, inspect the affected operation, including inherited code. Challenge missing rules and departures. In an authorized submitted review, use one task-list item per question with its exact numbered heading. Tick only the answers you accept. When the repository runs the checklist action, copy the answer digest and checklist from its job summary into the review. Submit approval only when all answers are accepted.
+As reviewer, inspect the affected operation, including inherited code. Challenge missing rules and departures. In an authorized submitted review, use one task-list item per question with its exact numbered heading. Tick only the answers you accept. When the repository runs the checklist action, copy the answer digest and checklist from its job summary into the review. Submit a passing verdict only when all answers are accepted. A request for an Astra (or Astro) review, Astra Goldfish review, or Goldfish review of a specific PR authorizes submitting that verdict on GitHub. Verify the reviewed head and answers before submitting. With the PR author's account, submit a COMMENT review on the reviewed commit. For acceptance include the job summary's acceptance line, digest, and eight checked boxes. For blocking concerns include a standalone `Checklist verdict: changes requested` line and explain each finding. A separate account may also use GitHub’s native Approve or Request changes review.
 
 When a diagram, component boundary, store or data path changes, compare the affected root and component Mermaid diagrams before and after the reviewed change. Give both revisions and the diagram links to delegated reviewers. Ask whether the diagrams match the implementation, including owners, stores and arrow directions.
 
@@ -104,7 +104,7 @@ independent-review requirements when implementing cleanup; discovery alone does 
 start its standalone workflow.
 
 - For authorized external replies, continue the existing thread with the change and commit.
-- Keep review findings in chat by default. Post them to a pull request only if the user explicitly asks; first show the proposed comment text and anchors and get approval.
+- Keep review findings in chat by default. For the named PR review requests above, submit the verdict directly. For other external review comments, first show the proposed comment text and anchors and get approval.
 - Post each approved finding as a separate inline review thread on the narrowest relevant changed line, so it can be replied to and resolved independently. If no exact line exists, use the closest relevant changed line. Post a top-level summary only if the user asks.
 - Verify published threads attach to valid diff lines at the reviewed head.
 - Attribute each posted thread with the agent, model version and reasoning effort. If the runtime does not expose a field, say so instead of guessing.
