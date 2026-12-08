@@ -63,6 +63,8 @@ supported answers while they cover the proposed revision.
 
 ## Review findings
 
+Complete the template's eight answers as implementer. As reviewer, inspect the affected operation, including inherited code. Challenge missing rules and departures. In an authorized submitted review, use one task-list item per question with its exact numbered heading. Tick only the answers you accept. When the repository runs the checklist action, copy the answer digest and checklist from its job summary into the review. Submit approval only when all answers are accepted.
+
 When a diagram, component boundary, store or data path changes, compare the affected root and component Mermaid diagrams before and after the reviewed change. Give both revisions and the diagram links to delegated reviewers. Ask whether the diagrams match the implementation, including owners, stores and arrow directions.
 
 For pipeline changes, give delegated reviewers the affected Kedro-Viz graphs at the reviewed revision and the baseline when comparing topology. Ask whether the executable graph covers the changed operation. Use the Kedro skill to trace a representative record through its downstream readers, including forks.

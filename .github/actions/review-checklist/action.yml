@@ -1,0 +1,9 @@
+name: Review checklist
+description: Verify implementer answers and independent reviewer acceptance
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: python3 "$GITHUB_ACTION_PATH/check.py"
