@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   checklist:
-    name: evaluate-review-checklist
+    name: ${{ (github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.user.login != 'dependabot[bot]' && github.actor != 'dependabot[bot]') && 'evaluate-review-checklist' || 'review-checklist' }}
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
@@ -32,4 +32,4 @@ jobs:
           python3 -B -m unittest discover -s evals/pr-review
       - uses: ./.github/actions/review-checklist
         with:
-          publish-status: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
+          publish-status: ${{ github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.user.login != 'dependabot[bot]' && github.actor != 'dependabot[bot]' }}
