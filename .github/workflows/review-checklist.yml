@@ -1,0 +1,32 @@
+name: Review checklist
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, edited, ready_for_review]
+  pull_request_review:
+    types: [submitted, edited, dismissed]
+
+permissions:
+  pull-requests: read
+  contents: read
+
+concurrency:
+  group: review-checklist-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  checklist:
+    name: review-checklist
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify the GitHub template matches the distributed template
+        run: diff -u .apm/skills/pull-request/references/pull_request_template.md .github/pull_request_template.md
+      - name: Exercise the checklist evaluator
+        run: |
+          python3 -B -m unittest discover -s .github/actions/review-checklist
+          python3 -B -m unittest discover -s evals/pr-review
+      - uses: ./.github/actions/review-checklist
