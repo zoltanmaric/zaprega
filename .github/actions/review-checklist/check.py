@@ -144,7 +144,10 @@ def main() -> None:
             path = f"repos/{repo}/pulls/{number}"
         case _:
             raise ValueError("Expected a GitHub pull request number")
-    status_mode = os.environ.get("PUBLISH_REVIEW_STATUS") == "true"
+    mode = os.environ.get("PUBLISH_REVIEW_STATUS", "false")
+    if mode not in ("true", "false"):
+        raise ValueError("publish-status must be true or false")
+    status_mode = mode == "true"
     if status_mode:
         event_head = event["pull_request"].get("head", {}).get("sha")
         if not isinstance(event_head, str) or not re.fullmatch(r"[a-f0-9]{40}", event_head):

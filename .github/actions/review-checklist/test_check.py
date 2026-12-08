@@ -93,3 +93,8 @@ class StatusTests(unittest.TestCase):
                 main()
             self.assertIn("state=pending", api.call_args_list[0].args)
             self.assertEqual(api.call_count, 2)
+
+            with patch.dict("os.environ", environment | {"PUBLISH_REVIEW_STATUS": "tru"}), patch("check.api") as api:
+                with self.assertRaisesRegex(ValueError, "publish-status"):
+                    main()
+                api.assert_not_called()
