@@ -1,5 +1,6 @@
 """Exercise default-template discovery through the coverage CLI against real Git history."""
 import json
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -11,6 +12,33 @@ SCRIPT = Path(__file__).resolve().parents[2] / ".apm/skills/pull-request/scripts
 
 
 class TemplateDiscoveryTest(unittest.TestCase):
+    def test_shipped_questions_have_independent_evidence(self):
+        root = SCRIPT.parents[4]
+        template = (SCRIPT.parents[1] / "references/pull_request_template.md").read_text()
+        headings = re.findall(r"^### (\d+\. .+)$", template, re.MULTILINE)
+        self.assertEqual(len(headings), 8)
+        with tempfile.TemporaryDirectory() as directory:
+            output = subprocess.check_output(
+                ["git", "-C", str(root), "rev-parse", "HEAD"], text=True).strip()
+            # Use a disposable clone: the CLI writes its evidence record beneath its checkout.
+            subprocess.run(["git", "clone", "-q", "--local", str(root), directory], check=True)
+            result = subprocess.check_output([sys.executable, SCRIPT, output, output], cwd=directory, text=True)
+            path, data = result.split("\n", 1)
+            record = json.loads(data)
+            keys = []
+            for heading in headings:
+                matches = [key for key, prompt in record["questions"].items()
+                           if key.startswith("template-") and prompt.startswith(heading + " — ")]
+                self.assertEqual(len(matches), 1, heading)
+                keys.extend(matches)
+            record["answers"][keys[0]] = {"status": "excluded", "evidence": "example", "judgment": "example"}
+            Path(path).write_text(json.dumps(record))
+            check = subprocess.run([sys.executable, SCRIPT, output, output, "--check"], cwd=directory,
+                                   text=True, capture_output=True)
+            self.assertNotEqual(check.returncode, 0)
+            for key in keys[1:]:
+                self.assertIn(f"{key}: missing disposition", check.stderr)
+
     def test_reads_template_from_reviewed_commit(self):
         for name in ("docs/pull_request_template.md", "PULL_REQUEST_TEMPLATE.md",
                      ".github/pull_request_template.md"):

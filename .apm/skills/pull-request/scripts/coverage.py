@@ -13,12 +13,12 @@ def git(*args: str) -> str:
 def template_prompts(template: str) -> list[str]:
     """Keep section instructions as well as separately actionable bullet questions."""
     prompts = []
-    for section in re.split(r"(?m)(?=^## )", template):
+    for section in re.split(r"(?m)(?=^## |^### [0-9]+\. )", template):
         lines = [line.strip() for line in section.replace("<!--", "").replace("-->", "").splitlines()
                  if line.strip() and line.strip() != "None"]
         if not lines:
             continue
-        title = lines.pop(0)[3:].strip() if lines[0].startswith("## ") else ""
+        title = lines.pop(0).split(" ", 1)[1].strip() if lines[0].startswith(("## ", "### ")) else ""
         instructions = []
         for line in lines:
             if line.startswith("- ") and line.endswith("?"):

@@ -26,5 +26,7 @@ jobs:
       - name: Verify the GitHub template matches the distributed template
         run: diff -u .apm/skills/pull-request/references/pull_request_template.md .github/pull_request_template.md
       - name: Exercise the checklist evaluator
-        run: python3 -B -m unittest discover -s .github/actions/review-checklist
+        run: |
+          python3 -B -m unittest discover -s .github/actions/review-checklist
+          python3 -B -m unittest discover -s evals/pr-review
       - uses: ./.github/actions/review-checklist
