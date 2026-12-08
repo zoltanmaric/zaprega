@@ -54,7 +54,7 @@ class ChecklistTests(unittest.TestCase):
 
 
 class StatusTests(unittest.TestCase):
-    def test_publishes_pending_then_failure_and_keeps_prs_distinct(self) -> None:
+    def test_publishes_pending_then_failure_under_one_check_name(self) -> None:
         import json
         from pathlib import Path
         from tempfile import TemporaryDirectory
@@ -84,7 +84,7 @@ class StatusTests(unittest.TestCase):
                 for call, state in ((pending, "pending"), (failure, "failure")):
                     endpoint, *options = call.args
                     self.assertEqual(endpoint, f"repos/owner/repo/statuses/{sha}")
-                    self.assertIn(f"context=review-checklist/PR-{number}", options)
+                    self.assertIn("context=review-checklist", options)
                     self.assertIn(f"state={state}", options)
 
             with patch.dict("os.environ", environment), patch(

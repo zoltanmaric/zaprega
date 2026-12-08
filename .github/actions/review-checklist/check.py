@@ -117,7 +117,7 @@ def api(path: str, *options: str) -> object:
     return json.loads(subprocess.check_output(["gh", "api", *options, path]))
 
 
-def publish_status(repo: str, number: int, head_sha: str, state: str) -> None:
+def publish_status(repo: str, head_sha: str, state: str) -> None:
     description = {
         "pending": "Evaluating the current answers and reviews.",
         "failure": "Checklist needs attention.",
@@ -127,7 +127,9 @@ def publish_status(repo: str, number: int, head_sha: str, state: str) -> None:
     api(
         f"repos/{repo}/statuses/{head_sha}",
         "--method", "POST",
-        "-f", f"context=review-checklist/PR-{number}",
+        # One name lets branch rules refer to this check across PRs. We expect two
+        # open PRs to share a head SHA very rarely. If they do, both show the latest verdict.
+        "-f", "context=review-checklist",
         "-f", f"state={state}",
         "-f", f"description={description}",
         "-f", f"target_url={run_url}",
@@ -147,7 +149,7 @@ def main() -> None:
         event_head = event["pull_request"].get("head", {}).get("sha")
         if not isinstance(event_head, str) or not re.fullmatch(r"[a-f0-9]{40}", event_head):
             raise ValueError("Expected the GitHub pull request head SHA")
-        publish_status(repo, number, event_head, "pending")
+        publish_status(repo, event_head, "pending")
 
     pr = PullRequest.from_api(api(path))
     if status_mode and pr.head_sha != event_head:
@@ -164,7 +166,7 @@ def main() -> None:
         if PullRequest.from_api(api(path)) != pr:
             print("The pull request changed during evaluation. Its current event will report the verdict.")
             return
-        publish_status(repo, number, pr.head_sha, "failure" if issues else "success")
+        publish_status(repo, pr.head_sha, "failure" if issues else "success")
     else:
         raise SystemExit(bool(issues))
 

@@ -2,7 +2,7 @@ name: Review checklist
 description: Verify implementer answers and independent reviewer acceptance
 inputs:
   publish-status:
-    description: Publish the verdict as a PR-specific review-checklist commit status (requires statuses write)
+    description: Publish the verdict as the review-checklist commit status (requires statuses write)
     default: 'false'
 runs:
   using: composite
