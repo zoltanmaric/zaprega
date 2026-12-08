@@ -25,6 +25,8 @@ None
 
 ## Implementer’s review
 
+**Would you ship the result described by each answer?** Fix anything you would ask another implementer to change. Record the evidence for the result you chose.
+
 Keep each question visible and write your answer beneath it. If one does not apply, say why in one line. Complete the first answer last.
 
 ### 1. Harness attestation
