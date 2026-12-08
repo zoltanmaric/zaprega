@@ -16,6 +16,9 @@ class ChecklistTests(unittest.TestCase):
         record = {"user": {"id": 2}, "state": "APPROVED", "id": 3,
                   "author_association": "MEMBER", "commit_id": "abc", "body": None}
         self.assertEqual(review_pages([[], [record]]), [Review(3, ReviewState.APPROVED, "abc", "")])
+        for invalid_id in (0, -1, True, "3"):
+            with self.subTest(review_id=invalid_id), self.assertRaises(ValueError):
+                review_pages([[record | {"id": invalid_id}]])
         for malformed in ([record], [[record | {"state": "unknown"}]], [[record | {"body": 1}]]):
             with self.assertRaises(ValueError):
                 review_pages(malformed)
