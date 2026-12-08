@@ -51,3 +51,50 @@ class ChecklistTests(unittest.TestCase):
             self.assertTrue(from_payloads(pr, [review | change])[0])
         self.assertTrue(from_payloads(pr | {"body": pr["body"] + " Updated."}, [review])[0])
         self.assertGreaterEqual(len(from_payloads(pr | {"body": TEMPLATE.read_text()}, [])[0]), 8)
+
+
+class StatusTests(unittest.TestCase):
+    def test_publishes_pending_then_failure_under_one_check_name(self) -> None:
+        import json
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+        from check import main
+
+        sha = "a" * 40
+        with TemporaryDirectory() as directory:
+            event = Path(directory) / "event.json"
+            environment = {
+                "PUBLISH_REVIEW_STATUS": "true",
+                "GITHUB_EVENT_PATH": str(event),
+                "GITHUB_STEP_SUMMARY": str(Path(directory) / "summary"),
+                "GITHUB_SERVER_URL": "https://github.com",
+                "GITHUB_REPOSITORY": "owner/repo",
+                "GITHUB_RUN_ID": "42",
+            }
+            pr = {"head": {"sha": sha}, "body": ""}
+            for number in (10, 11):
+                event.write_text(json.dumps({"pull_request": {"number": number, "head": pr["head"]}}))
+                with patch.dict("os.environ", environment), patch(
+                    "check.api", side_effect=[{}, pr, [], pr, {}],
+                ) as api:
+                    main()
+                pending, read, _, _, failure = api.call_args_list
+                self.assertEqual(read.args, (f"repos/owner/repo/pulls/{number}",))
+                for call, state in ((pending, "pending"), (failure, "failure")):
+                    endpoint, *options = call.args
+                    self.assertEqual(endpoint, f"repos/owner/repo/statuses/{sha}")
+                    self.assertIn("context=review-checklist", options)
+                    self.assertIn(f"state={state}", options)
+
+            with patch.dict("os.environ", environment), patch(
+                "check.api", side_effect=[{}, RuntimeError("request failed")],
+            ) as api, self.assertRaises(RuntimeError):
+                main()
+            self.assertIn("state=pending", api.call_args_list[0].args)
+            self.assertEqual(api.call_count, 2)
+
+            with patch.dict("os.environ", environment | {"PUBLISH_REVIEW_STATUS": "tru"}), patch("check.api") as api:
+                with self.assertRaisesRegex(ValueError, "publish-status"):
+                    main()
+                api.assert_not_called()
