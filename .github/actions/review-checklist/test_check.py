@@ -54,17 +54,42 @@ class ChecklistTests(unittest.TestCase):
 
 
 class StatusTests(unittest.TestCase):
-    def test_publishes_both_verdicts_to_the_same_head_status(self) -> None:
+    def test_publishes_pending_then_failure_and_keeps_prs_distinct(self) -> None:
+        import json
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
         from unittest.mock import patch
-        from check import ChecklistResult, publish_status
+        from check import main
 
-        environment = {"GITHUB_SERVER_URL": "https://github.com", "GITHUB_RUN_ID": "42"}
-        with patch.dict("os.environ", environment), patch("check.api") as api:
-            for issues, state in ((["Missing sign-off"], "failure"), ([], "success")):
-                with self.subTest(state=state):
-                    publish_status("owner/repo", "head-sha", ChecklistResult(issues, ""))
-                    endpoint, *options = api.call_args.args
-                    self.assertEqual(endpoint, "repos/owner/repo/statuses/head-sha")
-                    self.assertIn("context=review-checklist", options)
+        sha = "a" * 40
+        with TemporaryDirectory() as directory:
+            event = Path(directory) / "event.json"
+            environment = {
+                "PUBLISH_REVIEW_STATUS": "true",
+                "GITHUB_EVENT_PATH": str(event),
+                "GITHUB_STEP_SUMMARY": str(Path(directory) / "summary"),
+                "GITHUB_SERVER_URL": "https://github.com",
+                "GITHUB_REPOSITORY": "owner/repo",
+                "GITHUB_RUN_ID": "42",
+            }
+            pr = {"head": {"sha": sha}, "body": ""}
+            for number in (10, 11):
+                event.write_text(json.dumps({"pull_request": {"number": number, "head": pr["head"]}}))
+                with patch.dict("os.environ", environment), patch(
+                    "check.api", side_effect=[{}, pr, [], pr, {}],
+                ) as api:
+                    main()
+                pending, read, _, _, failure = api.call_args_list
+                self.assertEqual(read.args, (f"repos/owner/repo/pulls/{number}",))
+                for call, state in ((pending, "pending"), (failure, "failure")):
+                    endpoint, *options = call.args
+                    self.assertEqual(endpoint, f"repos/owner/repo/statuses/{sha}")
+                    self.assertIn(f"context=review-checklist/PR-{number}", options)
                     self.assertIn(f"state={state}", options)
-                    self.assertIn("target_url=https://github.com/owner/repo/actions/runs/42", options)
+
+            with patch.dict("os.environ", environment), patch(
+                "check.api", side_effect=[{}, RuntimeError("request failed")],
+            ) as api, self.assertRaises(RuntimeError):
+                main()
+            self.assertIn("state=pending", api.call_args_list[0].args)
+            self.assertEqual(api.call_count, 2)

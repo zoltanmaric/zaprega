@@ -117,14 +117,17 @@ def api(path: str, *options: str) -> object:
     return json.loads(subprocess.check_output(["gh", "api", *options, path]))
 
 
-def publish_status(repo: str, head_sha: str, result: ChecklistResult) -> None:
-    state = "failure" if result.issues else "success"
-    description = "Checklist needs attention." if result.issues else "All eight answers accepted."
+def publish_status(repo: str, number: int, head_sha: str, state: str) -> None:
+    description = {
+        "pending": "Evaluating the current answers and reviews.",
+        "failure": "Checklist needs attention.",
+        "success": "All eight answers accepted.",
+    }[state]
     run_url = f'{os.environ["GITHUB_SERVER_URL"]}/{repo}/actions/runs/{os.environ["GITHUB_RUN_ID"]}'
     api(
         f"repos/{repo}/statuses/{head_sha}",
         "--method", "POST",
-        "-f", "context=review-checklist",
+        "-f", f"context=review-checklist/PR-{number}",
         "-f", f"state={state}",
         "-f", f"description={description}",
         "-f", f"target_url={run_url}",
@@ -139,7 +142,17 @@ def main() -> None:
             path = f"repos/{repo}/pulls/{number}"
         case _:
             raise ValueError("Expected a GitHub pull request number")
+    status_mode = os.environ.get("PUBLISH_REVIEW_STATUS") == "true"
+    if status_mode:
+        event_head = event["pull_request"].get("head", {}).get("sha")
+        if not isinstance(event_head, str) or not re.fullmatch(r"[a-f0-9]{40}", event_head):
+            raise ValueError("Expected the GitHub pull request head SHA")
+        publish_status(repo, number, event_head, "pending")
+
     pr = PullRequest.from_api(api(path))
+    if status_mode and pr.head_sha != event_head:
+        print("The pull request head changed. Its current event will report the verdict.")
+        return
     pages = api(path + "/reviews?per_page=100", "--paginate", "--slurp")
     result = evaluate(pr, review_pages(pages))
     issues, checklist = result
@@ -147,8 +160,11 @@ def main() -> None:
     with Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a") as out:
         print(summary, "\n\nReviewer copy\n\n```markdown\n" + checklist + "\n```", file=out)
     print(summary)
-    if os.environ.get("PUBLISH_REVIEW_STATUS") == "true":
-        publish_status(repo, pr.head_sha, result)
+    if status_mode:
+        if PullRequest.from_api(api(path)) != pr:
+            print("The pull request changed during evaluation. Its current event will report the verdict.")
+            return
+        publish_status(repo, number, pr.head_sha, "failure" if issues else "success")
     else:
         raise SystemExit(bool(issues))
 
