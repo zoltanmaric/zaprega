@@ -33,3 +33,13 @@ jobs:
       - uses: ./.github/actions/review-checklist
         with:
           publish-status: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
+      - name: Mark checklist unavailable if the runner fails
+        if: ${{ failure() && github.event.pull_request.head.repo.full_name == github.repository }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          gh api --method POST "repos/$GITHUB_REPOSITORY/statuses/$PR_HEAD" \
+            -f context=review-checklist -f state=error \
+            -f description="Checklist evaluation failed. See the workflow run." \
+            -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --silent

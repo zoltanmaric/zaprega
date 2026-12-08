@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass
 from enum import Enum
-from typing import NamedTuple
+from typing import Literal, NamedTuple
 
 import hashlib
 import json
@@ -117,7 +117,7 @@ def api(path: str, *options: str) -> object:
     return json.loads(subprocess.check_output(["gh", "api", *options, path]))
 
 
-def publish_status(repo: str, head_sha: str, state: str) -> None:
+def publish_status(repo: str, head_sha: str, state: Literal["pending", "failure", "success"]) -> None:
     description = {
         "pending": "Evaluating the current answers and reviews.",
         "failure": "Checklist needs attention.",
