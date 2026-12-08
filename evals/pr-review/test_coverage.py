@@ -39,6 +39,30 @@ class TemplateDiscoveryTest(unittest.TestCase):
             for key in keys[1:]:
                 self.assertIn(f"{key}: missing disposition", check.stderr)
 
+            def run_cli(*flags):
+                return subprocess.run([sys.executable, SCRIPT, output, output, *flags], cwd=directory,
+                                      text=True, capture_output=True)
+
+            record["answers"][keys[0]].update(status="supported", counterexample=42)
+            Path(path).write_text(json.dumps(record))
+            self.assertIn("counterexample must be text", run_cli("--check").stderr)
+            Path(path).write_text("[]")
+            self.assertIn("expected an evidence object", run_cli("--check").stderr)
+
+            record["answers"][keys[0]]["counterexample"] = "case inspected"
+            record["questions"][keys[0]] = "Prior rubric with a different question"
+            prior = json.dumps(record)
+            Path(path).write_text(prior)
+            retry = run_cli()
+            self.assertNotEqual(retry.returncode, 0)
+            self.assertIn("unused backup path", retry.stderr)
+            self.assertEqual(Path(path).read_text(), prior)
+            backup = Path(path).with_suffix(".backup")
+            Path(path).rename(backup)
+            self.assertEqual(run_cli().returncode, 0)
+            self.assertEqual(backup.read_text(), prior)
+            self.assertNotEqual(json.loads(Path(path).read_text())["questions"], record["questions"])
+
     def test_reads_template_from_reviewed_commit(self):
         for name in ("docs/pull_request_template.md", "PULL_REQUEST_TEMPLATE.md",
                      ".github/pull_request_template.md"):
