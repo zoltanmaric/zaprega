@@ -25,7 +25,7 @@ class ChecklistTests(unittest.TestCase):
 
     def test_review_lifecycle(self) -> None:
         headings = sections(TEMPLATE.read_text())
-        self.assertEqual(len(headings), 8)
+        self.assertIn("9. Reaping", headings)
         answers = [f"### {h}\n\n" + headings[h] + "\n\n" + ("| public scope | callers | no departure |" if i == 0 else "Outside this operation.")
                    for i, h in enumerate(headings)]
         pr = {"user": {"id": 1}, "head": {"sha": "abc"}, "body": "\n".join(answers)}
@@ -50,7 +50,7 @@ class ChecklistTests(unittest.TestCase):
                        {"state": "DISMISSED"}, {"commit_id": "previous"}):
             self.assertTrue(from_payloads(pr, [review | change])[0])
         self.assertTrue(from_payloads(pr | {"body": pr["body"] + " Updated."}, [review])[0])
-        self.assertGreaterEqual(len(from_payloads(pr | {"body": TEMPLATE.read_text()}, [])[0]), 8)
+        self.assertGreaterEqual(len(from_payloads(pr | {"body": TEMPLATE.read_text()}, [])[0]), len(headings))
 
 
 class StatusTests(unittest.TestCase):
