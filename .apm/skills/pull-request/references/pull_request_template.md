@@ -68,3 +68,7 @@ Use one row per applicable rule or principle. Give “No departure”, or identi
 ### 8. Backward compatibility
 
 > Which published interface in the root AGENTS.md section “Published interfaces” does the operation reach? What public behavior did you check? If the section is absent, identify any known external commitment. Why would updating our callers and removing anything retained solely for an unpublished interface be worse?
+
+### 9. Reaping
+
+> Have we reaped what we touched? Use the Reaper skill’s discovery step on the affected operation. What became unnecessary, and what did you remove or keep? If nothing qualified, say what you checked.

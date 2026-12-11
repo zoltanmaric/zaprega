@@ -19,3 +19,7 @@ The request followed the move of the [medallion research](../knowledge/medallion
 into a guide modeled on [Kedro](../knowledge/kedro/index.md). This records an
 explicit preference for new Zaprega topics. It provides no evidence that
 existing pages need migration.
+
+## Reaping the work touched by a PR
+
+The owner requested a visible PR question about cleanup in the affected operation and asked Reaper to look for obsolete backward compatibility. See [Reaper discovery](../../.apm/skills/reaper/SKILL.md#discover).
