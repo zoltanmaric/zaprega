@@ -67,7 +67,7 @@ Use one row per applicable rule or principle. Give “No departure”, or identi
 
 ### 8. Backward compatibility
 
-> Which published interface in the root AGENTS.md section “Published interfaces” does the operation reach? What public behavior did you check? If the section is absent, identify any known external commitment. Why would updating our callers and removing anything retained solely for an unpublished interface be worse?
+> Which published interface in the root AGENTS.md section “Published interfaces” does the operation reach? What public behavior did you check? If the section is absent, identify any known external commitment. Why would updating our callers and removing anything retained solely for an unpublished interface be worse? If an internal format version increases, what requires a new version instead of migrating its users and retiring the old format?
 
 ### 9. Reaping
 
