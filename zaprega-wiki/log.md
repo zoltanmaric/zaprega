@@ -48,3 +48,7 @@ Expanded the guide into pages on layer promises, persistence and execution, with
 
 Recorded the owner's [layout for new Zaprega knowledge topics](wiki-memory.md#where-new-zaprega-knowledge-goes)
 and linked it from the canonical wiki skill.
+
+## 2026-12-14 · Discover before building
+
+Recorded the [two Copper Sushi cases](sources/rule-provenance.md#discover-before-building) behind the shared implementation guidance.

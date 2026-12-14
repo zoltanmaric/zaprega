@@ -19,3 +19,7 @@ The request followed the move of the [medallion research](../knowledge/medallion
 into a guide modeled on [Kedro](../knowledge/kedro/index.md). This records an
 explicit preference for new Zaprega topics. It provides no evidence that
 existing pages need migration.
+
+## Discover before building
+
+The owner requested a [shared discovery rule](../../.apm/instructions/implementation-boundaries.instructions.md) after two cases in Copper Sushi. Work on [the Forecast Observatory](https://github.com/zoltanmaric/coppersushi/pull/431) duplicated a price fetch already handled by a collector. A later preview used a temporary server before checking the [documented development command](https://github.com/zoltanmaric/coppersushi/blob/9f4d68215a65583414304abab39a72c081eb86b5/README.md#mapbox-token). The server already served local map assets against published data. Forecasts needed its own route. Both cases came from one repository.
