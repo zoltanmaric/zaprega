@@ -1,0 +1,50 @@
+(() => {
+  const base = document.currentScript.src;
+  let loading;
+
+  function assets() {
+    const css = document.createElement("link");
+    css.rel = "stylesheet";
+    css.href = new URL("viewer.css", base);
+    const script = document.createElement("script");
+    script.src = new URL("viewer.js", base);
+    return Promise.all([css, script].map(asset => new Promise((resolve, reject) => {
+      asset.onload = resolve;
+      asset.onerror = () => reject(Error("Unable to load the graph viewer."));
+      document.head.append(asset);
+    })));
+  }
+
+  function mount(element, {load, options, panel = element, onError = console.error}) {
+    let viewer, selected, destroyed = false;
+    // Viz cannot measure a graph under display:none.
+    const render = () => viewer?.render(panel.hidden ? null : selected);
+    const visibility = new MutationObserver(render);
+    const observer = new IntersectionObserver(async entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      observer.disconnect();
+      try {
+        const [data] = await Promise.all([load(), loading ??= assets()]);
+        if (destroyed) return;
+        viewer = window.KedroEmbed.create(element, options);
+        selected ??= data;
+        visibility.observe(panel, {attributeFilter: ["hidden"]});
+        render();
+      } catch (error) {
+        if (!destroyed) onError(error);
+      }
+    });
+    observer.observe(element);
+    return {
+      select(data) { selected = data; render(); },
+      destroy() {
+        destroyed = true;
+        observer.disconnect();
+        visibility.disconnect();
+        viewer?.destroy();
+        viewer = null;
+      },
+    };
+  }
+  window.KedroEmbed = {version: VIZ_VERSION, mount};
+})();

@@ -1,0 +1,16 @@
+{
+  "name": "@zoltanmaric/kedro-viz-embed",
+  "version": "0.1.0",
+  "description": "Build an isolated Kedro-Viz viewer for browser and offline pages",
+  "license": "MIT",
+  "files": ["packages/kedro-viz-embed"],
+  "bin": {"kedro-viz-embed": "packages/kedro-viz-embed/build.cjs"},
+  "scripts": {"build": "node packages/kedro-viz-embed/build.cjs dist", "test": "npm run build && node packages/kedro-viz-embed/test.cjs"},
+  "dependencies": {
+    "@quantumblack/kedro-viz": "12.6.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "esbuild": "0.25.12"
+  },
+  "devDependencies": {"playwright": "1.58.2"}
+}
