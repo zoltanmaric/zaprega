@@ -18,12 +18,14 @@ async function test() {
     page.on("requestfailed", request => errors.push(request.url()));
     const url = pathToFileURL("dist/host.html").href + "?types=data#how-it-works";
     await page.goto(url);
+    await page.addStyleTag({content: "#root { color-scheme: dark }"});
     const toggle = page.getByText("Toggle React 19.2.4");
     const node = id => page.locator(`.pipeline-flowchart__nodes [data-id="${id}"]`);
     await toggle.click();
     await node("first").waitFor();
     await page.getByText("Switch").click();
     await node("second").waitFor();
+    await page.locator("#root .kui-theme--dark").first().waitFor();
     await toggle.click();
     await node("second").waitFor({state: "detached"});
     await toggle.click();
