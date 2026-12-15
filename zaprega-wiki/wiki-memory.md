@@ -37,3 +37,11 @@ own wiki layouts. [Rule provenance](sources/rule-provenance.md#layout-for-zapreg
 ## How to test recall
 
 The recall replay starts a new session and asks it to recover a finding from a previous task. The dual-wiki case puts a shared fact and a local receipt in separate vaults. Its grader checks where the stored note and the reply actually link. A separate screening case detects unwanted writes even when the answer is correct. [Behavioral eval](../evals/wiki-checkout/README.md)
+
+### Finding the passage
+
+Keep the Markdown index and ripgrep as the default for wiki recall. In the
+[QMD comparison](sources/wiki-adoption-trials.md#qmd-versus-ripgrep), the
+search engine found the right page for every question, yet one answer missed
+the decisive paragraph. Check whether the cited lines answer each part of
+the question. A page hit alone would have scored both workflows equally.

@@ -52,3 +52,7 @@ and linked it from the canonical wiki skill.
 ## 2026-12-14 · Discover before building
 
 Recorded the [two Copper Sushi cases](sources/rule-provenance.md#discover-before-building) behind the shared implementation guidance.
+
+## 2026-12-15 · Wiki recall
+
+Recorded [why wiki recall still starts with the index and ripgrep](wiki-memory.md#finding-the-passage) after comparing ten answers with QMD.
