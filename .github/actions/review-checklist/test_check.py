@@ -25,7 +25,7 @@ class ChecklistTests(unittest.TestCase):
 
     def test_review_lifecycle(self) -> None:
         headings = sections(TEMPLATE.read_text())
-        self.assertEqual(len(headings), 9)
+        self.assertIn("10. Reaping", headings)
         answers = [f"### {h}\n\n" + headings[h] + "\n\n" + ("| public scope | callers | no departure |" if h == "2. Harness attestation" else "Outside this operation.")
                    for h in headings]
         pr = {"user": {"id": 1}, "head": {"sha": "abc"}, "body": "\n".join(answers)}

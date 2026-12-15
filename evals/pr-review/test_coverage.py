@@ -16,7 +16,7 @@ class TemplateDiscoveryTest(unittest.TestCase):
         root = SCRIPT.parents[4]
         template = (SCRIPT.parents[1] / "references/pull_request_template.md").read_text()
         headings = re.findall(r"^### (\d+\. .+)$", template, re.MULTILINE)
-        self.assertEqual(len(headings), 9)
+        self.assertIn("10. Reaping", headings)
         with tempfile.TemporaryDirectory() as directory:
             output = subprocess.check_output(
                 ["git", "-C", str(root), "rev-parse", "HEAD"], text=True).strip()
