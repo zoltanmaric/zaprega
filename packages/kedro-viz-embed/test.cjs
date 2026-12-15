@@ -19,6 +19,7 @@ async function verifyRetry(browser, failedAsset) {
     panel.hidden = false;
     window.loads = 0;
     window.start = () => KedroEmbed.mount(panel.firstChild, {
+      options: {theme: "dark"},
       load() {
         window.loads++;
         return graph;
@@ -35,8 +36,25 @@ async function verifyRetry(browser, failedAsset) {
     window.viewer = start();
   });
   await page.locator('.pipeline-flowchart__nodes [data-id="retry"]').waitFor();
+  await page.locator("section > div > .kui-theme--dark").waitFor();
   assert.equal(await page.evaluate(() => window.loads), 1);
   await page.close();
+}
+
+async function verifyRegistry(page) {
+  const valid = sample("first");
+  const read = graph => page.evaluate(graph => KedroEmbed.readPipelines({
+    viz_version: KedroEmbed.version, pipelines: {first: graph},
+  }), graph);
+  assert.deepEqual(await read(valid), {first: valid});
+  await assert.rejects(page.evaluate(() => KedroEmbed.readPipelines({viz_version: "old"})), /different Kedro-Viz/);
+  await assert.rejects(page.evaluate(() => KedroEmbed.readPipelines({
+    viz_version: KedroEmbed.version, pipelines: {},
+  })), /Invalid pipeline registry/);
+  for (const graph of [null, sample("second"), {...valid, edges: null}, {...valid, modular_pipelines: {}},
+    {...valid, nodes: [...valid.nodes, ...valid.nodes]}, {...valid, edges: [{source: "first", target: "missing"}]}]) {
+    await assert.rejects(read(graph), /Invalid topology for first/);
+  }
 }
 
 async function test() {
@@ -50,6 +68,9 @@ async function test() {
     page.on("request", r => { if (r.url().startsWith("http")) errors.push(r.url()); });
     const url = pathToFileURL("dist/index.html").href + "?host=test#pipeline";
     await page.goto(url);
+    await verifyRegistry(page);
+    await page.emulateMedia({colorScheme: "light"});
+    await page.addStyleTag({content: ":root { color-scheme: dark }"});
     await page.evaluate(graph => {
       const panel = document.querySelector("section");
       window.viewer = KedroEmbed.mount(panel.firstChild, {
@@ -67,13 +88,17 @@ async function test() {
     await verifyHost();
     await show(false);
     await node("first").waitFor();
+    await page.locator("section > div > .kui-theme--dark").waitFor();
     await verifyHost();
     await page.evaluate(graph => viewer.select(graph), sample("second"));
     await node("second").waitFor();
     await show(true);
     await node("second").waitFor({state: "detached"});
+    await page.emulateMedia({colorScheme: "dark"});
+    await page.addStyleTag({content: ":root { color-scheme: light }"});
     await show(false);
     await node("second").waitFor();
+    await page.locator("section > div > .kui-theme--light").waitFor();
     assert.equal(page.url(), url);
     await page.evaluate(() => viewer.destroy());
     assert.equal(await node("second").count(), 0);

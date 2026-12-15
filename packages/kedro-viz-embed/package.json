@@ -1,6 +1,6 @@
 {
   "name": "@zoltanmaric/kedro-viz-embed",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Build an isolated Kedro-Viz viewer for browser and offline pages",
   "license": "MIT",
   "files": ["build.cjs", "embed.js", "viewer.jsx", "viewer-environment.js", "index.d.ts"],

@@ -20,6 +20,28 @@
     });
   }
 
+  // Check all choices before the host commits to this registry or its fallback.
+  function readPipelines(registry) {
+    if (registry?.viz_version !== VIZ_VERSION) throw new Error("The graph needs a different Kedro-Viz version.");
+    const {pipelines} = registry;
+    if (!pipelines || typeof pipelines !== "object" || Array.isArray(pipelines) || !Object.keys(pipelines).length) {
+      throw new Error("Invalid pipeline registry.");
+    }
+    for (const [name, graph] of Object.entries(pipelines)) {
+      if (!name || graph?.selected_pipeline !== name ||
+          !["nodes", "edges", "layers", "tags", "pipelines"].every(key => Array.isArray(graph[key])) ||
+          !Array.isArray(graph.modular_pipelines?.__root__?.children) ||
+          !graph.nodes.every(node => typeof node?.id === "string" && typeof node.name === "string")) {
+        throw new Error(`Invalid topology for ${name}.`);
+      }
+      const ids = new Set(graph.nodes.map(node => node.id));
+      if (ids.size !== graph.nodes.length || !graph.edges.every(edge => ids.has(edge?.source) && ids.has(edge.target))) {
+        throw new Error(`Invalid topology for ${name}.`);
+      }
+    }
+    return pipelines;
+  }
+
   function mount(element, {load, options, panel = element, onError = console.error}) {
     let viewer, selected, destroyed = false;
     // Viz cannot measure a graph under display:none.
@@ -71,5 +93,5 @@
     return ref;
   }
 
-  window.KedroEmbed = {version: VIZ_VERSION, mount, createViewerRef};
+  window.KedroEmbed = {version: VIZ_VERSION, readPipelines, mount, createViewerRef};
 })();
