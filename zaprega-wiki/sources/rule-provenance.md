@@ -32,3 +32,9 @@ subject. This is a preference for [index maintenance](../../.apm/skills/llm-wiki
 The [search trial](wiki-adoption-trials.md#qmd-versus-ripgrep) did not compare
 entry lengths or keyword formats. The [index rewrite trial](wiki-adoption-trials.md#index-length-and-answer-quality)
 compared whole indexes and established no optimal entry length.
+
+In the first rewrites, the [forecast storage entry](https://github.com/zoltanmaric/coppersushi/blob/6b59789f1a48c122f51767303b9f553dadbf88be/coppersushi-wiki/index.md#price-forecasting)
+lost the S3 cue and the [Kedro catalog entry](https://github.com/zoltanmaric/zaprega/blob/0662a788304e7ef6429a022e530b203f51bc8c3f/zaprega-wiki/knowledge/kedro/index.md#read-by-task)
+omitted incremental checkpoints. One rewrite also missed a component wiki.
+The owner requested preserving distinctive terms, distinguishing related
+pages and checking all indexes in scope. [Paired rewrite](wiki-adoption-trials.md#distinguishing-related-pages)

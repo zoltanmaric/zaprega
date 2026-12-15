@@ -62,3 +62,5 @@ The [wiki skill](../.apm/skills/llm-wiki/SKILL.md#llm-wiki) now covers
 at creation, after material edits and during maintenance.
 
 Recorded [how index length affected recall and token use](sources/wiki-adoption-trials.md#index-length-and-answer-quality) and [what to check before shortening entries](wiki-memory.md#what-an-index-entry-tells-a-reader).
+
+Recorded the [paired index rewrite](sources/wiki-adoption-trials.md#distinguishing-related-pages) behind the [maintenance guidance](sources/rule-provenance.md#descriptive-wiki-indexes).

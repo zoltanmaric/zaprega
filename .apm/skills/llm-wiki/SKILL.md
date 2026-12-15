@@ -8,9 +8,11 @@ description: Recall project knowledge and automatically record durable, evidence
 **Every index entry should give an agent enough information to decide whether to open the document.**
 
 Describe the questions the page answers, including distinct secondary topics
-and key findings or decisions. Aim for 20–40 words. Add keywords only when
-aliases, identifiers or search terms add information. Use descriptive section
-headings and link directly to a section when it helps readers find the evidence.
+and key findings or decisions. Say what sets it apart from related pages.
+Preserve distinctive search terms when rewriting. Add keywords only when
+aliases or identifiers help readers find the page. Aim for 20–40 words,
+allowing more when needed. Use descriptive headings and link directly to a
+section when it helps readers find the evidence.
 
 ## Obsidian vault
 
@@ -113,7 +115,7 @@ what prevented recording it.
 
 ## Maintain
 
-During maintenance, compare entries with their pages. Repair missing links,
-stale descriptions and omitted subjects. Trace claims to evidence and
-reconcile stale or conflicting material.
+Check every wiki and nested index in scope. Compare entries with their pages
+and the previous wording. Repair missing links, stale descriptions and
+omitted subjects. Trace claims to evidence and reconcile conflicting material.
 Preserve uncertainty when the available evidence cannot settle a question.

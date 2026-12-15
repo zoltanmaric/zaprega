@@ -20,7 +20,7 @@ even if they have never heard of QMD. The [catalog](index.md) names both the
 question and the tools. [Indexing decision](sources/rule-provenance.md#descriptive-wiki-indexes)
 
 Before shortening an index, check what the reader would lose. Keep terms
-that distinguish nearby pages and reveal secondary topics. In the
+that [distinguish nearby pages](sources/wiki-adoption-trials.md#distinguishing-related-pages) and reveal secondary topics. In the
 [index length trial](sources/wiki-adoption-trials.md#index-length-and-answer-quality),
 the longest indexes yielded the same answer quality as the originals.
 Total input rose while uncached input fell. Measure answer quality and
