@@ -5,7 +5,7 @@ The browser test uses a standalone page and a pair of one-operation pipelines.
 
 To install from a pinned Zaprega checkout, run `npm pack` in this directory.
 In the consuming project, install the resulting archive with
-`npm install --save-dev /path/to/zoltanmaric-kedro-viz-embed-0.2.0.tgz`.
+`npm install --save-dev /path/to/zoltanmaric-kedro-viz-embed-0.2.1.tgz`.
 For a shared build, pin a stable URL for that archive in the consumer lockfile.
 
 Use the installed CLI and run `kedro-viz-embed public/graph`.
@@ -42,7 +42,8 @@ pipeline tasks. Retest these overrides on upgrades.
 For a named registry, pass `{viz_version, pipelines}` to `readPipelines` before
 offering its choices. It returns the map keyed by pipeline name and throws on
 a version mismatch, missing flowchart arrays, a missing root, mismatched
-selection, duplicate node IDs or dangling edges. The host chooses how to
+selection, malformed tag or module entries, duplicate node IDs or dangling
+edges and child references. The host chooses how to
 recover and verifies its own revision and publication metadata. A host that
 already has a single graph can still pass it directly to the loader.
 A failed asset load calls the error handler. Destroy the failed mount before
