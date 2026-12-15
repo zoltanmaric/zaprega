@@ -16,7 +16,7 @@ async function test() {
     page.on("pageerror", error => errors.push(error.message));
     page.on("console", message => { if (message.type() === "error") errors.push(message.text()); });
     page.on("requestfailed", request => errors.push(request.url()));
-    const url = pathToFileURL("dist/host.html").href + "#how-it-works";
+    const url = pathToFileURL("dist/host.html").href + "?types=data#how-it-works";
     await page.goto(url);
     const toggle = page.getByText("Toggle React 19.2.4");
     const node = id => page.locator(`.pipeline-flowchart__nodes [data-id="${id}"]`);

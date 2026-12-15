@@ -8,7 +8,8 @@ const version = require("../../package.json").dependencies["@quantumblack/kedro-
 buildSync({
   entryPoints: {viewer: join(__dirname, "viewer.jsx"), embed: join(__dirname, "embed.js")},
   bundle: true, minify: true, format: "iife", outdir, legalComments: "linked",
-  define: {jest: "undefined", "process.env.NODE_ENV": '"production"', VIZ_VERSION: JSON.stringify(version)},
+  // Viz treats host query keys such as "types" as initial graph filters.
+  define: {"window.location.search": '""', jest: "undefined", "process.env.NODE_ENV": '"production"', VIZ_VERSION: JSON.stringify(version)},
   external: ["./graph-worker.js"], // Jest-only import in Viz 12.6
   inject: [join(__dirname, "viewer-environment.js")],
 });
