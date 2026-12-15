@@ -68,3 +68,7 @@ Recorded the [paired index rewrite](sources/wiki-adoption-trials.md#distinguishi
 ## 2026-12-15 · PR ownership
 
 Recorded the [ownership cases](sources/rule-provenance.md#pr-ownership) behind the first [review question](../.apm/skills/pull-request/references/pull_request_template.md#1-fission-and-ownership).
+
+## 2026-12-15 · Kedro previews
+
+Distinguished [reproducible product examples](knowledge/kedro/index.md#reproducible-product-previews) from inspection of a specific run in the shared guide and Kedro skill.
