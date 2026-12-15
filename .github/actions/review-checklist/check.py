@@ -68,7 +68,7 @@ def sections(body: str) -> dict[str, str]:
     parts = re.split(r"^#{1,3} (.+?) *$", body, flags=re.M)
     headings = parts[1::2]
     return {name: value.strip() for name, value in zip(headings, parts[2::2])
-            if headings.count(name) == 1 and re.match(r"[1-8]\. ", name)}
+            if headings.count(name) == 1 and re.match(r"[1-9][0-9]*\. ", name)}
 
 
 def evaluate(pr: PullRequest, reviews: list[Review]) -> ChecklistResult:
@@ -83,7 +83,7 @@ def evaluate(pr: PullRequest, reviews: list[Review]) -> ChecklistResult:
         response = paragraphs[1] if len(paragraphs) == 2 else ""
         lines = [line.strip() for line in response.splitlines()
                  if line.strip() and line.strip() not in prompt.splitlines()]
-        if heading.startswith("1. "):
+        if heading.partition(". ")[2] == "Harness attestation":
             rows = [line.strip("|").split("|") for line in lines if line.startswith("|")]
             if not any(len(row) == 3 and all(cell.strip(" -:") for cell in row)
                        and row[0].strip().lower() not in ("rule or principle and source",)
@@ -109,7 +109,7 @@ def evaluate(pr: PullRequest, reviews: list[Review]) -> ChecklistResult:
                             and box not in lines for box in boxes))
         break
     if not accepted:
-        issues.append("Missing checklist sign-off accepting all eight current answers on this head")
+        issues.append("Missing checklist sign-off accepting all current answers on this head")
     return ChecklistResult(issues, "\n".join([accept, digest, "", *boxes]))
 
 
@@ -121,7 +121,7 @@ def publish_status(repo: str, head_sha: str, state: Literal["pending", "failure"
     description = {
         "pending": "Evaluating the current answers and reviews.",
         "failure": "Checklist needs attention.",
-        "success": "All eight answers accepted.",
+        "success": "All answers accepted.",
     }[state]
     run_url = f'{os.environ["GITHUB_SERVER_URL"]}/{repo}/actions/runs/{os.environ["GITHUB_RUN_ID"]}'
     api(
@@ -161,7 +161,7 @@ def main() -> None:
     pages = api(path + "/reviews?per_page=100", "--paginate", "--slurp")
     result = evaluate(pr, review_pages(pages))
     issues, checklist = result
-    summary = "\n".join(issues or ["All eight answers accepted."])
+    summary = "\n".join(issues or ["All answers accepted."])
     with Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a") as out:
         print(summary, "\n\nReviewer copy\n\n```markdown\n" + checklist + "\n```", file=out)
     print(summary)

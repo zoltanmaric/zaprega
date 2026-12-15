@@ -25,12 +25,17 @@ class ChecklistTests(unittest.TestCase):
 
     def test_review_lifecycle(self) -> None:
         headings = sections(TEMPLATE.read_text())
-        self.assertEqual(len(headings), 8)
-        answers = [f"### {h}\n\n" + headings[h] + "\n\n" + ("| public scope | callers | no departure |" if i == 0 else "Outside this operation.")
-                   for i, h in enumerate(headings)]
+        self.assertEqual(len(headings), 9)
+        answers = [f"### {h}\n\n" + headings[h] + "\n\n" + ("| public scope | callers | no departure |" if h == "2. Harness attestation" else "Outside this operation.")
+                   for h in headings]
         pr = {"user": {"id": 1}, "head": {"sha": "abc"}, "body": "\n".join(answers)}
         issues, boxes = from_payloads(pr, [])
         self.assertTrue(issues)
+        self.assertIn("- [ ] 1. Fission", boxes)
+        missing = pr["body"].replace("Outside this operation.", "", 1)
+        self.assertIn("Missing answer for 1. Fission", from_payloads(pr | {"body": missing}, [])[0])
+        empty = pr["body"].replace("| public scope | callers | no departure |", "")
+        self.assertIn("Missing populated rule row", from_payloads(pr | {"body": empty}, [])[0])
         review = {"user": {"id": 2}, "state": "APPROVED", "commit_id": "abc", "id": 1,
                   "author_association": "MEMBER", "body": boxes.replace("[ ]", "[x]")}
         self.assertFalse(from_payloads(pr, [review])[0])
@@ -50,7 +55,7 @@ class ChecklistTests(unittest.TestCase):
                        {"state": "DISMISSED"}, {"commit_id": "previous"}):
             self.assertTrue(from_payloads(pr, [review | change])[0])
         self.assertTrue(from_payloads(pr | {"body": pr["body"] + " Updated."}, [review])[0])
-        self.assertGreaterEqual(len(from_payloads(pr | {"body": TEMPLATE.read_text()}, [])[0]), 8)
+        self.assertGreaterEqual(len(from_payloads(pr | {"body": TEMPLATE.read_text()}, [])[0]), len(headings))
 
 
 class StatusTests(unittest.TestCase):
