@@ -2,6 +2,7 @@ name: Browser tests
 on:
   pull_request:
     paths:
+      - '.apm/skills/pdf-highlight/**'
       - 'evals/browser/**'
       - 'pyproject.toml'
       - 'uv.lock'
