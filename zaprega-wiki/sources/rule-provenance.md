@@ -17,6 +17,10 @@ On 2026-12-03, the owner requested a shared default after reviewing Czarphage’
 The owner authorized [dangling Docker image cleanup](../../.apm/instructions/docker-cleanup.instructions.md#remove-dangling-docker-images) after a local Czarphage preview build ran out of Docker disk space. Removing dangling images reclaimed 9.8 GB and the build succeeded on retry. The amount reclaimed reflects that local Docker engine at the time of the incident.
 
 
+## Naming datasets and collections
+
+During a consumer review, two proposed names implied different units: one organism with a list of files, or one link between an organism and a file. Asking what one row represented resolved the choice. The owner requested this question in the [shared naming guidance](../../.apm/instructions/implementation-boundaries.instructions.md).
+
 ## Layout for Zaprega knowledge ingestions
 
 On 2026-12-06, the owner requested that future Zaprega knowledge ingestions
