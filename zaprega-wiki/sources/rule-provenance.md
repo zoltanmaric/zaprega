@@ -23,3 +23,18 @@ existing pages need migration.
 ## Discover before building
 
 The owner requested a [shared discovery rule](../../.apm/instructions/implementation-boundaries.instructions.md) after two cases in Copper Sushi. Work on [the Forecast Observatory](https://github.com/zoltanmaric/coppersushi/pull/431) duplicated a price fetch already handled by a collector. A later preview used a temporary server before checking the [documented development command](https://github.com/zoltanmaric/coppersushi/blob/9f4d68215a65583414304abab39a72c081eb86b5/README.md#mapbox-token). The server already served local map assets against published data. Forecasts needed its own route. Both cases came from one repository.
+
+## Descriptive wiki indexes
+
+On 2026-12-15 the owner asked for concise entries that let an agent decide
+whether to open each document, including when a page gains a secondary
+subject. This is a preference for [index maintenance](../../.apm/skills/llm-wiki/SKILL.md#llm-wiki).
+The [search trial](wiki-adoption-trials.md#qmd-versus-ripgrep) did not compare
+entry lengths or keyword formats. The [index rewrite trial](wiki-adoption-trials.md#index-length-and-answer-quality)
+compared whole indexes and established no optimal entry length.
+
+In the first rewrites, the [forecast storage entry](https://github.com/zoltanmaric/coppersushi/blob/6b59789f1a48c122f51767303b9f553dadbf88be/coppersushi-wiki/index.md#price-forecasting)
+lost the S3 cue and the [Kedro catalog entry](https://github.com/zoltanmaric/zaprega/blob/0662a788304e7ef6429a022e530b203f51bc8c3f/zaprega-wiki/knowledge/kedro/index.md#read-by-task)
+omitted incremental checkpoints. One rewrite also missed a component wiki.
+The owner requested preserving distinctive terms, distinguishing related
+pages and checking all indexes in scope. [Paired rewrite](wiki-adoption-trials.md#distinguishing-related-pages)

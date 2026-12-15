@@ -12,6 +12,20 @@ A consuming repository has two sources of memory. Its local wiki owns project fa
 
 A clean Git status cannot establish exclusive use of a checkout. An open Obsidian vault can also point to a different copy of a note from the one a task changed. The checkout instruction identifies the write destination, and the wiki skill defines how the reply links back to it. [Checkout instructions](../.apm/instructions/checkout-ownership.instructions.md) · [Migration trials](sources/wiki-adoption-trials.md)
 
+## What an index entry tells a reader
+
+A reader looking for token costs should be able to find the comparison in
+[Wiki recall trials](sources/wiki-adoption-trials.md#qmd-versus-ripgrep)
+even if they have never heard of QMD. The [catalog](index.md) names both the
+question and the tools. [Indexing decision](sources/rule-provenance.md#descriptive-wiki-indexes)
+
+Before shortening an index, check what the reader would lose. Keep terms
+that [distinguish nearby pages](sources/wiki-adoption-trials.md#distinguishing-related-pages) and reveal secondary topics. In the
+[index length trial](sources/wiki-adoption-trials.md#index-length-and-answer-quality),
+the longest indexes yielded the same answer quality as the originals.
+Total input rose while uncached input fell. Measure answer quality and
+whole-task cost before treating fewer words as an improvement.
+
 ## Where new Zaprega knowledge goes
 
 Search the [Zaprega wiki catalog](index.md) and update an existing owning

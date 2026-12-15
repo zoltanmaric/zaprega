@@ -56,3 +56,11 @@ Recorded the [two Copper Sushi cases](sources/rule-provenance.md#discover-before
 ## 2026-12-15 · Wiki recall
 
 Recorded [why wiki recall still starts with the index and ripgrep](wiki-memory.md#finding-the-passage) after comparing ten answers with QMD.
+
+The [wiki skill](../.apm/skills/llm-wiki/SKILL.md#llm-wiki) now covers
+[descriptive entries](wiki-memory.md#what-an-index-entry-tells-a-reader)
+at creation, after material edits and during maintenance.
+
+Recorded [how index length affected recall and token use](sources/wiki-adoption-trials.md#index-length-and-answer-quality) and [what to check before shortening entries](wiki-memory.md#what-an-index-entry-tells-a-reader).
+
+Recorded the [paired index rewrite](sources/wiki-adoption-trials.md#distinguishing-related-pages) behind the [maintenance guidance](sources/rule-provenance.md#descriptive-wiki-indexes).
