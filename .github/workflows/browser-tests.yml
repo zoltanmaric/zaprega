@@ -1,0 +1,23 @@
+name: Browser tests
+on:
+  pull_request:
+    paths:
+      - 'evals/browser/**'
+      - 'pyproject.toml'
+      - 'uv.lock'
+      - '.github/workflows/browser-tests.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  browser-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v7
+      - run: uv sync --locked
+      - run: uv run --locked playwright install --with-deps --no-shell chromium firefox
+      - run: uv run --locked python -m unittest discover -v -s evals/browser

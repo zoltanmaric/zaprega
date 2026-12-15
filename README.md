@@ -59,3 +59,16 @@ for the update and merge checks.
 
 The [Kedro-Viz embed](packages/kedro-viz-embed/README.md) provides a lazy React
 viewer for static and offline pages. Its npm version and build are independent of APM.
+
+## Browser tests
+
+Run from the Zaprega checkout with uv. Use full headless Chromium and Firefox
+so tests can exercise browser features such as the built-in PDF viewers.
+
+```sh
+uv sync --locked
+uv run --locked playwright install --no-shell chromium firefox
+uv run --locked python -m unittest discover -v -s evals/browser
+```
+
+On Linux, add `--with-deps` to the install command to install system libraries.
