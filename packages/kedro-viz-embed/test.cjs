@@ -47,6 +47,8 @@ async function verifyRegistry(page) {
     viz_version: KedroEmbed.version, pipelines: {first: graph},
   }), graph);
   assert.deepEqual(await read(valid), {first: valid});
+  const unnamed = {...valid, tags: [{id: "tag", name: null}], pipelines: [{id: "first"}]};
+  assert.deepEqual(await read(unnamed), {first: unnamed});
   await assert.rejects(page.evaluate(() => KedroEmbed.readPipelines({viz_version: "old"})), /different Kedro-Viz/);
   await assert.rejects(page.evaluate(() => KedroEmbed.readPipelines({
     viz_version: KedroEmbed.version, pipelines: {},

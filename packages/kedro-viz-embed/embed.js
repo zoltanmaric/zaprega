@@ -22,6 +22,8 @@
 
   const hasId = item => typeof item?.id === "string" && item.id.length > 0;
   const named = item => hasId(item) && typeof item.name === "string";
+  // Viz permits unnamed tags and pipeline choices. Nodes and modules require names.
+  const descriptor = item => hasId(item) && (item.name == null || typeof item.name === "string");
   const strings = values => Array.isArray(values) && values.every(value => typeof value === "string");
 
   // Check all choices before the host commits to this registry or its fallback.
@@ -34,7 +36,7 @@
     for (const [name, graph] of Object.entries(pipelines)) {
       if (!name || graph?.selected_pipeline !== name ||
           !["nodes", "edges", "layers", "tags", "pipelines"].every(key => Array.isArray(graph[key])) ||
-          !graph.tags.every(named) || !graph.pipelines.every(named) || !strings(graph.layers) ||
+          !graph.tags.every(descriptor) || !graph.pipelines.every(descriptor) || !strings(graph.layers) ||
           !graph.nodes.every(node => named(node) && typeof node.type === "string" &&
             strings(node.tags) && strings(node.pipelines) &&
             (node.modular_pipelines == null || strings(node.modular_pipelines)))) {
