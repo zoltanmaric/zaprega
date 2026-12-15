@@ -64,3 +64,7 @@ at creation, after material edits and during maintenance.
 Recorded [how index length affected recall and token use](sources/wiki-adoption-trials.md#index-length-and-answer-quality) and [what to check before shortening entries](wiki-memory.md#what-an-index-entry-tells-a-reader).
 
 Recorded the [paired index rewrite](sources/wiki-adoption-trials.md#distinguishing-related-pages) behind the [maintenance guidance](sources/rule-provenance.md#descriptive-wiki-indexes).
+
+## 2026-12-15 · PR ownership
+
+Recorded the [ownership cases](sources/rule-provenance.md#pr-ownership) behind the first [review question](../.apm/skills/pull-request/references/pull_request_template.md#1-fission-and-ownership).

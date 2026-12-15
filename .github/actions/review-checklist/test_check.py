@@ -31,9 +31,12 @@ class ChecklistTests(unittest.TestCase):
         pr = {"user": {"id": 1}, "head": {"sha": "abc"}, "body": "\n".join(answers)}
         issues, boxes = from_payloads(pr, [])
         self.assertTrue(issues)
-        self.assertIn("- [ ] 1. Fission", boxes)
+        self.assertIn("- [ ] 1. Fission and ownership", boxes.splitlines())
+        stale = pr["body"].replace(headings["1. Fission and ownership"], "> Should this pull request be fissioned?")
+        self.assertIn("Restore the visible question above the answer for 1. Fission and ownership",
+                      from_payloads(pr | {"body": stale}, [])[0])
         missing = pr["body"].replace("Outside this operation.", "", 1)
-        self.assertIn("Missing answer for 1. Fission", from_payloads(pr | {"body": missing}, [])[0])
+        self.assertIn("Missing answer for 1. Fission and ownership", from_payloads(pr | {"body": missing}, [])[0])
         empty = pr["body"].replace("| public scope | callers | no departure |", "")
         self.assertIn("Missing populated rule row", from_payloads(pr | {"body": empty}, [])[0])
         review = {"user": {"id": 2}, "state": "APPROVED", "commit_id": "abc", "id": 1,

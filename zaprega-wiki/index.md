@@ -32,7 +32,7 @@
 ### Wiki recall and shared instructions
 
 - [Wiki recall trials](sources/wiki-adoption-trials.md) — How did QMD and ripgrep compare on passage retrieval and token cost? [Longer indexes](sources/wiki-adoption-trials.md#index-length-and-answer-quality) changed first choices while final answers stayed correct with search. Earlier trials caught disconnected digests and unwanted writes.
-- [Tracing rules to evidence](sources/rule-provenance.md) — Which incidents or owner decisions led to checkout safeguards, Kedro-Viz previews, Docker cleanup, workflow discovery, topic folders and [descriptive wiki indexes](sources/rule-provenance.md#descriptive-wiki-indexes)?
+- [Tracing rules to evidence](sources/rule-provenance.md) — Which incidents or owner decisions led to checkout safeguards, Kedro-Viz previews, Docker cleanup, workflow discovery, PR ownership, topic folders and [descriptive wiki indexes](sources/rule-provenance.md#descriptive-wiki-indexes)?
 - [Copper Sushi’s Zaprega adoption](sources/copper-sushi-adoption.md) — See what happened after removing duplicate wiki instructions in three Codex trials, how CI checks updates and how far Claude discovery was verified.
 - [Microsoft Agent Package Manager](sources/microsoft-apm.md) — Compare locked installs, frozen checks and updates. Find how APM compiles instructions, why patch export can miss generated content and what package governance controls.
 
