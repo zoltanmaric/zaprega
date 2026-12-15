@@ -21,6 +21,7 @@
   }
 
   const hasId = item => typeof item?.id === "string" && item.id.length > 0;
+  const named = item => hasId(item) && typeof item.name === "string";
   const strings = values => Array.isArray(values) && values.every(value => typeof value === "string");
 
   // Check all choices before the host commits to this registry or its fallback.
@@ -33,8 +34,8 @@
     for (const [name, graph] of Object.entries(pipelines)) {
       if (!name || graph?.selected_pipeline !== name ||
           !["nodes", "edges", "layers", "tags", "pipelines"].every(key => Array.isArray(graph[key])) ||
-          !graph.tags.every(hasId) || !graph.pipelines.every(hasId) || !strings(graph.layers) ||
-          !graph.nodes.every(node => hasId(node) && typeof node.name === "string" &&
+          !graph.tags.every(named) || !graph.pipelines.every(named) || !strings(graph.layers) ||
+          !graph.nodes.every(node => named(node) && typeof node.type === "string" &&
             strings(node.tags) && strings(node.pipelines) &&
             (node.modular_pipelines == null || strings(node.modular_pipelines)))) {
         throw new Error(`Invalid topology for ${name}.`);
@@ -42,7 +43,7 @@
       const ids = new Set(graph.nodes.map(node => node.id));
       const modules = graph.modular_pipelines;
       if (!modules?.__root__ || !Object.entries(modules).every(([id, mod]) =>
-        mod?.id === id && strings(mod.inputs) && strings(mod.outputs) &&
+        named(mod) && mod.id === id && strings(mod.inputs) && strings(mod.outputs) &&
         Array.isArray(mod.children) && mod.children.every(child => hasId(child) &&
           typeof child.type === "string" && (child.type === "modularPipeline"
             ? Object.hasOwn(modules, child.id) : ids.has(child.id))))) {

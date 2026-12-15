@@ -54,6 +54,8 @@ async function verifyRegistry(page) {
   const root = valid.modular_pipelines.__root__;
   const children = entries => ({...valid, modular_pipelines: {__root__: {...root, children: entries}}});
   for (const graph of [null, sample("second"), {...valid, edges: null}, {...valid, modular_pipelines: {}},
+    {...valid, tags: [{id: "tag", name: 42}]}, {...valid, pipelines: [{id: "first", name: 42}]},
+    {...valid, modular_pipelines: {__root__: {...root, name: 42}}},
     {...valid, tags: [null]}, {...valid, pipelines: [null]}, {...valid, layers: [null]},
     {...valid, nodes: [{...valid.nodes[0], tags: [null]}]},
     children([null]), children([{id: "missing", type: "task"}]),
