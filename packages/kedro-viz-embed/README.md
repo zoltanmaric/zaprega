@@ -1,9 +1,14 @@
 # Kedro-Viz embed
 
-Run `npm ci`, `npx playwright install chromium` and `npm test` at the repository root.
+Run `npm ci`, `npx playwright install chromium` and `npm test` in this directory.
 The browser test uses a standalone page and a pair of one-operation pipelines.
 
-Install the npm package as a build dependency and run `kedro-viz-embed public/graph`.
+To install from a pinned Zaprega checkout, run `npm pack` in this directory.
+In the consuming project, install the resulting archive with
+`npm install --save-dev /path/to/zoltanmaric-kedro-viz-embed-0.1.0.tgz`.
+For a shared build, pin a stable URL for that archive in the consumer lockfile.
+
+Use the installed CLI and run `kedro-viz-embed public/graph`.
 Serve the complete output directory, including notices. Give the graph container a nonzero
 height and relative positioning. Load `graph/embed.js` before your page script.
 
@@ -63,8 +68,8 @@ const [viewer] = useState(() => KedroEmbed.createViewerRef({
 return <div className="graph" ref={viewer} />;
 ```
 
-The [React 19 test host](../../tests/react-host/host.tsx) consumes the packed viewer
-in Strict Mode. After the root setup, run the following from the repository root.
+The [React 19 test host](tests/react-host/host.tsx) consumes the packed viewer
+in Strict Mode. After the package setup, run the following in this directory.
 
 ```sh
 npm ci --prefix tests/react-host

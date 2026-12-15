@@ -3,20 +3,22 @@ on:
   pull_request:
     paths:
       - 'packages/kedro-viz-embed/**'
-      - 'package*.json'
-      - 'tests/react-host/**'
       - '.github/workflows/kedro-viz-embed.yml'
 permissions:
   contents: read
 jobs:
   browser:
     runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: packages/kedro-viz-embed
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 24
           cache: npm
+          cache-dependency-path: packages/kedro-viz-embed/**/package-lock.json
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm test

@@ -4,7 +4,7 @@ const {join, dirname} = require("node:path");
 const {copyFileSync, readFileSync, writeFileSync} = require("node:fs");
 const outdir = process.argv[2];
 if (!outdir) throw Error("Usage: kedro-viz-embed OUTPUT_DIRECTORY");
-const version = require("../../package.json").dependencies["@quantumblack/kedro-viz"];
+const version = require("./package.json").dependencies["@quantumblack/kedro-viz"];
 buildSync({
   entryPoints: {viewer: join(__dirname, "viewer.jsx"), embed: join(__dirname, "embed.js")},
   bundle: true, minify: true, format: "iife", outdir, legalComments: "linked",

@@ -3,7 +3,7 @@ const {writeFileSync} = require("node:fs");
 const {pathToFileURL} = require("node:url");
 const {chromium} = require("playwright");
 const {buildSync} = require("esbuild");
-const sample = require("../../packages/kedro-viz-embed/sample.cjs");
+const sample = require("../../sample.cjs");
 
 async function test() {
   buildSync({entryPoints: ["host.tsx"], bundle: true, jsx: "automatic", outfile: "dist/host.js"});
