@@ -47,11 +47,22 @@ async function verifyRegistry(page) {
     viz_version: KedroEmbed.version, pipelines: {first: graph},
   }), graph);
   assert.deepEqual(await read(valid), {first: valid});
+  const unnamed = {...valid, tags: [{id: "tag", name: null}], pipelines: [{id: "first"}]};
+  assert.deepEqual(await read(unnamed), {first: unnamed});
   await assert.rejects(page.evaluate(() => KedroEmbed.readPipelines({viz_version: "old"})), /different Kedro-Viz/);
   await assert.rejects(page.evaluate(() => KedroEmbed.readPipelines({
     viz_version: KedroEmbed.version, pipelines: {},
   })), /Invalid pipeline registry/);
+  const root = valid.modular_pipelines.__root__;
+  const children = entries => ({...valid, modular_pipelines: {__root__: {...root, children: entries}}});
   for (const graph of [null, sample("second"), {...valid, edges: null}, {...valid, modular_pipelines: {}},
+    {...valid, tags: [{id: "tag", name: 42}]}, {...valid, pipelines: [{id: "first", name: 42}]},
+    {...valid, modular_pipelines: {__root__: {...root, name: 42}}},
+    {...valid, tags: [null]}, {...valid, pipelines: [null]}, {...valid, layers: [null]},
+    {...valid, nodes: [{...valid.nodes[0], tags: [null]}]},
+    children([null]), children([{id: "missing", type: "task"}]),
+    children([{id: "missing", type: "modularPipeline"}]),
+    {...valid, modular_pipelines: {...valid.modular_pipelines, nested: {...root, id: "nested", children: [null]}}},
     {...valid, nodes: [...valid.nodes, ...valid.nodes]}, {...valid, edges: [{source: "first", target: "missing"}]}]) {
     await assert.rejects(read(graph), /Invalid topology for first/);
   }

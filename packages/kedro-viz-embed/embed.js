@@ -20,6 +20,12 @@
     });
   }
 
+  const hasId = item => typeof item?.id === "string" && item.id.length > 0;
+  const named = item => hasId(item) && typeof item.name === "string";
+  // Viz permits unnamed tags and pipeline choices. Nodes and modules require names.
+  const descriptor = item => hasId(item) && (item.name == null || typeof item.name === "string");
+  const strings = values => Array.isArray(values) && values.every(value => typeof value === "string");
+
   // Check all choices before the host commits to this registry or its fallback.
   function readPipelines(registry) {
     if (registry?.viz_version !== VIZ_VERSION) throw new Error("The graph needs a different Kedro-Viz version.");
@@ -30,11 +36,21 @@
     for (const [name, graph] of Object.entries(pipelines)) {
       if (!name || graph?.selected_pipeline !== name ||
           !["nodes", "edges", "layers", "tags", "pipelines"].every(key => Array.isArray(graph[key])) ||
-          !Array.isArray(graph.modular_pipelines?.__root__?.children) ||
-          !graph.nodes.every(node => typeof node?.id === "string" && typeof node.name === "string")) {
+          !graph.tags.every(descriptor) || !graph.pipelines.every(descriptor) || !strings(graph.layers) ||
+          !graph.nodes.every(node => named(node) && typeof node.type === "string" &&
+            strings(node.tags) && strings(node.pipelines) &&
+            (node.modular_pipelines == null || strings(node.modular_pipelines)))) {
         throw new Error(`Invalid topology for ${name}.`);
       }
       const ids = new Set(graph.nodes.map(node => node.id));
+      const modules = graph.modular_pipelines;
+      if (!modules?.__root__ || !Object.entries(modules).every(([id, mod]) =>
+        named(mod) && mod.id === id && strings(mod.inputs) && strings(mod.outputs) &&
+        Array.isArray(mod.children) && mod.children.every(child => hasId(child) &&
+          typeof child.type === "string" && (child.type === "modularPipeline"
+            ? Object.hasOwn(modules, child.id) : ids.has(child.id))))) {
+        throw new Error(`Invalid topology for ${name}.`);
+      }
       if (ids.size !== graph.nodes.length || !graph.edges.every(edge => ids.has(edge?.source) && ids.has(edge.target))) {
         throw new Error(`Invalid topology for ${name}.`);
       }
