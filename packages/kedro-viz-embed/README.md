@@ -27,3 +27,18 @@ including on offline pages. Only mount one graph at a time.
 Viz 12.6 mounts a browser router even with global navigation disabled. The
 [build injection](viewer-environment.js) suppresses history writes and the
 deployment metadata request inside the viewer. Retest these on upgrades.
+
+
+The host validates its graph before returning it from the loader callback.
+A failed asset load calls the error handler. Destroy the failed mount before
+retrying with a new mount. Viewer CSS uses `@scope` and requires a browser
+that supports it.
+
+```mermaid
+flowchart LR
+    npm["npm build command"] --> assets["Static loader, viewer and scoped CSS"]
+    assets --> host["Host page"]
+    graph["Host-validated pipeline graph"] --> loader["Lazy loader"]
+    host --> loader
+    loader --> view["Kedro-Viz in a React root"]
+```

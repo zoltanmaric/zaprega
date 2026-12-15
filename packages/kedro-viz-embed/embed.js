@@ -8,11 +8,16 @@
     css.href = new URL("viewer.css", base);
     const script = document.createElement("script");
     script.src = new URL("viewer.js", base);
-    return Promise.all([css, script].map(asset => new Promise((resolve, reject) => {
+    const tags = [css, script];
+    return Promise.all(tags.map(asset => new Promise((resolve, reject) => {
       asset.onload = resolve;
       asset.onerror = () => reject(Error("Unable to load the graph viewer."));
       document.head.append(asset);
-    })));
+    }))).catch(error => {
+      for (const tag of tags) tag.remove();
+      loading = undefined;
+      throw error;
+    });
   }
 
   function mount(element, {load, options, panel = element, onError = console.error}) {
@@ -26,6 +31,7 @@
       try {
         const [data] = await Promise.all([load(), loading ??= assets()]);
         if (destroyed) return;
+        element.setAttribute("data-kedro-viz-embed", "");
         viewer = window.KedroEmbed.create(element, options);
         selected ??= data;
         visibility.observe(panel, {attributeFilter: ["hidden"]});
@@ -43,6 +49,7 @@
         visibility.disconnect();
         viewer?.destroy();
         viewer = null;
+        element.removeAttribute("data-kedro-viz-embed");
       },
     };
   }
