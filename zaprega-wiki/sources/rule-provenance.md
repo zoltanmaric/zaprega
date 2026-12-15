@@ -38,3 +38,7 @@ lost the S3 cue and the [Kedro catalog entry](https://github.com/zoltanmaric/zap
 omitted incremental checkpoints. One rewrite also missed a component wiki.
 The owner requested preserving distinctive terms, distinguishing related
 pages and checking all indexes in scope. [Paired rewrite](wiki-adoption-trials.md#distinguishing-related-pages)
+
+## PR ownership
+
+On 2026-12-15 the owner had to ask whether a forecast preview principle applied across projects and whether individual wiki corrections should change the shared skill. [#51](https://github.com/zoltanmaric/zaprega/pull/51) proposed a common way to reproduce product previews while leaving example selection to each project. [#49](https://github.com/zoltanmaric/zaprega/pull/49) taught the wiki skill to preserve search terms across rewrites. [#53](https://github.com/zoltanmaric/zaprega/pull/53) illustrates shared code too. The viewer inherits the host theme and validates the selected graph.

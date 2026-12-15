@@ -10,6 +10,8 @@ A task plan owns outstanding work. A maintained README owns current operation. T
 
 Copper Sushi closed a five-PR forecast stack and then closed the smaller snapshot-reporting fix proposed in its place. A later Kedro trial made it possible to inspect the price revisions feeding a forecast directly in the executed pipeline. A prototype can reveal what a user needs even when its implementation is disposable. This is the decision the [pull-request skill’s chisel pass](../.apm/skills/pull-request/SKILL.md#brainstorm-and-chisel) supports. [Stack tip](https://github.com/zoltanmaric/coppersushi/pull/383) · [Replacement fix](https://github.com/zoltanmaric/coppersushi/pull/386) · [Kedro trial](https://github.com/zoltanmaric/coppersushi/pull/388)
 
+A shared principle can belong in Zaprega even when all the code stays in one project. [PR ownership examples](sources/rule-provenance.md#pr-ownership)
+
 ## Test a handoff with a question the next reader will ask
 
 In the forecast review replay, the first fresh reviewer missed a diagram that placed local evaluation in AWS. Later trials traced the diagram to the code that ran the evaluation and exposed the discrepancy. A merge verdict and evidence of successful production operation answer different questions. A scoped fix review only covers the change it inspected. [Review handoff replay](sources/review-handoff.md)
