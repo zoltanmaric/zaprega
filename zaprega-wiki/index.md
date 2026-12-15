@@ -5,7 +5,7 @@
 - [Improving an agent harness](harness-engineering.md) — trace a task failure, change the harness, and replay it with a control.
 - [Design and review handoffs](design-and-review-handoffs.md) — scope a spec, test it with a fresh reader, and evaluate review or delegation.
 - [Sharing a harness across repositories](harness-distribution.md) — package choices, contribution workflow, dependency ownership and upgrades.
-- [Wiki memory across projects](wiki-memory.md) — admission, checkout ownership, shared recall and evidence links.
+- [Wiki memory across projects](wiki-memory.md) — what to record, which checkout owns it, how to cite shared evidence and how to test recall across vaults.
 
 ## Machine-learning operations
 
@@ -47,6 +47,6 @@
 - [Specs and document lifetimes](sources/spec-lifetimes.md)
 - [SWE-agent](sources/swe-agent.md)
 - [τ-bench](sources/tau-bench.md)
-- [Installed wiki and deletion replays](sources/wiki-adoption-trials.md)
+- [Wiki recall trials](sources/wiki-adoption-trials.md) — QMD versus ripgrep on answer quality, tokens and time, plus checks for missing links and unwanted notes.
 
 [Knowledge log](log.md)
