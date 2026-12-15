@@ -6,6 +6,8 @@ Copper Sushi’s provenance record distinguishes observed incidents, repeated in
 
 The owner requested the [Verify public dataset previews rule](../../.apm/skills/kedro/SKILL.md#verify-public-dataset-previews) after reporting that 9 of 24 dataset previews were empty in a forecast review and that another review checked only an input. Copper Sushi's public PR records a subsequent check of 46 previews across six selectors. The PR does not record the earlier count. [Copper Sushi validation](https://github.com/zoltanmaric/coppersushi/pull/393)
 
+The owner chose [reproducible product previews](../knowledge/kedro/index.md#reproducible-product-previews) as a shared design principle. The [Observatory exporter](https://github.com/zoltanmaric/coppersushi/blob/e3f3cf8309a38ef4fe02d24ff436cbb8b867ae84/forecasts/web/graphs.py) deliberately omits local previews. A successful graph render alone cannot verify the data a reader can inspect.
+
 ## Remove dangling Docker images
 
 The owner authorized [dangling Docker image cleanup](../../.apm/instructions/docker-cleanup.instructions.md#remove-dangling-docker-images) after a local Czarphage preview build ran out of Docker disk space. Removing dangling images reclaimed 9.8 GB and the build succeeded on retry. The amount reclaimed reflects that local Docker engine at the time of the incident.

@@ -16,7 +16,7 @@
 ## Pipeline engineering
 
 - [Medallion architecture](knowledge/medallion/index.md) — What can readers trust in bronze, silver and gold? Choose what to retain, retry or reuse, then follow a weekly delivery report through a correction.
-- [Tracing results with Kedro 1.8.0](knowledge/kedro/index.md) — Compare a declared graph, a run and a dataset preview in Kedro-Viz. Trace a forecast or batch measurement to contributing records and test whether another process can reproduce it.
+- [Tracing results with Kedro 1.8.0](knowledge/kedro/index.md) — Distinguish a reproducible product example from a specific run in Kedro-Viz. Trace a forecast or batch measurement to contributing records and check that local and published previews agree.
 
 ### Working with Kedro
 
