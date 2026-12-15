@@ -32,12 +32,12 @@ The [Jaffle Shop prototype](../../sources/jaffle-shop-lineage.md) combines the K
 
 ## Read by task
 
-- [Set up a project and resolve its configuration](projects.md)
-- [Organise public pipelines and reuse their parts](pipelines.md#organising-public-pipelines)
-- [Declare, select and execute a graph](pipelines.md)
-- [Name a public step and its result](pipelines.md#naming-a-public-step)
-- [Store, version and validate datasets](catalog.md)
-- [Develop, debug and extend a project](development.md)
-- [Deploy a pipeline across process and storage boundaries](deployment.md)
-- [Look up a Python API contract](api.md)
-- [Find any page in the 1.8.0 manual](sources.md)
+- [Set up a project](projects.md) — Compare embedded Kedro with a minimal project and the Spaceflights starter. Diagnose missing settings after an OmegaConfigLoader override, validate typed parameters and migrate older configurations.
+- [Organise public pipelines](pipelines.md#organising-public-pipelines) — Choose where to register a workflow, when to import a shared function and when to reuse a graph with different dataset names.
+- [Name a public step](pipelines.md#naming-a-public-step) — Read the verb alongside its input and result types. Check that callers can tell what one output row represents.
+- [Declare and run a graph](pipelines.md) — Bind function arguments to datasets, select a partial run and compare runners. The [worked batch trace](pipelines.md#worked-batch-trace) shows why one observation contributes to a total and another drops out.
+- [Store and validate datasets](catalog.md) — Resolve catalog factories and apply Pandera checks on load or save. Inspect [lazy partition loaders and `IncrementalDataset` checkpoints](catalog.md#processing-a-directory-of-inputs). Loading leaves checkpoints unchanged. Downstream `confirms` advances them. Compare Kedro versions with DVC and Delta Lake.
+- [Debug and extend a project](development.md) — Reproduce a failure from a real input, choose an extension, test notebook conversion and find the limits of MLflow tracking for unchanged inputs.
+- [Deploy across processes](deployment.md) — Check the configuration archive for unexpected local files. Use deployment grouping diagnostics to find cycles and in-memory handoffs before scheduling tasks. Compare [Docker and Azure ML plugins](deployment.md#deployment-plugins).
+- [Check a Python API contract](api.md) — What does a snapshot expose? Compare catalog lookup with loading, check which state survives a session and find the process-runner hook trial.
+- [Find a page in the 1.8.0 manual](sources.md) — Browse 160 pages by subject, including class and exception references, integration recipes, migration guidance and execution diagrams found through the sitemap.
