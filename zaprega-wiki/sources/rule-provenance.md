@@ -8,6 +8,10 @@ The owner requested the [Verify public dataset previews rule](../../.apm/skills/
 
 The owner chose [reproducible product previews](../knowledge/kedro/index.md#reproducible-product-previews) as a shared design principle. The [Observatory exporter](https://github.com/zoltanmaric/coppersushi/blob/e3f3cf8309a38ef4fe02d24ff436cbb8b867ae84/forecasts/web/graphs.py) deliberately omits local previews. A successful graph render alone cannot verify the data a reader can inspect.
 
+## Kedro workflow ownership and registration
+
+On 2026-12-03, the owner requested a shared default after reviewing Czarphage’s workflow layout. Keep the executable graph with the component that owns the workflow, and use the explicit registry to show which factory builds each public workflow. A public name used only by the registry can stay there. This is a placement and traceability rule. [Kedro skill](../../.apm/skills/kedro/SKILL.md) · [Pipeline guide](../knowledge/kedro/pipelines.md#organising-public-pipelines)
+
 ## Remove dangling Docker images
 
 The owner authorized [dangling Docker image cleanup](../../.apm/instructions/docker-cleanup.instructions.md#remove-dangling-docker-images) after a local Czarphage preview build ran out of Docker disk space. Removing dangling images reclaimed 9.8 GB and the build succeeded on retry. The amount reclaimed reflects that local Docker engine at the time of the incident.
