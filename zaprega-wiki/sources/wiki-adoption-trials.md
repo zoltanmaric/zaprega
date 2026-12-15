@@ -32,3 +32,30 @@ These are end-to-end session measurements from one run per workflow.
 Token counts exclude the first model call and cached input. Elapsed time
 includes tool calls and permission checks. The trial leaves performance on
 larger collections and repository-wide search open.
+
+## Index length and answer quality
+
+On 15 December 2026 we compared the original indexes, the first rewrite
+using [Zaprega PR #49](https://github.com/zoltanmaric/zaprega/pull/49)
+and the rewrite after review. Only the indexes changed. Six fresh agents
+each read one root index and answered eight questions in one wiki. They
+could search and read pages freely. We checked their answers against the
+cited passages.
+
+| Version | Words across nine indexes | Correct answers | Total input tokens | Uncached input tokens | Elapsed |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Original | 2,837 | 16/16 | 325,010 | 26,881 | 70 s |
+| First rewrite | 7,179 | 16/16 | 353,219 | 26,361 | 71 s |
+| After review | 7,358 | 16/16 | 342,789 | 22,267 | 73 s |
+
+Word counts include Markdown and nested indexes readers could skip.
+Tokens and time sum the two local Codex sessions per version, including
+startup and repeated context. Uncached input subtracts cache hits.
+The [QMD trial](#qmd-versus-ripgrep) excluded startup from its token counts.
+
+In a separate index-only test on the same questions, readers chose a
+correct page first 31/32 times with the original indexes and 28/32 after
+review. With search available, both versions yielded complete answers.
+One run per wiki and version cannot isolate the effect of length from
+wording, search choices or caching. The questions specified what to find.
+They did not test whether agents discover unstated constraints.

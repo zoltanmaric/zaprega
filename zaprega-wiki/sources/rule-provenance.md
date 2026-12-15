@@ -30,4 +30,5 @@ On 2026-12-15 the owner asked for concise entries that let an agent decide
 whether to open each document, including when a page gains a secondary
 subject. This is a preference for [index maintenance](../../.apm/skills/llm-wiki/SKILL.md#llm-wiki).
 The [search trial](wiki-adoption-trials.md#qmd-versus-ripgrep) did not compare
-entry lengths or keyword formats.
+entry lengths or keyword formats. The [index rewrite trial](wiki-adoption-trials.md#index-length-and-answer-quality)
+compared whole indexes and established no optimal entry length.
