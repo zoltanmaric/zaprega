@@ -60,6 +60,10 @@
   function createViewerRef(config) {
     let viewer;
     function ref(element) {
+      // On rapid remount, a late layout request from the old graph can cancel
+      // the new one in Viz 12.6's shared worker, leaving the graph blank.
+      // We accept a page refresh for this edge case to avoid maintaining
+      // a patch to Viz's worker lifecycle. Recheck when upgrading Viz.
       viewer?.destroy();
       viewer = element ? mount(element, config) : undefined;
     }
