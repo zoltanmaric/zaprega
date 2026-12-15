@@ -1,0 +1,11 @@
+{
+  "private": true,
+  "scripts": {"test": "kedro-viz-embed dist && tsc --noEmit --strict --target es2022 --moduleResolution bundler --jsx react-jsx host.tsx && node browser.cjs"},
+  "dependencies": {
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "typescript": "5.9.3"
+  }
+}

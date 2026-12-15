@@ -56,5 +56,16 @@
       },
     };
   }
-  window.KedroEmbed = {version: VIZ_VERSION, mount};
+  // A callback ref lets the host own its React version and mount lifecycle.
+  function createViewerRef(config) {
+    let viewer;
+    function ref(element) {
+      viewer?.destroy();
+      viewer = element ? mount(element, config) : undefined;
+    }
+    ref.select = data => viewer?.select(data);
+    return ref;
+  }
+
+  window.KedroEmbed = {version: VIZ_VERSION, mount, createViewerRef};
 })();

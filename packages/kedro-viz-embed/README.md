@@ -30,7 +30,6 @@ Viz 12.6 mounts a browser router even with global navigation disabled. The
 [build injection](viewer-environment.js) suppresses history writes and the
 deployment metadata request inside the viewer. Retest these on upgrades.
 
-
 The host validates its graph before returning it from the loader callback.
 A failed asset load calls the error handler. Destroy the failed mount before
 retrying with a new mount. Viewer CSS uses `@scope` and requires a browser
@@ -41,6 +40,33 @@ flowchart LR
     npm["npm build command"] --> assets["Static loader, viewer and scoped CSS"]
     assets --> host["Host page"]
     graph["Host-validated pipeline graph"] --> loader["Lazy loader"]
-    host --> loader
+    host -->|DOM mount or React callback ref| loader
     loader --> view["Kedro-Viz in a React root"]
+```
+
+## React hosts
+
+Load the same `embed.js` before the application. Include the package declarations
+with `/// <reference types="@zoltanmaric/kedro-viz-embed" />` in the host's declaration file.
+Keep one stable callback ref per graph container. React calls it with the element
+on mount and with null on removal. Each mount calls the host loader again, so
+read the current selection there. Call `viewer.select(graph)` to change a mounted graph.
+
+```tsx
+const [viewer] = useState(() => KedroEmbed.createViewerRef({
+  load: loadValidatedSelection,
+  options: {display: {globalNavigation: false}},
+  onError: showGraphError,
+}));
+return <div className="graph" ref={viewer} />;
+```
+
+The [React 19 test host](../../tests/react-host/host.tsx) consumes the packed viewer
+in Strict Mode. After the root setup, run the following from the repository root.
+
+```sh
+npm ci --prefix tests/react-host
+npm pack --pack-destination tests/react-host
+npm install --prefix tests/react-host --no-save tests/react-host/*.tgz
+npm test --prefix tests/react-host
 ```

@@ -4,6 +4,7 @@ on:
     paths:
       - 'packages/kedro-viz-embed/**'
       - 'package*.json'
+      - 'tests/react-host/**'
       - '.github/workflows/kedro-viz-embed.yml'
 permissions:
   contents: read
@@ -19,3 +20,7 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm test
+      - run: npm ci --prefix tests/react-host
+      - run: npm pack --pack-destination tests/react-host
+      - run: npm install --prefix tests/react-host --no-save tests/react-host/*.tgz
+      - run: npm test --prefix tests/react-host
