@@ -29,7 +29,10 @@
       if (!entries.some(entry => entry.isIntersecting)) return;
       observer.disconnect();
       try {
-        const [data] = await Promise.all([load(), loading ??= assets()]);
+        // Host loaders may enable controls or replace a visible error.
+        await (loading ??= assets());
+        if (destroyed) return;
+        const data = await load();
         if (destroyed) return;
         element.setAttribute("data-kedro-viz-embed", "");
         viewer = window.KedroEmbed.create(element, options);

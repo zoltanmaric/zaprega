@@ -17,7 +17,9 @@ const viewer = KedroEmbed.mount(container, {
 selector.onchange = () => viewer.select(registry.pipelines[selector.value]);
 ```
 
-The loader fetches the viewer and calls load when the container enters the viewport.
+When the container enters the viewport, the loader fetches the viewer script
+and stylesheet together. It calls `load` only after both succeed, so the host
+can safely update its controls without masking an asset error.
 Pass the graph for one pipeline at a time. Compare the producer version with
 `KedroEmbed.version`. Call `viewer.destroy()` when removing the host.
 The host owns selection controls, data fetching, provenance and CSS.
