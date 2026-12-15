@@ -76,3 +76,7 @@ Recorded the [ownership cases](sources/rule-provenance.md#pr-ownership) behind t
 ## 2026-12-15 · Kedro previews
 
 Distinguished [reproducible product examples](knowledge/kedro/index.md#reproducible-product-previews) from inspection of a specific run in the shared guide and Kedro skill.
+
+## 2026-12-15 · Reading Kedro-Viz previews
+
+Recorded [what preview counts measure](knowledge/kedro/index.md#inspecting-a-value-in-kedro-viz) and the limits of combining native renderers.
