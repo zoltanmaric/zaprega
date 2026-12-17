@@ -35,7 +35,7 @@ During a consumer review, two proposed names implied different units: one organi
 
 On 2026-12-06, the owner requested that future Zaprega knowledge ingestions
 follow the [topic folder layout](../wiki-memory.md#where-new-zaprega-knowledge-goes).
-The request followed the move of the [medallion research](../knowledge/medallion/index.md)
+The request followed the move of the [medallion research](../guides/medallion/index.md)
 into a guide modeled on [Kedro](../knowledge/kedro/index.md). This records an
 explicit preference for new Zaprega topics. It provides no evidence that
 existing pages need migration.

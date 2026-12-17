@@ -4,7 +4,7 @@ A node binds a callable to dataset names. A list of input names supplies positio
 
 ## Naming a public step
 
-Read the typed signature as a sentence. Given these inputs, what does the function do, and what can its caller assume about the result? For a collection or table, ask what one item or row represents. A pure function can use a precise verb such as `select`. A result type can carry the unit or state that gives the operation meaning. [Naming research and functional domain modeling](../../sources/naming-functions-and-types.md)
+Read the typed signature as a sentence. Given these inputs, what does the function do, and what can its caller assume about the result? For a collection or table, ask what one item or row represents. A pure function can use a precise verb such as `select`. A result type can carry the unit or state that gives the operation meaning. [Naming research and functional domain modeling](../../guides/naming-functions-and-types.md)
 
 Copper Sushi's historical feature requests illustrate two questions a caller can answer from a signature. The date arguments stay the same in all three versions (abbreviated below).
 

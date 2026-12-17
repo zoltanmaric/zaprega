@@ -30,7 +30,8 @@ whole-task cost before treating fewer words as an improvement.
 
 The [wiki skill](../.apm/skills/llm-wiki/SKILL.md) handles routine findings. It loads its [ingestion guide](../.apm/skills/llm-wiki/references/ingestion.md) when asked to ingest a source or revisit an ingestion. Its retrieval check asks whether a change of conditions leads the reader to a different answer. For example, a reader choosing inputs needs [feature selection](knowledge/catboost/feature-selection.md), while a reader explaining a fitted model needs [feature attribution](knowledge/catboost/explanations.md).
 
-New shared technical topics live under [knowledge](knowledge/AGENTS.md).
+A [literature digest](literature/cidr-2021-lakehouse-paper.md) covers one document. A [knowledge folder](knowledge/AGENTS.md) teaches one cohesive body of work, such as a manual or a substantial article. Its examples and implementation checks explain that source on its own terms. A [guide](guides/mlops/index.md) combines sources to answer a practical question and links back to each for the reasoning. [Local trials](sources/wiki-adoption-trials.md) and [rule provenance](sources/rule-provenance.md) stay separate from external literature.
+
 The [CatBoost guide](knowledge/catboost/index.md) illustrates the distinction
 between a source and a question. A reader asking why validation loss can
 beat training loss needs the [category calculation](knowledge/catboost/categorical-features.md)

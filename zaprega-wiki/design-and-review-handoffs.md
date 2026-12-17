@@ -1,10 +1,10 @@
 # Design and review handoffs
 
-An author with the full conversation can supply missing assumptions without noticing. A fresh reader can expose those gaps using only the artifact, repository and linked evidence. The [goldfish skill](../.apm/skills/goldfish/SKILL.md) owns the review procedure. The original account leaves reviewer count and cost-effectiveness open. [Fresh-context review method](sources/goldfish-review.md) · [Copper Sushi’s design record](https://github.com/zoltanmaric/coppersushi/blob/85a673874511434b68876c15b65addeaa7e79a09/coppersushi-wiki/agent-workflow-design.md)
+An author with the full conversation can supply missing assumptions without noticing. A fresh reader can expose those gaps using only the artifact, repository and linked evidence. The [goldfish skill](../.apm/skills/goldfish/SKILL.md) owns the review procedure. The original account leaves reviewer count and cost-effectiveness open. [Fresh-context review method](literature/goldfish-review.md) · [Copper Sushi’s design record](https://github.com/zoltanmaric/coppersushi/blob/85a673874511434b68876c15b65addeaa7e79a09/coppersushi-wiki/agent-workflow-design.md)
 
 ## Give each artifact a useful lifetime
 
-A task plan owns outstanding work. A maintained README owns current operation. The wiki owns durable decisions and their evidence. A test can preserve a contract after the plan expires. A completed plan left beside a current decision can send a later agent back to finished work. The [spec skill](../.apm/skills/spec/SKILL.md) owns the handoff. [Document lifetimes](sources/spec-lifetimes.md) · [Agent distraction study](sources/agent-distraction.md)
+A task plan owns outstanding work. A maintained README owns current operation. The wiki owns durable decisions and their evidence. A test can preserve a contract after the plan expires. A completed plan left beside a current decision can send a later agent back to finished work. The [spec skill](../.apm/skills/spec/SKILL.md) owns the handoff. [Document lifetimes](literature/spec-lifetimes.md) · [Agent distraction study](literature/agent-distraction.md)
 
 ## Decide what survives exploration
 

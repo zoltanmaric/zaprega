@@ -7,11 +7,15 @@ Suppose a delivery service predicts late arrivals. At 09:00 workers load model 7
 - [What should run automatically?](automation.md) Separate a code release, retraining and a prediction. Use Google Cloud’s levels 0–2 to choose which handoff to automate and what to test before doing so.
 - [Can we trust the inputs?](data.md) Distinguish a missing label from a missing feature. Compare training with serving, compare two days and catch a feature swap that leaves the distribution unchanged.
 - [Which model answered?](lineage.md) Trace the alert through the worker, loaded model and training run to the records it used. Check what remains knowable when an alias moves or an input expires.
-- [Should we release the candidate?](../../ml-releases.md) Decide what to package, compare the candidate with the incumbent on the same cases and distinguish server compatibility from numerical agreement and predictive quality.
+- [Should we release the candidate?](release.md) Decide what to package, compare the candidate with the incumbent on the same cases and distinguish server compatibility from numerical agreement and predictive quality.
 - [What if the release goes wrong?](recovery.md) Decide what to measure before labels arrive. Test a limited rollout, recognize partial rollback and check what the customer can retrieve after recovery.
 
 ## Where does each tool fit?
 
-Use [Medallion](../medallion/index.md) to decide which input versions to retain, [Kedro](../kedro/index.md) to follow the calculation, [CatBoost](../catboost/index.md) to check what the fitted model learned and [MLflow](../mlflow/index.md) to connect a score or deployment to a particular model.
+Use [Medallion](../medallion/index.md) to decide which input versions to retain, [Kedro](../../knowledge/kedro/index.md) to follow the calculation, [CatBoost](../../knowledge/catboost/index.md) to check what the fitted model learned and [MLflow](../../knowledge/mlflow/index.md) to connect a score or deployment to a particular model.
 
-[Google Cloud and TensorFlow sources, implementation checks and limits](sources.md)
+## Read the original approaches
+
+- [Google Cloud’s MLOps framework](../../knowledge/google-cloud-mlops/index.md) explains why a change to the training pipeline and a run of that pipeline have different release paths.
+- [TensorFlow Data Validation](../../knowledge/tensorflow-data-validation/index.md) checks data against a schema. [ML Metadata](../../knowledge/ml-metadata/index.md) records which execution used that data.
+- [SavedModel](../../knowledge/tensorflow-savedmodel/index.md) defines what a caller can invoke. [InfraValidator](../../knowledge/tfx-infravalidator/index.md) tests whether the intended server can handle it.

@@ -1,6 +1,6 @@
 # What if the release goes wrong?
 
-Start with a small share of eligible traffic and retain a way to restore the previous release. Record which requests went to each version. The checks below apply [Google Cloud’s guidance on staged delivery and monitoring](sources.md#google-cloud) to the delivery example.
+Start with a small share of eligible traffic and retain a way to restore the previous release. Record which requests went to each version. The checks below apply [Google Cloud’s guidance on staged delivery and monitoring](../../knowledge/google-cloud-mlops/delivery.md) to the delivery example.
 
 ## What can we tell before the labels arrive?
 
@@ -13,7 +13,7 @@ If both versions can score the same requests, compare their outputs without send
 Suppose version 8 reads elapsed seconds and version 7 expects minutes. Moving an alias back to 7 while leaving the new transform in place can produce plausible but wrong numbers.
 
 1. Restore the compatible model, feature transformation, lookup versions and serving configuration. Check [what each worker loaded](lineage.md).
-2. Send a [known request](../../ml-releases.md#what-did-validation-establish) through the customer interface. Confirm that the expected action is visible within the deadline. Check both new and cached responses.
+2. Send a [known request](release.md#what-did-validation-establish) through the customer interface. Confirm that the expected action is visible within the deadline. Check both new and cached responses.
 3. Identify the affected requests and versions. Reconcile already delivered alerts before replaying work. A restored worker cannot retract a previous delivery. See [safe retry and publication](../medallion/execution.md).
 
 Record which step recovered, when and for whom. A successful local load leaves the customer path untested.

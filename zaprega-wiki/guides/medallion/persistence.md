@@ -18,7 +18,7 @@ This decision rule is a Zaprega synthesis. The CIDR paper identifies storage,
 synchronization, reliability and freshness costs in the specific case of a lake
 copied into a separate warehouse. It proposes sharing access to open-format
 data with managed table versions. It also retains the need to curate data.
-[CIDR Lakehouse paper](sources.md#cidr-2021-lakehouse-paper)
+[CIDR Lakehouse paper](../../literature/cidr-2021-lakehouse-paper.md)
 
 ## Choose what survives the run
 

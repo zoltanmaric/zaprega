@@ -26,4 +26,4 @@ CatBoost is a machine learning library for making predictions from tables, such 
 - [Prediction](prediction.md) — Reproduce a tree prefix, account for a baseline exactly once and distinguish averaging models from adding their outputs.
 - [Deployment](deployment.md) — Check Python, R, Spark and command-line differences. Choose an export format that preserves the required features.
 
-[Manual edition and evidence](sources.md) · [Verifying an ML release](../../ml-releases.md)
+[Manual edition and evidence](sources.md) · [Verifying an ML release](../../guides/mlops/release.md)
