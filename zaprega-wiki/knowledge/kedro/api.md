@@ -1,6 +1,6 @@
 # Kedro 1.8.0 Python API
 
-These interfaces answer four practical questions when embedding Kedro in an existing program. The [source inventory](sources.md#python-api) also links to the module, class and exception pages individually.
+These interfaces answer four practical questions when embedding Kedro in an existing program.
 
 ## What does this project declare?
 
@@ -16,7 +16,7 @@ For an in-process graph, `Pipeline.inputs()` and `outputs()` give its external b
 | `CatalogProtocol` | Runners use catalog operations including load, save, release and confirm. The process runner’s protocol adds shared-memory manager setup and catalog validation. [CatalogProtocol](https://docs.kedro.org/en/1.8.0/api/io/kedro.io.CatalogProtocol/) · [SharedMemoryCatalogProtocol](https://docs.kedro.org/en/1.8.0/api/io/kedro.io.SharedMemoryCatalogProtocol/) |
 | `Version(load, save)` | Load and save selectors are independent. An unset load version selects the latest available. An unset save version is generated. `list_versions()` lists newest first and can raise `VersionNotFoundError` when listing fails. Check the underlying cause before concluding storage is empty. [Version](https://docs.kedro.org/en/1.8.0/api/io/kedro.io.Version/) · [Versioned adapter](https://docs.kedro.org/en/1.8.0/api/io/kedro.io.AbstractVersionedDataset/) |
 | `AbstractDataset` | The generic arguments describe input to save and output from load. Where an adapter does not implement existence checking, `exists()` can warn and return false. Keep the diagnostic if deciding whether to recompute. [Adapter API](https://docs.kedro.org/en/1.8.0/api/io/kedro.io.AbstractDataset/) · [I/O errors](https://docs.kedro.org/en/1.8.0/api/io/kedro.io.DatasetError/) |
-| `AbstractRunner.run()` | The result maps output names to dataset objects. Load each value explicitly. A resume suggestion depends on the availability of the next node’s inputs. [Runner API](https://docs.kedro.org/en/1.8.0/api/runner/kedro.runner.AbstractRunner/) · [Runnable example](pipelines.md) |
+| `AbstractRunner.run()` | The result maps output names to dataset objects. Load each value explicitly. A resume suggestion depends on the availability of the next node’s inputs. [Runner API](https://docs.kedro.org/en/1.8.0/api/runner/kedro.runner.AbstractRunner/) · [Runnable example](tracing.md#worked-batch-trace) |
 
 Replacing a catalog entry by assignment drops its previous validator. Service-session injection has a different contract. It preserves applicable validation for the injected free input. That distinction matters when comparing a test harness with the service that receives real requests. [DataCatalog reference](https://docs.kedro.org/en/1.8.0/api/io/kedro.io.DataCatalog/) · [Service injection](https://docs.kedro.org/en/1.8.0/extend/serving/)
 
@@ -32,4 +32,4 @@ For instrumentation, distinguish a function returning from its outputs being sav
 - **Session persistence.** The overview describes persistent session data. The default `BaseSessionStore` class is ephemeral. A project that needs later retrieval must configure persistence or record events elsewhere. [Session and store reference](https://docs.kedro.org/en/1.8.0/api/framework/kedro.framework.session/)
 - **Configuration resolution.** The loader overview warns about built-in resolvers, while the implementation and templating guide document special handling for `oc.env` in credentials. Use the rules for the configuration family being loaded. [Loader reference](https://docs.kedro.org/en/1.8.0/api/config/kedro.config.OmegaConfigLoader/) · [Resolver guide](https://docs.kedro.org/en/1.8.0/configure/how_to_use_templating/)
 
-For named-run parameter scope, namespace selection and the missing-output API, see the release checks in [project configuration](projects.md), [deployment](deployment.md) and [pipeline execution](pipelines.md).
+For named-run parameter scope, namespace selection and the missing-output API, see the release checks in [project configuration](projects.md), [deployment](deployment.md) and [pipeline execution](execution.md).

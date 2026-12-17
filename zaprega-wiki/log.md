@@ -36,7 +36,7 @@ Added [signature review guidance](knowledge/kedro/pipelines.md#naming-a-public-s
 
 ## 2026-12-03 · Wiki ownership and Kedro plugins
 
-A Copper Sushi plugin survey copied Kedro catalog validation and save-time MLflow logging into the project wiki even though both were already recorded here. The [wiki skill](../.apm/skills/llm-wiki/SKILL.md#record) now assigns ownership before writing each finding. Added the reusable examples to [Kedro deployment](knowledge/kedro/deployment.md#deployment-plugins) and [lineage inspection](knowledge/kedro/index.md#inspecting-a-value-in-kedro-viz).
+A Copper Sushi plugin survey copied Kedro catalog validation and save-time MLflow logging into the project wiki even though both were already recorded here. The [wiki skill](../.apm/skills/llm-wiki/SKILL.md#record) now assigns ownership before writing each finding. Added the reusable examples to [Kedro deployment](knowledge/kedro/deployment.md#deployment-plugins) and [lineage inspection](knowledge/kedro/previews.md#inspecting-a-value-in-kedro-viz).
 
 ## 2026-12-03 · Kedro workflow placement
 
@@ -75,7 +75,7 @@ Recorded the [ownership cases](sources/rule-provenance.md#pr-ownership) behind t
 
 ## 2026-12-15 · Kedro previews
 
-Distinguished [reproducible product examples](knowledge/kedro/index.md#reproducible-product-previews) from inspection of a specific run in the shared guide and Kedro skill.
+Distinguished [reproducible product examples](knowledge/kedro/previews.md#reproducible-product-previews) from inspection of a specific run in the shared guide and Kedro skill.
 
 ## 2026-12-17 · CatBoost and linked concepts
 
@@ -110,3 +110,13 @@ The [registry lookup](knowledge/mlflow/sources.md#registry-destination) also sho
 ## 2026-12-17 · Reusing a checkout after a PR
 
 A [clean checkout of finished work](wiki-memory.md#where-to-look-and-write) can host the next task. Check the local commit against the upstream branch or completed PR before switching branches.
+
+## 2026-12-17 · Tracing Kedro results and reruns
+
+The [Kedro guide](knowledge/kedro/index.md) separates a [record trace](knowledge/kedro/tracing.md) from [preview evidence](knowledge/kedro/previews.md). In a [checkpoint test](knowledge/kedro/partitions.md#a-late-file-below-the-checkpoint), a late file below the confirmed ID stayed unread even when a fresh loader returned an empty batch.
+
+A [second test](knowledge/kedro/partitions.md#will-a-rejected-file-be-retried) showed that filtering out an invalid file still allowed confirmation of the whole batch. Raising an error left both files available for retry.
+
+## 2026-12-17 · Reading Kedro-Viz previews
+
+The [expanded preview count](knowledge/kedro/previews.md#what-does-previewing-first-96-rows-mean) measures the supplied sample. A captioned HTML table and the native grid use separate renderers.
