@@ -130,3 +130,7 @@ The [MLOps guide](guides/mlops/index.md) follows a delivery alert from training 
 [Google Cloud](knowledge/google-cloud-mlops/index.md) distinguishes releasing a workflow from running it. [Data validation](knowledge/tensorflow-data-validation/index.md) and [execution events](knowledge/ml-metadata/index.md) help separate bad inputs from affected fits. A [SavedModel signature](knowledge/tensorflow-savedmodel/signatures.md) can work in a client yet fail [InfraValidator’s request builder](knowledge/tfx-infravalidator/requests.md) before serving starts.
 
 The [MLOps](guides/mlops/index.md) and [Medallion](guides/medallion/index.md) guides combine sources. [Individual documents, source collections and guides](wiki-memory.md#where-new-zaprega-knowledge-goes) now have separate routes from the catalog.
+
+## 2026-12-17 · SavedModel verification
+
+A [literal list](knowledge/tensorflow-savedmodel/sources.md#cli-inputs) passes the input parser used by TensorFlow 2.16.1. A NumPy constructor fails before the command can test the exported signature. A [standard export fingerprint](knowledge/tensorflow-savedmodel/sources.md#fingerprint) can stay unchanged when the vocabulary file changes.

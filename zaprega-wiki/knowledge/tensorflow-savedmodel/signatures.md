@@ -21,9 +21,9 @@ For a trusted export, use [CLI inspection and execution](https://www.tensorflow.
 ```sh
 saved_model_cli show --dir model/1 --all
 saved_model_cli run --dir model/1 --tag_set serve --signature_def batch \
-  --input_exprs 'x=np.array([3,5], dtype=np.float32)'
+  --input_exprs 'x=[3.0,5.0]'
 ```
 
-This example assumes the `batch` endpoint above. Expect `doubled` values of 6 and 10. A successful call under `batch` says nothing about a client still using `serving_default`.
+This example assumes the `batch` endpoint above. TensorFlow 2.16.1 [parses the input as a Python literal](sources.md#cli-inputs). A call to `np.array(...)` fails before the model runs. Expect `doubled` values of 6 and 10. A successful call under `batch` says nothing about a client still using `serving_default`.
 
-Use `--inputs` for saved arrays, `--input_examples` for serialized Example inputs and `--outdir` to retain arrays by output key. For remote calls, check [which requests InfraValidator can build](../tfx-infravalidator/requests.md).
+Use `--inputs` for saved arrays, `--input_examples` for a list of feature dictionaries that the CLI serializes as Example records and `--outdir` to retain arrays by output key. For remote calls, check [which requests InfraValidator can build](../tfx-infravalidator/requests.md).
