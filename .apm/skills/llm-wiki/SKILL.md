@@ -1,6 +1,6 @@
 ---
 name: llm-wiki
-description: Recall project knowledge and automatically record durable, evidence-backed findings and settled decisions during ordinary project work. Use for wiki questions, routine recording and maintenance.
+description: Handles wiki questions, source ingestion, revisits and maintenance. Recalls project knowledge and automatically records durable findings and settled decisions during ordinary work.
 ---
 
 # LLM wiki
@@ -66,7 +66,8 @@ Verify claims against the original sources when the answer depends on their accu
 
 ## Record
 
-For deliberate ingestion or a revisit, use the `ingest-knowledge` skill.
+Only when asked to ingest a source or revisit an ingestion, follow
+[the ingestion guide](references/ingestion.md) alongside the rules below.
 
 Choose an owner for each finding. A finding that applies to another project
 using the same tool belongs in Zaprega. Check for an existing shared note

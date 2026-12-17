@@ -37,8 +37,9 @@ between them in the [wiki skill](../../.apm/skills/llm-wiki/SKILL.md#record)
 and [knowledge instructions](../knowledge/AGENTS.md). This is a layout
 preference. No comparison established an optimal number of files.
 
-The owner also requested a separate [ingestion workflow](../../.apm/skills/ingest-knowledge/SKILL.md)
-for full sources and revisits. In the CatBoost case the original page count
+The owner chose to keep the [ingestion workflow](../../.apm/skills/llm-wiki/references/ingestion.md)
+inside the wiki skill. It relies on the same recall, ownership and citation
+rules. Routine recording can skip the full source review. In the CatBoost case the original page count
 survived verification, yet a reader looking for the default behavior of
 [feature selection](../knowledge/catboost/feature-selection.md) still needed
 to reconcile conflicting passages with the Python implementation.

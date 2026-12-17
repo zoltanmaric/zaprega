@@ -34,14 +34,13 @@ repository declares both targets. APM 0.39.2 installs into separate
 `.claude/skills` symlink with this manifest. The symlink setup above is
 for Codex-only consumers.
 
-Use [llm-wiki](.apm/skills/llm-wiki/SKILL.md) for recall and individual
-findings. Use [ingest-knowledge](.apm/skills/ingest-knowledge/SKILL.md)
-to turn a source into linked explanations or revisit an ingestion.
+Use [llm-wiki](.apm/skills/llm-wiki/SKILL.md) for recall, recording and
+maintenance. It loads the [ingestion guide](.apm/skills/llm-wiki/references/ingestion.md)
+when asked to ingest a source or revisit an ingestion.
 
-Project findings
-belong in the [Zaprega wiki](zaprega-wiki/index.md). In Obsidian, choose **Open folder as vault** and select the primary checkout’s `zaprega-wiki` folder once. Chat links to notes in other worktrees open the local Markdown file by default.
+Project findings belong in the [Zaprega wiki](zaprega-wiki/index.md). In Obsidian, choose **Open folder as vault** and select the primary checkout’s `zaprega-wiki` folder once. Chat links to notes in other worktrees open the local Markdown file by default.
 
-In consumers, the skill reads the local vault and the copy of the Zaprega wiki in the installed APM dependency. It searches both locally and cites a shared page on GitHub at the locked revision. In a new worktree or after switching branches, check the installed Zaprega `.apm-pin` against that checkout’s lockfile. Restore a missing or stale dependency with `apm install --frozen` from its Git root, then verify the revisions match before using shared evidence. Consumer indexes need no additional entries to enable this lookup.
+In consumers, llm-wiki reads the local vault and the copy of the Zaprega wiki in the installed APM dependency. It searches both locally and cites a shared page on GitHub at the locked revision. In a new worktree or after switching branches, check the installed Zaprega `.apm-pin` against that checkout’s lockfile. Restore a missing or stale dependency with `apm install --frozen` from its Git root, then verify the revisions match before using shared evidence. Consumer indexes need no additional entries to enable this lookup.
 
 The [pull-request skill](.apm/skills/pull-request/SKILL.md) covers single PRs and native GitHub stacks. APM deploys its review, design and cleanup skills alongside it. The coverage helper reads the committed default Markdown PR template from the root, `docs/` or `.github/`. If none exists, it uses the bundled template. When reviewing a PR created from a selected named template, check its additional requirements against the PR body separately.
 

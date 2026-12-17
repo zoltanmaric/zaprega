@@ -1,12 +1,4 @@
----
-name: ingest-knowledge
-description: Turns a manual, paper or source collection into linked wiki knowledge. Use for deliberate ingestion or revisiting an ingestion. Leave ordinary recall, individual findings and maintenance to llm-wiki.
----
-
 # Ingest knowledge
-
-Use the sibling `llm-wiki` skill for recall, ownership,
-recording and citations. Respect the destination wiki’s instructions.
 
 ## Establish coverage
 
