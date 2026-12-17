@@ -1,0 +1,17 @@
+# Can the target runtime reproduce the model?
+
+Start with a [known prediction](prediction.md) and compare it in the [serving environment](../../ml-releases.md). Check [tree shape](boosting.md), [category encoding](categorical-features.md) and the required [input data](inputs.md) before choosing a format.
+
+[Spark’s native export](https://catboost.ai/docs/en/concepts/spark-quickstart-python) writes a local CatBoost model separately from Spark persistence. In [Java](https://catboost.ai/docs/en/concepts/java-reference_catboostmodel__predict) and [generated C++](https://catboost.ai/docs/en/concepts/c-plus-plus-api_applycatboostmodel), preserve training order within separate numeric and categorical arrays. Java accepts strings or hashes computed by CatBoost. The [header-only evaluator](https://catboost.ai/docs/en/concepts/c-plus-plus-api_header-only-evaluator) accepts only floating-point features.
+
+[ONNX-ML](https://catboost.ai/docs/en/concepts/apply-onnx-ml) requires numeric features. The manual flags incorrect binary class labels in ONNX Runtime and uses probabilities instead. [PMML](https://catboost.ai/docs/en/concepts/apply-pmml) requires one-hot encoding of all categorical features during training and excludes multiclass models. Both exports target external runtimes. Keep the native model to reload in CatBoost.
+
+[Standalone Python or C++](https://catboost.ai/docs/en/features/export-model-to-python) avoids a CatBoost runtime dependency. The Python evaluator is slower than native prediction. The manual also shows [Core ML in Xcode](https://catboost.ai/docs/en/concepts/export-coreml), [Node.js](https://catboost.ai/docs/en/concepts/apply-node-js), [Rust](https://catboost.ai/docs/en/concepts/apply-rust) and [ClickHouse](https://catboost.ai/docs/en/features/catboost-with-clickhouse).
+
+## Training environments
+
+[Python](https://catboost.ai/docs/en/concepts/python-installation) requires 64-bit CPython. Without a matching [wheel](https://catboost.ai/docs/en/installation/python-installation-method-pip-install), pip attempts a [native build](https://catboost.ai/docs/en/installation/python-installation-method-build-from-source). CUDA-enabled releases bundle libraries and need a compatible driver. Custom Python objectives on the graphics processor also require Numba and a CUDA installation.
+
+- [R](https://catboost.ai/docs/en/concepts/r-reference_catboost-load_pool) detects categorical factors in a data frame. For matrix input, categorical indices start at zero even in R. [Staged predictions](https://catboost.ai/docs/en/concepts/r-reference_catboost-staged_predict) accumulate trees up to each exclusive endpoint.
+- [Spark](https://catboost.ai/docs/en/concepts/spark-installation) artifacts must match both Spark and Scala versions. Set [task cores equal to executor cores](https://catboost.ai/docs/en/concepts/spark-cluster-configuration) for training. Prediction and feature analysis can share an executor. [Training limits](https://catboost.ai/docs/en/concepts/spark-known-limitations) include no graphics processor, ordered boosting, asymmetric trees, text or embeddings. Spark can apply a saved asymmetric model.
+- [Command-line cross-validation](https://catboost.ai/docs/en/concepts/cli-reference_cross-validation) runs one fold per invocation. Keep the partition seed fixed, vary the fold index and aggregate separately. [Metric evaluation](https://catboost.ai/docs/en/concepts/cli-reference_eval-metrics) can score successive tree prefixes of a saved model without retraining.

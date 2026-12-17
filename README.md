@@ -28,11 +28,19 @@ this comparison when updating the package. Consumers where both agents read
 import stays in scratch. For a new repo that wants APM to own both root files,
 run `apm compile --target codex,claude` in place instead.
 
-For development, use the same discovery layout and run `apm install --target codex` in this checkout to
-deploy its own [wiki skill](.apm/skills/llm-wiki/SKILL.md). Project findings
-belong in the [Zaprega wiki](zaprega-wiki/index.md). In Obsidian, choose **Open folder as vault** and select the primary checkout’s `zaprega-wiki` folder once. Chat links to notes in other worktrees open the local Markdown file by default.
+For Zaprega development, run `apm install` in a clean checkout. This
+repository declares both targets. APM 0.39.2 installs into separate
+`.agents/skills` and `.claude/skills` directories and rejects a pre-existing
+`.claude/skills` symlink with this manifest. The symlink setup above is
+for Codex-only consumers.
 
-In consumers, the skill reads the local vault and the copy of the Zaprega wiki in the installed APM dependency. It searches both locally and cites a shared page on GitHub at the locked revision. In a new worktree or after switching branches, check the installed Zaprega `.apm-pin` against that checkout’s lockfile. Restore a missing or stale dependency with `apm install --frozen` from its Git root, then verify the revisions match before using shared evidence. Consumer indexes need no additional entries to enable this lookup.
+Use [llm-wiki](.apm/skills/llm-wiki/SKILL.md) for recall, recording and
+maintenance. It loads the [ingestion guide](.apm/skills/llm-wiki/references/ingestion.md)
+when asked to ingest a source or revisit an ingestion.
+
+Project findings belong in the [Zaprega wiki](zaprega-wiki/index.md). In Obsidian, choose **Open folder as vault** and select the primary checkout’s `zaprega-wiki` folder once. Chat links to notes in other worktrees open the local Markdown file by default.
+
+In consumers, llm-wiki reads the local vault and the copy of the Zaprega wiki in the installed APM dependency. It searches both locally and cites a shared page on GitHub at the locked revision. In a new worktree or after switching branches, check the installed Zaprega `.apm-pin` against that checkout’s lockfile. Restore a missing or stale dependency with `apm install --frozen` from its Git root, then verify the revisions match before using shared evidence. Consumer indexes need no additional entries to enable this lookup.
 
 The [pull-request skill](.apm/skills/pull-request/SKILL.md) covers single PRs and native GitHub stacks. APM deploys its review, design and cleanup skills alongside it. The coverage helper reads the committed default Markdown PR template from the root, `docs/` or `.github/`. If none exists, it uses the bundled template. When reviewing a PR created from a selected named template, check its additional requirements against the PR body separately.
 

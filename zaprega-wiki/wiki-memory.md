@@ -28,25 +28,20 @@ whole-task cost before treating fewer words as an improvement.
 
 ## Where new Zaprega knowledge goes
 
-Search the [Zaprega wiki catalog](index.md) and update an existing owning
-topic when one covers the finding. For a new reusable technical topic, use a
-descriptive folder under `zaprega-wiki/knowledge/`.
+The [wiki skill](../.apm/skills/llm-wiki/SKILL.md) handles routine findings. It loads its [ingestion guide](../.apm/skills/llm-wiki/references/ingestion.md) when asked to ingest a source or revisit an ingestion. Its retrieval check asks whether a change of conditions leads the reader to a different answer. For example, a reader choosing inputs needs [feature selection](knowledge/catboost/feature-selection.md), while a reader explaining a fitted model needs [feature attribution](knowledge/catboost/explanations.md).
 
-- Use `knowledge/<topic>/index.md` to explain the main finding and guide
-  readers to the relevant pages.
-- Add pages by reader task or question when the topic needs more detail.
-  Include a worked example when it explains how to apply the guidance.
-- Keep topic-specific source digests in `sources.md` or split them into
-  individual files when that improves navigation. Link claims to their
-  evidence where readers use them. If a digest already has a home in the
-  wiki, link to it there.
-- Link the topic and any new source guide from the vault catalog. Append a
-  dated entry to the vault log.
+New shared technical topics live under [knowledge](knowledge/AGENTS.md).
+The [CatBoost guide](knowledge/catboost/index.md) illustrates the distinction
+between a source and a question. A reader asking why validation loss can
+beat training loss needs the [category calculation](knowledge/catboost/categorical-features.md)
+and a way to [check for leakage](knowledge/catboost/validation.md).
+Those answers draw on different chapters of one manual.
 
-The [Kedro guide](knowledge/kedro/index.md) and the [medallion guide](knowledge/medallion/index.md)
-show this layout at different sizes. Keep existing owning pages at their
-current paths when adding a finding. Consuming repositories follow their
-own wiki layouts. [Rule provenance](sources/rule-provenance.md#layout-for-zaprega-knowledge-ingestions)
+[Karpathy’s LLM Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f)
+describes an ingestion that updates several linked concepts. The graph
+makes missing connections visible. Page count alone says little about
+whether a reader can follow the explanation.
+[Layout decision](sources/rule-provenance.md#layout-for-zaprega-knowledge-ingestions)
 
 ## How to test recall
 

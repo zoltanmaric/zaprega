@@ -76,3 +76,15 @@ Recorded the [ownership cases](sources/rule-provenance.md#pr-ownership) behind t
 ## 2026-12-15 · Kedro previews
 
 Distinguished [reproducible product examples](knowledge/kedro/index.md#reproducible-product-previews) from inspection of a specific run in the shared guide and Kedro skill.
+
+## 2026-12-17 · CatBoost and linked concepts
+
+The [CatBoost guide](knowledge/catboost/index.md) connects [category statistics](knowledge/catboost/categorical-features.md) to [validation leakage](knowledge/catboost/validation.md) and [quantile loss](knowledge/catboost/quantiles.md) to [interval coverage](knowledge/catboost/uncertainty.md). The [wiki layout](wiki-memory.md#where-new-zaprega-knowledge-goes) gives independently useful questions their own linked explanations.
+
+## 2026-12-17 · Revisiting a manual
+
+The wiki skill loads its [ingestion guide](wiki-memory.md#where-new-zaprega-knowledge-goes) on request to check both source coverage and retrieval. For CatBoost, the [feature selection default](knowledge/catboost/feature-selection.md) differs from the displayed call, and [total uncertainty](knowledge/catboost/uncertainty.md) has different output columns across objectives.
+
+## 2026-12-17 · MultiQuantile aggregation
+
+The [reported metric](knowledge/catboost/quantiles.md) in CatBoost 1.2.10 averages over quantile levels. The manual’s formula sums over them.
