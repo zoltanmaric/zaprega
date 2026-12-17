@@ -1,6 +1,6 @@
 # CatBoost
 
-CatBoost builds [decision trees in sequence](boosting.md). A training row can receive a different prediction when rescored because the model can use more information about its category after fitting. Start with the question that led you here.
+CatBoost is a machine learning library for making predictions from tables, such as estimating a sale price or predicting whether a customer will renew. It can learn directly from categories such as product type. It [builds decision trees in sequence](boosting.md), with each tree correcting errors in the predictions so far.
 
 ## Why did the score change?
 

@@ -88,3 +88,21 @@ The wiki skill loads its [ingestion guide](wiki-memory.md#where-new-zaprega-know
 ## 2026-12-17 · MultiQuantile aggregation
 
 The [reported metric](knowledge/catboost/quantiles.md) in CatBoost 1.2.10 averages over quantile levels. The manual’s formula sums over them.
+
+## 2026-12-17 · MLflow
+
+The [MLflow guide](knowledge/mlflow/index.md) follows a score to its checkpoint and a request to its deployed version. The [source checks](knowledge/mlflow/sources.md) explain how a changed table can retain its digest, duplicate request IDs can still pair and old experiment files can change the default backend.
+
+## 2026-12-17 · MLflow manual review
+
+The [complete indexed text](knowledge/mlflow/sources.md) exposed conflicting guidance on workspace permissions and model tag filters. The [serving example](knowledge/mlflow/ml-serving.md) shows how a batch can lose rows. [Trace coverage](knowledge/mlflow/trace-coverage.md) explains why automatic scoring can miss long requests even at 100%.
+
+## 2026-12-17 · Introducing knowledge topics
+
+The [catalog](index.md#machine-learning-operations) and all four knowledge folders now introduce each subject and its purpose before the technical questions. [Why the opening matters](sources/rule-provenance.md#descriptive-wiki-indexes)
+
+## 2026-12-17 · MLflow file storage
+
+The [3.18.2 store test](knowledge/mlflow/sources.md#storage-selection-and-startup) separates URI selection from successful startup. The legacy opt-in also lets a file registry persist numbered versions.
+
+The [registry lookup](knowledge/mlflow/sources.md#registry-destination) also showed that the default registry can differ from the tracking URI for a Databricks profile.
