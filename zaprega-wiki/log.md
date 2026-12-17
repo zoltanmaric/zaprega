@@ -100,3 +100,7 @@ The [complete indexed text](knowledge/mlflow/sources.md) exposed conflicting gui
 ## 2026-12-17 · Introducing knowledge topics
 
 The [catalog](index.md#machine-learning-operations) and all four knowledge folders now introduce each subject and its purpose before the technical questions. [Why the opening matters](sources/rule-provenance.md#descriptive-wiki-indexes)
+
+## 2026-12-17 · MLflow file storage
+
+The [3.18.2 store test](knowledge/mlflow/sources.md#storage-selection-and-startup) separates URI selection from successful startup. The legacy opt-in also lets a file registry persist numbered versions.

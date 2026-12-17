@@ -2,9 +2,14 @@
 
 The [backend](https://mlflow.org/docs/latest/self-hosting/architecture/backend-store/) holds searchable records. The [artifact store](https://mlflow.org/docs/latest/self-hosting/architecture/artifact-store/) holds files. Check the worker’s tracking and [registry destinations](ml-serving.md) and active workspace before comparing results with the UI. Then check whether you are looking for a [logged model under a run](ml-tracking.md). Then inspect the stored URI from the machine that must load it.
 
-## Which database did the server open?
+## Why did the server select a store and then exit?
 
-With no backend URI, the [backend guide](https://mlflow.org/docs/latest/self-hosting/architecture/backend-store/#types-of-backend-stores) says SQLite and the [troubleshooting guide](https://mlflow.org/docs/latest/self-hosting/troubleshooting/#mlflow-uisdk-is-slow) says files. Both outcomes are possible. In 3.18.2 the [server](https://github.com/mlflow/mlflow/blob/v3.18.2/mlflow/cli/__init__.py#L679-L684) checks the working directory. In an isolated [selector test](sources.md), an artifact directory alone gave `sqlite:///mlflow.db`. Adding `mlruns/0/meta.yaml` switched the default to `./mlruns`. Check the startup message before assuming an empty UI means lost experiments.
+The [backend guide](https://mlflow.org/docs/latest/self-hosting/architecture/backend-store/#types-of-backend-stores) describes SQLite as the default. The [troubleshooting guide](https://mlflow.org/docs/latest/self-hosting/troubleshooting/#mlflow-uisdk-is-slow) describes files. With no backend URI, MLflow 3.18.2 [prints its selection](https://github.com/mlflow/mlflow/blob/v3.18.2/mlflow/cli/__init__.py#L679-L684) before opening the store.
+
+- In an empty working directory it selects `sqlite:///mlflow.db`.
+- With existing experiment metadata such as `mlruns/0/meta.yaml` it selects `./mlruns`. The [file store rejects initialization by default](sources.md#storage-selection-and-startup), so [server startup fails](https://github.com/mlflow/mlflow/blob/v3.18.2/mlflow/cli/__init__.py#L728-L740).
+
+Prefer migrating to a database. If you must keep a legacy file store, set [`MLFLOW_ALLOW_FILE_STORE=true`](https://mlflow.org/docs/latest/self-hosting/migrate-from-file-store/#continue-using-the-filesystem-backend) in the process opening it. This opt-in covers both tracking and model registration. Both file stores are in maintenance mode.
 
 [Importing file metadata](https://mlflow.org/docs/latest/self-hosting/migrate-from-file-store/#important-notes) into an empty SQLite database preserves file references. Keep the files accessible and explicitly select the new database. [Upgrading an existing schema](https://mlflow.org/docs/latest/self-hosting/migration/#migrating-the-database) is a separate operation. Back up first because a failed schema upgrade can leave partial changes.
 
