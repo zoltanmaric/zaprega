@@ -10,7 +10,7 @@ A paper about drying ink yielded no finding about responsive layout, but one scr
 
 A consuming repository has two sources of memory. Its local wiki owns project facts and exceptions. The installed Zaprega wiki owns shared knowledge, including harness design and other principles useful across projects. Reading both from disk keeps a consumer session aligned with its installed dependency. Cross-wiki citations open the shared page on GitHub at the resolved commit. This makes the citation useful to someone who has never installed the package. Within a vault, relative links preserve navigation in Obsidian. [Shared skill](../.apm/skills/llm-wiki/SKILL.md) · [Package and lockfile](harness-distribution.md)
 
-A clean Git status cannot establish exclusive use of a checkout. An open Obsidian vault can also point to a different copy of a note from the one a task changed. The checkout instruction identifies the write destination, and the wiki skill defines how the reply links back to it. [Checkout instructions](../.apm/instructions/checkout-ownership.instructions.md) · [Migration trials](sources/wiki-adoption-trials.md)
+A clean Git status can hide commits made after a PR closed. The [checkout instructions](../.apm/instructions/checkout-ownership.instructions.md) distinguish those commits from a [local copy of finished work](sources/rule-provenance.md#reusing-a-checkout-after-a-pr). An open Obsidian vault can point to a different copy of a note. The wiki skill links the reply to the checkout that received the edit. [Migration trials](sources/wiki-adoption-trials.md)
 
 ## What an index entry tells a reader
 

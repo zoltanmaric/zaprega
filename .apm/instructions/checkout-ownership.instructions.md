@@ -7,20 +7,24 @@ Use the worktree assigned to this task for all edits, including automatic wiki
 updates. Resolve paths from that worktree. A vault open in Obsidian does not
 determine where to write.
 
-When starting from the primary checkout, check the branch and working tree
-immediately before the first write. Use `git worktree list --porcelain` to
-identify checkouts and `git status --short --branch --untracked-files=all`
-to see the branch, staged edits, unstaged edits and untracked files.
+When starting in the primary checkout without an explicit assignment to
+its current work, check it immediately before the first write. Compare
+`git worktree list --porcelain` with `git status --short --branch --untracked-files=all`.
+Exclude only entries for other registered worktrees. Staged edits, unstaged
+edits, untracked files or another task using this checkout make it occupied.
 
-Unless the user has assigned this task the primary checkout and its current
-work, treat any of these as a reason to use a separate worktree: changes are
-present, HEAD is detached, the branch differs from the repository's default
-branch, or another task is known to be using the checkout. A clean default
-branch alone cannot establish exclusive use. For concurrent or uncertain
-ownership, create a task worktree even if the status is clean.
+Reuse an unoccupied primary checkout when the branch passes its commit check.
 
-Create the worktree on a new topic branch from the default branch, or the
-task's specified base. Leave the occupied checkout and its changes in place.
+- On the default branch, `HEAD` is at or behind the verified upstream tip.
+- On a topic branch, verify the latest PR for that source repository and
+  branch. If closed without merging, require `HEAD` to equal the final PR head.
+  For a merged PR, accept either the final PR head or the merge commit,
+  including a squash merge.
+
+Otherwise, including for extra commits, detached HEAD or unverified PR
+state, use a separate worktree. Leave the occupied checkout untouched.
+In either case start a new topic branch from the current upstream default
+branch or the task's specified base. Preserve the previous branch.
 If a separate checkout cannot be created, report the blocked write. When
 you create one, tell the user its path and branch and link the changed file
 in that checkout.
