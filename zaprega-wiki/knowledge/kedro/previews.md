@@ -22,3 +22,13 @@ Click a function to understand its logic. A node can supply an experimental `pre
 Kedro-Viz 12.6.0 documents Workflow for a full `kedro run` with `SequentialRunner`. It reads `.viz/kedro_pipeline_events.json` for the latest run. Its guide excludes partial selections and the thread and process runners. Keep identifiable run evidence separately when training, inference or independent batch stages must remain inspectable after the next execution. [Workflow view and limits](https://github.com/kedro-org/kedro-viz/blob/v12.6.0/docs/workflow-view.md)
 
 The [Jaffle Shop prototype](../../sources/jaffle-shop-lineage.md) combines the Kedro graph and the Ibis query plan inside one node to expose column dependencies. The [archived Kedro-OpenLineage plugin](../../sources/kedro-openlineage-readme.md) illustrates sending run events to a lineage service. Reproducing a row still depends on the recorded input revisions and contributor keys.
+
+## What does “Previewing first 96 rows” mean?
+
+Kedro-Viz 12.6.0’s [expanded table](https://github.com/kedro-org/kedro-viz/blob/v12.6.0/src/components/preview-renderer/preview-renderer.jsx#L122-L143) counts the rows it receives. The first 96 rows of a year and 96 quarter hours selected for one day get the same caption. Check the selection rule, retained columns and full dimensions separately. Likewise, a [JSON preview](https://github.com/kedro-org/kedro-viz/blob/v12.6.0/src/components/json-renderer/json-renderer.jsx) showing model diagnostics alone cannot establish whether the saved model includes fitted trees.
+
+## Can I add a caption to the native table?
+
+The [preview adapter](https://github.com/kedro-org/kedro-viz/blob/v12.6.0/src/utils/normalize-preview.js) selects one preview type. Use a table preview for the native grid. To put the selection rule and a table together in one HTML preview, supply the table markup too. The [package exports](https://github.com/kedro-org/kedro-viz/blob/v12.6.0/package.json) provide the app without a standalone React table component.
+
+The [renderer refactor](https://github.com/kedro-org/kedro-viz/pull/2553) shared code between the sidebar and expanded view. Discussions about [multiple plots for one dataset](https://github.com/kedro-org/kedro-viz/discussions/1912) and [separate React components](https://github.com/kedro-org/kedro-viz/discussions/1943) describe requests. Check the exports of the release you use before designing around them.

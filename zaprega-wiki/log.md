@@ -116,3 +116,7 @@ A [clean checkout of finished work](wiki-memory.md#where-to-look-and-write) can 
 The [Kedro guide](knowledge/kedro/index.md) separates a [record trace](knowledge/kedro/tracing.md) from [preview evidence](knowledge/kedro/previews.md). In a [checkpoint test](knowledge/kedro/partitions.md#a-late-file-below-the-checkpoint), a late file below the confirmed ID stayed unread even when a fresh loader returned an empty batch.
 
 A [second test](knowledge/kedro/partitions.md#will-a-rejected-file-be-retried) showed that filtering out an invalid file still allowed confirmation of the whole batch. Raising an error left both files available for retry.
+
+## 2026-12-17 · Reading Kedro-Viz previews
+
+The [expanded preview count](knowledge/kedro/previews.md#what-does-previewing-first-96-rows-mean) measures the supplied sample. A captioned HTML table and the native grid use separate renderers.
