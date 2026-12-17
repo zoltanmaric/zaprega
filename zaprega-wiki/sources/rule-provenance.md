@@ -30,6 +30,13 @@ into a guide modeled on [Kedro](../knowledge/kedro/index.md). This records an
 explicit preference for new Zaprega topics. It provides no evidence that
 existing pages need migration.
 
+On 2026-12-17 the [first CatBoost guide](https://github.com/zoltanmaric/zaprega/tree/b94269b8e24ebcbb49374433a426b6ac4837b058/zaprega-wiki/knowledge/catboost)
+put the explanations in the index and repeated 450 manual links in a second
+file. The owner asked for independently useful concepts and explicit links
+between them in the [wiki skill](../../.apm/skills/llm-wiki/SKILL.md#record)
+and [knowledge instructions](../knowledge/AGENTS.md). This is a layout
+preference. No comparison established an optimal number of files.
+
 ## Discover before building
 
 The owner requested a [shared discovery rule](../../.apm/instructions/implementation-boundaries.instructions.md) after two cases in Copper Sushi. Work on [the Forecast Observatory](https://github.com/zoltanmaric/coppersushi/pull/431) duplicated a price fetch already handled by a collector. A later preview used a temporary server before checking the [documented development command](https://github.com/zoltanmaric/coppersushi/blob/9f4d68215a65583414304abab39a72c081eb86b5/README.md#mapbox-token). The server already served local map assets against published data. Forecasts needed its own route. Both cases came from one repository.

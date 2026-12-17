@@ -11,7 +11,7 @@
 
 ## Machine-learning operations
 
-- [CatBoost](knowledge/catboost/index.md) — Calculate MultiQuantile loss, separate training order from time-series validation and explain a prediction. Check Python defaults, file columns, recovery and model export limits.
+- [CatBoost](knowledge/catboost/index.md) — Why can validation beat training loss? Trace category statistics, check time splits, reproduce MultiQuantile scores and follow tree selection through to a deployed prediction.
 - [Preparing and verifying an ML release](ml-releases.md) — Decide what to publish and what to compute per request. Trace a prediction to its inputs and distinguish fresh-process serving checks from data validation and predictive evaluation.
 
 ## Pipeline engineering
@@ -61,7 +61,7 @@
 
 ### Data architecture and release checks
 
-- [CatBoost manual inventory](knowledge/catboost/sources.md) — Find a method, parameter or data format across 450 English pages. Includes Python, Spark, R, command-line tools, native prediction, objectives and model analysis.
+- [CatBoost manual and review limits](knowledge/catboost/sources.md) — Identifies the English edition, the scope of the 450-page review and the swapped navigation labels for uncertainty and ONNX-ML parameters.
 - [Medallion architecture sources](knowledge/medallion/sources.md) — Compare Databricks’ layer recommendations, the CIDR Lakehouse paper’s account of duplicate storage and Google Cloud’s guidance on recording pipeline metadata.
 - [TensorFlow guides to ML releases](sources/tensorflow-release-checks.md) — Find what SavedModel exports, how ML Metadata connects artifacts to runs, how schema checks detect anomalies and what InfraValidator establishes about serving compatibility.
 

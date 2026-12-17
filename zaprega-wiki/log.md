@@ -77,6 +77,6 @@ Recorded the [ownership cases](sources/rule-provenance.md#pr-ownership) behind t
 
 Distinguished [reproducible product examples](knowledge/kedro/index.md#reproducible-product-previews) from inspection of a specific run in the shared guide and Kedro skill.
 
-## 2026-12-17 · CatBoost
+## 2026-12-17 · CatBoost and linked concepts
 
-The [CatBoost guide](knowledge/catboost/index.md) shows why summing quantile losses changes the score scale and why preserving training order still leaves validation cutoffs to the caller. The [inventory](knowledge/catboost/sources.md) maps the English manual.
+The [CatBoost guide](knowledge/catboost/index.md) connects [category statistics](knowledge/catboost/categorical-features.md) to [validation leakage](knowledge/catboost/validation.md) and [quantile loss](knowledge/catboost/quantiles.md) to [interval coverage](knowledge/catboost/uncertainty.md). The [wiki layout](wiki-memory.md#where-new-zaprega-knowledge-goes) gives independently useful questions their own linked explanations.

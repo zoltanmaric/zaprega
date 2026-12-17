@@ -73,10 +73,15 @@ authorized Zaprega checkout. Keep the project's workflow, decision, or
 exception in its own wiki and link the shared explanation. Report where
 each finding went and flag shared findings that still need a Zaprega change.
 
-When recording reusable technical knowledge in Zaprega, read “Where new Zaprega
-knowledge goes” in `zaprega-wiki/wiki-memory.md` from the Git root of the Zaprega
-checkout receiving the edit. Start new topics under `zaprega-wiki/knowledge/`.
-Use the owning wiki's local layout when recording a consumer project finding.
+Organize findings around questions readers ask. Give a concept its own
+page when readers can retrieve, cite or extend it independently. Keep the
+context needed to answer one question together. Link related concepts
+where one changes how to interpret or use another. Check that a reader
+can follow a real question from the index to the answer and its evidence.
+
+For new Zaprega topics, read `zaprega-wiki/knowledge/AGENTS.md` in the
+Zaprega checkout receiving the edit. Follow the owning wiki's local layout
+for consumer findings.
 
 For a question about a project result, finish with the wiki citation. If
 the raw source is the only place that records the result, ingest it first.
