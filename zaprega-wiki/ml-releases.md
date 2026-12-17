@@ -1,21 +1,27 @@
 # Preparing and verifying an ML release
 
-A release gives the serving application a stable input. Decide which work can finish before publication and which calculations depend on a request. For example, a service can prepare features once and apply a user-selected threshold at request time. Changing that threshold can reuse the features. Changing how a feature is computed calls for a new prepared release. The following are design choices a team can apply. The [public source notes](sources/tensorflow-release-checks.md) describe specific framework capabilities.
+A model release is the versioned set of files and settings that lets a reader make a prediction. In the [delivery example](knowledge/mlops/index.md), model 8 estimates the chance of a late parcel. The service alerts a customer when that probability reaches a threshold. Training, approval and use can occur hours apart.
 
 ## What crosses the boundary?
 
-Start from a request the service must answer. Publish the artifacts it needs with an explicit release version and a description of the expected inputs and outputs. Package any lookup tables or other assets the calculation reads. In a fresh serving process, load the release and answer the request using only the declared runtime dependencies. A successful read establishes portability for that reader. Rebuilding the release from its inputs is a separate test.
+Publish the fitted model, preprocessing rules, lookup assets and expected input and output formats together. Record runtime dependencies and versions. Prepare reusable features before publication when the required inputs are available. Apply a customer-selected threshold at request time. Changing the threshold can reuse the prediction. Changing the feature calculation requires compatible inputs and a new check of the model.
+
+Load the release in a fresh process. For [SavedModel](knowledge/mlops/sources.md#savedmodel), inspect the exported signature keys, tensor names, shapes and types with `saved_model_cli show --dir MODEL_DIR --all`. A callable restored in Python can lack the named signature the server expects. Adding a second eligible function can change automatic selection. Export the intended signature explicitly and call it in the target reader. For [CatBoost](knowledge/catboost/deployment.md), first check whether the export format supports the model’s features.
 
 ## Can someone explain one result?
 
-Trace an output back through the steps that produced it. Record the input revisions each step actually read, its effective settings, the code revision, the runtime and dependency versions, and the output revision. If two runs read the same inputs with different settings, each result should lead back to its own run. A lineage record explains what ran. To claim that a workflow can skip a repeated computation, also test which changes invalidate the saved output.
-
-For a worked pipeline example, see [following a result through Kedro](knowledge/kedro/index.md). It distinguishes evidence about a run, an artifact version and an individual record. See the [medallion guide](knowledge/medallion/index.md) for deciding which upstream handoffs to retain and how to verify reuse.
+Keep the input revisions, effective settings, code, runtime, dependencies and outputs for each step. Two runs can use the same inputs with different settings. Follow the [loaded release back to its fit](knowledge/mlops/lineage.md) and [one output to its contributing records](knowledge/kedro/tracing.md). A fresh load tests portability for that reader. Rebuilding the artifact and [reusing saved work](knowledge/medallion/execution.md) require separate evidence.
 
 ## What did validation establish?
 
-A serving test can establish that a candidate loads and answers a request. Predictive quality and input validity require different evidence. The release owner decides which results are prerequisites for promotion.
+| Check | Evidence needed to pass |
+| --- | --- |
+| Input validity | [Required fields and units](knowledge/mlops/data.md), references across tables and expected records. Treat absent values explicitly. Averaging observed waits gives a different result from filling missing waits with zero. |
+| Server compatibility | Load in the intended environment and send representative requests. Record the server version, resources and actual requests served. |
+| Numerical agreement | Compare outputs with known answers under a stated tolerance. Test decisions on both sides of the action threshold. |
+| Predictive quality | Compare the candidate and incumbent on identical held-out cases. Check relevant groups and uncertainty as well as overall loss. |
+| Operational readiness | Measure latency and throughput under expected load. Exercise [rollback and recovery](knowledge/mlops/recovery.md) through the consumer interface. |
 
-Check the data where preparation hands it to the reader. Validate values as well as field types. For related tables, check that references resolve and that expected records are present. Define what an absent observation means before aggregating it. For example, an average of recorded values and an average that fills missing values with zero answer different questions.
+[InfraValidator](knowledge/mlops/sources.md#infravalidator) separates `LOAD_ONLY` from `LOAD_AND_QUERY`. A successful query can still return the wrong number. If the expected probability is 0.801 and the server returns 0.799, an absolute tolerance of 0.005 passes. At a threshold of 0.800 the customer misses an alert. Test the action as well as the score.
 
-Record each trial in terms of the artifact, environment, operation and observed result. A local load answers whether that reader can open that release. A representative request in the intended serving runtime can also expose missing assets and output differences. Compare its result with a known answer, stating any numerical tolerance. Predictive quality on held-out data, recovery after losing local state, and behavior under concurrent load each need their own evidence when they matter to the deployment decision.
+Suppose model 8 makes 6 errors on 90 urban deliveries and 4 on 10 rural deliveries. Model 7 made 10 and 1 on those same groups. Total errors fall from 11 to 10, but rural errors rise from 10% to 40%. If the release requires no observed increase for either group, keep model 7. Ten rural cases leave the size of the underlying difference uncertain. Define the decision rule before comparing candidates. [Google Cloud validation guidance](knowledge/mlops/sources.md#google-cloud)

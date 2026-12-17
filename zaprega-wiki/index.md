@@ -11,6 +11,8 @@
 
 ## Machine-learning operations
 
+**Start here:** [Machine learning operations (MLOps)](knowledge/mlops/index.md) — How does a model reach users and stay reliable? Choose what to automate, trace a customer alert to a fit and verify rollback when the input units change.
+
 - [MLflow](knowledge/mlflow/index.md) — A platform for tracking experiments, managing model versions and evaluating AI agents. Trace a score to its checkpoint and dataset, identify the deployed model and check which agent traces reached evaluation.
 - [CatBoost](knowledge/catboost/index.md) — A library for predicting outcomes from tables with decision trees. Why can validation beat training loss? Trace category statistics, check time splits and feature selection, reproduce MultiQuantile scores and follow tree selection through to a deployed prediction.
 - [Preparing and verifying an ML release](ml-releases.md) — Decide what to publish and what to compute per request. Trace a prediction to its inputs and distinguish fresh-process serving checks from data validation and predictive evaluation.
@@ -66,7 +68,7 @@
 - [MLflow manual and review limits](knowledge/mlflow/sources.md) — Find the 357-page review scope, a batch prediction test and source checks that resolve conflicting guidance on workspace access and tag filters.
 - [CatBoost manual and review limits](knowledge/catboost/sources.md) — Identifies the English edition, the scope of the 450-page review, the MultiQuantile runtime check and swapped navigation labels for uncertainty and ONNX-ML parameters.
 - [Medallion architecture sources](knowledge/medallion/sources.md) — Compare Databricks’ layer recommendations, the CIDR Lakehouse paper’s account of duplicate storage and Google Cloud’s guidance on recording pipeline metadata.
-- [TensorFlow guides to ML releases](sources/tensorflow-release-checks.md) — Find what SavedModel exports, how ML Metadata connects artifacts to runs, how schema checks detect anomalies and what InfraValidator establishes about serving compatibility.
+- [Google Cloud MLOps and TensorFlow checks](knowledge/mlops/sources.md) — Compare automation levels and triggers. Find implementation checks for SavedModel signature selection, ML Metadata events, TensorFlow Data Validation skew and drift, and InfraValidator queries.
 
 ### Kedro documentation and integrations
 

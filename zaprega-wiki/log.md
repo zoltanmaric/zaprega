@@ -120,3 +120,7 @@ A [second test](knowledge/kedro/partitions.md#will-a-rejected-file-be-retried) s
 ## 2026-12-17 · Reading Kedro-Viz previews
 
 The [expanded preview count](knowledge/kedro/previews.md#what-does-previewing-first-96-rows-mean) measures the supplied sample. A captioned HTML table and the native grid use separate renderers.
+
+## 2026-12-17 · Machine learning operations
+
+The [MLOps guide](knowledge/mlops/index.md) follows a delivery alert from training through rollout and recovery. [Source checks](knowledge/mlops/sources.md) distinguish automatic signature selection from an explicit serving contract and a successful query from a correct decision. The [release example](ml-releases.md#what-did-validation-establish) shows how a passing tolerance can still change an alert.
