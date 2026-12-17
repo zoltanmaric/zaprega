@@ -2,6 +2,16 @@
 
 Copper Sushi’s provenance record distinguishes observed incidents, repeated incidents and explicitly requested defaults. One deployment repair corrected a live configuration while leaving the template stale. The project documented the reconciliation procedure in the existing runbook. Repeated wiki writes into an occupied checkout led to a standing checkout rule, with a recorded limitation: an apparently clean checkout can acquire a concurrent writer after the status check. These examples show why a rule’s evidence, owner, and residual failure matter when another consumer adopts or deletes it. The record is a project account of the incidents. It contains no frequency estimate for other repositories. [Provenance record at the adoption revision](https://github.com/zoltanmaric/coppersushi/blob/85a673874511434b68876c15b65addeaa7e79a09/coppersushi-wiki/rule-provenance.md)
 
+## Reusing a checkout after a PR
+
+On 2026-12-17 an agent created another worktree while Zaprega’s primary
+checkout matched the merge of [#58](https://github.com/zoltanmaric/zaprega/pull/58).
+Only a registered worktree and local Obsidian settings appeared as untracked.
+The owner asked to reuse clean checkouts of finished PRs and protect later
+commits as well as uncommitted work. The PR head `421e199` and squash commit
+`f733b5b` have identical trees but different histories. A branch name alone
+cannot distinguish the original tip from subsequent work.
+
 ## Kedro-Viz dataset previews
 
 The owner requested the [Verify public dataset previews rule](../../.apm/skills/kedro/SKILL.md#verify-public-dataset-previews) after reporting that 9 of 24 dataset previews were empty in a forecast review and that another review checked only an input. Copper Sushi's public PR records a subsequent check of 46 previews across six selectors. The PR does not record the earlier count. [Copper Sushi validation](https://github.com/zoltanmaric/coppersushi/pull/393)

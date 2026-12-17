@@ -106,3 +106,7 @@ The [catalog](index.md#machine-learning-operations) and all four knowledge folde
 The [3.18.2 store test](knowledge/mlflow/sources.md#storage-selection-and-startup) separates URI selection from successful startup. The legacy opt-in also lets a file registry persist numbered versions.
 
 The [registry lookup](knowledge/mlflow/sources.md#registry-destination) also showed that the default registry can differ from the tracking URI for a Databricks profile.
+
+## 2026-12-17 · Reusing a checkout after a PR
+
+A [clean checkout of finished work](wiki-memory.md#where-to-look-and-write) can host the next task. Check the local commit against the upstream branch or completed PR before switching branches.
