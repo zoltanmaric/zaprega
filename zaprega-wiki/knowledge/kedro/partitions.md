@@ -15,4 +15,15 @@ A local check with `kedro-datasets` 10.0.0 used text files whose names were thei
 | Confirm that batch, then add `02` | None |
 | Add `04` | `04` |
 
-The checkpoint records the last ID, so the gap at `02` is invisible to the next comparison. An empty batch can coexist with an unread file. If IDs can arrive out of order, reconcile the source listing with accepted records before declaring the batch complete. Connect [validation](catalog.md#enforcing-a-contract) to the confirming node so rejected input cannot advance the checkpoint. [Checkpoint model](https://docs.kedro.org/en/1.8.0/catalog-data/partitioned_and_incremental_datasets/) · [Test scope](sources.md)
+The checkpoint records the last ID, so the gap at `02` is invisible to the next comparison. An empty batch can coexist with an unread file. If IDs can arrive out of order, reconcile the source listing with accepted records before declaring the batch complete. [Checkpoint model](https://docs.kedro.org/en/1.8.0/catalog-data/partitioned_and_incremental_datasets/)
+
+## Will a rejected file be retried?
+
+It depends on whether the confirming node succeeds. In a separate local test, a [validation node](catalog.md#enforcing-a-contract) read valid file `01` and invalid file `03`. Its consumer returned the accepted IDs and declared `confirms` on the input dataset.
+
+| Validation outcome | Checkpoint | Next load |
+| --- | --- | --- |
+| Raised an error before the consumer could run | None | Both files |
+| Filtered out `03` and passed only `01` to the consumer | `03` | Empty |
+
+Confirmation covered the input batch, including the filtered file. To retry invalid files, either stop the batch before confirmation or record the rejects for separate processing. [Test scope](sources.md)

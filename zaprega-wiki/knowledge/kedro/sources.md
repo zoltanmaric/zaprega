@@ -9,8 +9,8 @@ The revisit compared the original paths with the [versioned sitemap](https://doc
 ## What the checks establish
 
 - [Batch replay](tracing.md#worked-batch-trace) separates the effect of replacing an archive from changing a cutoff. The original two-process check used versioned adapters from `kedro-datasets` 10.0.0.
-- [Incremental loading](partitions.md#a-late-file-below-the-checkpoint) used fresh 10.0.0 adapters and a local filesystem. Custom checkpoint comparisons and remote consistency were outside the check.
-- [Reruns](execution.md#starting-partway-through) compare the slicing tutorial’s `run_only_missing()` with the 1.8.0 runner’s `only_missing_outputs` argument. An existing output can survive a parameter change.
+- [Incremental loading](partitions.md#a-late-file-below-the-checkpoint) used fresh 10.0.0 adapters and a local filesystem. A two-node [rejection test](partitions.md#will-a-rejected-file-be-retried) used Kedro 1.8.0’s sequential runner and checked the saved checkpoint and a fresh load. Custom comparisons and remote consistency were outside the checks.
+- [Reruns](execution.md#can-an-existing-result-be-stale) compare the slicing tutorial’s `run_only_missing()` with the 1.8.0 runner’s `only_missing_outputs` argument. An existing output can survive a parameter change.
 - [Catalog lookup and validation](catalog.md) cover an absent key and the dependency needed to gate a write. The [worker hook trial](api.md#where-do-the-guides-and-release-disagree) records platform and process start method.
 - [Preview and Workflow evidence](previews.md) comes from Kedro-Viz 12.6.0 documentation. The product preview guidance describes design choices for reproducible examples.
 

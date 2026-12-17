@@ -19,7 +19,7 @@ Kedro is a Python framework for building and running data pipelines. Teams conne
 ## What happens when I run it?
 
 - [Partial runs and runners](execution.md) — What must already exist when a pipeline starts halfway through? See why an old output survives changed parameters and compare sequential, thread and process runners.
-- [Partitions and checkpoints](partitions.md) — When do files open? Compare lazy loading with incremental confirmation and see why a file that arrived late can disappear from the next batch.
+- [Partitions and checkpoints](partitions.md) — When do files open? Compare lazy loading with incremental confirmation. See why a late file can be missed and when a rejected file will be retried.
 - [Debugging and extensions](development.md) — Reproduce a failure from a real input, choose an adapter or hook and find input revisions that MLflow misses when tracking saves.
 - [Deployment](deployment.md) — Check configuration archives for local files and scheduled tasks for in-memory handoffs or cycles. Compare Docker and Azure ML plugins.
 - [Python API](api.md) — Distinguish an adapter from its value, inspect a project snapshot and check which session and worker hook evidence survives.

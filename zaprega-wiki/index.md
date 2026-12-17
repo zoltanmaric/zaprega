@@ -24,8 +24,8 @@
 
 - [Project configuration](knowledge/kedro/projects.md) — Decide when to adopt a project scaffold and how to tell which environment, configuration overrides and parameters a run used.
 - [Pipeline design](knowledge/kedro/pipelines.md) — Name and register public workflows, share calculations and choose between importing one function and composing a graph.
-- [Execution and recovery](knowledge/kedro/execution.md) — Select part of a graph, compare runners and see why a missing-output run can retain an old result. [Incremental checkpoints](knowledge/kedro/partitions.md) can skip late files.
-- [Datasets and validation](knowledge/kedro/catalog.md) — Resolve catalog entries, load partitions on demand, enforce Pandera contracts and identify artifact versions when DVC or Delta Lake already tracks them.
+- [Execution and recovery](knowledge/kedro/execution.md) — Select part of a graph, compare runners and see why a missing-output run can retain an old result. Compare [lazy partition loading and incremental checkpoints](knowledge/kedro/partitions.md) when files arrive late.
+- [Datasets and validation](knowledge/kedro/catalog.md) — Resolve catalog entries, enforce Pandera contracts and identify DVC or Delta Lake versions. Check when [filtered files pass the checkpoint](knowledge/kedro/partitions.md#will-a-rejected-file-be-retried).
 - [Development and extensions](knowledge/kedro/development.md) — Debug a failing input in a notebook, choose between adapters and hooks, and see which input revisions MLflow misses when tracking saves.
 - [Deployment](knowledge/kedro/deployment.md) — Check what enters the configuration archive, validate storage between scheduled tasks and compare Docker image selection with Azure ML job definitions.
 - [Python API](knowledge/kedro/api.md) — Inspect project snapshots, retrieve adapters or loaded values, and check session lifetimes. Includes discrepancies between the 1.8.0 documentation and observed behavior.
