@@ -5,8 +5,8 @@ applyTo: "**"
 
 Use the checkout assigned to this task for all edits, including wiki updates.
 
-When starting in the primary checkout, ask whether someone is still working
-there. Reuse it if the work is done and the checkout is idle. A merged or
+If no checkout is assigned, assess whether someone is still working in the
+primary checkout. Reuse it if the work is done and it is idle. A merged or
 closed PR counts as done unless there is further work, committed or
 uncommitted. If the checkout appears active or ownership is unclear, leave
 it untouched and use a separate worktree.
