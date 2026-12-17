@@ -23,7 +23,8 @@
 ### Working with Kedro
 
 - [Project configuration](knowledge/kedro/projects.md) — Decide when to adopt a project scaffold and how to tell which environment, configuration overrides and parameters a run used.
-- [Pipeline execution](knowledge/kedro/pipelines.md) — Name and register public workflows, share calculations, select part of a graph and choose a runner. A worked batch trace preserves contributor IDs through aggregation.
+- [Pipeline design](knowledge/kedro/pipelines.md) — Name and register public workflows, share calculations and choose between importing one function and composing a graph.
+- [Execution and recovery](knowledge/kedro/execution.md) — Select part of a graph, compare runners and see why a missing-output run can retain an old result. [Incremental checkpoints](knowledge/kedro/partitions.md) can skip late files.
 - [Datasets and validation](knowledge/kedro/catalog.md) — Resolve catalog entries, load partitions on demand, enforce Pandera contracts and identify artifact versions when DVC or Delta Lake already tracks them.
 - [Development and extensions](knowledge/kedro/development.md) — Debug a failing input in a notebook, choose between adapters and hooks, and see which input revisions MLflow misses when tracking saves.
 - [Deployment](knowledge/kedro/deployment.md) — Check what enters the configuration archive, validate storage between scheduled tasks and compare Docker image selection with Azure ML job definitions.
@@ -69,7 +70,7 @@
 
 ### Kedro documentation and integrations
 
-- [Kedro 1.8.0 documentation inventory](knowledge/kedro/sources.md) — Locate any of 160 versioned pages, including execution diagrams, the Marimo guide and documentation build instructions missing from the home navigation.
+- [Kedro 1.8.0 manual and review limits](knowledge/kedro/sources.md) — Find the nine pages outside the home navigation, including execution diagrams and Marimo. Check the evidence for batch replay, worker hooks and incremental loading.
 - [Jaffle Shop column lineage demo](sources/jaffle-shop-lineage.md) — Expand the `rename_payments` node in the documented prototype to see how an Ibis query plan reveals column transformations inside a Kedro graph.
 - [Kedro-OpenLineage README](sources/kedro-openlineage-readme.md) — How did the plugin send run events to Marquez over HTTP? The example comes from a repository archived in July 2026.
 - [Kedro-Docker 0.7.0 release notes](sources/kedro-docker-release.md) — See how to select pipelines with `kedro docker build --pipelines` and check when the generated Dockerfile falls back from `uv.lock` to `requirements.txt`.

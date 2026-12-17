@@ -24,7 +24,7 @@ Use the deployment environment’s catalog and match the scheduler’s task boun
 | `local_boundary` | warning | Cross-group data uses local disk. The guide excludes Databricks `/dbfs/` and `/Volumes/` paths. |
 | `single_node_groups` | info | A group contains one node. |
 
-For the platform recipes, plugin names and release-specific caveats, see the [deployment source inventory](sources.md#deployment).
+For the platform recipes, plugin names and release-specific caveats, see the [Kedro 1.8.0 deployment guide](https://docs.kedro.org/en/1.8.0/deploy/).
 
 ## Deployment plugins
 

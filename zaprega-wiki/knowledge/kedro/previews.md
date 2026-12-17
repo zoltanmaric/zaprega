@@ -1,0 +1,24 @@
+# What does the graph show?
+
+A product example should stay the same across builds of a release. To explain a specific execution, start with its [run evidence and input versions](tracing.md). A sample loaded today can differ from both.
+
+## Reproducible product previews
+
+Use a versioned, executable example to teach the calculation. Check that a clean development build and the published page show the same records and values at the same revision.
+
+- **Choose one trace per workflow.** Version the example selection, configuration and sampling rules with the pipeline. Keep small redistributable inputs in Git or record an immutable source and its digest. Verify the digest before use. Identify synthetic inputs and pinned intermediate artifacts. Never read a developer’s latest run implicitly.
+- **Generate the example through the registered pipeline.** Reuse its dataset previews. Follow a stable record key through joins and forks, retaining the contributing keys when a step aggregates records. Order samples deterministically. For example, pick one forecast quarter and follow its eligible prices, features, prediction and score. Taking the first rows of each table independently can lose that quarter.
+- **Use one generator for development and publication.** Give contributors one command to rebuild from the working tree, including local edits. Mark such builds as local. Use the same generator in CI. Compare displayed values across clean builds and check that changing an input or transformation refreshes affected previews. Publish the graph and approved previews together. A cached or fallback release must keep its own graph, examples and revision together.
+- **Check what readers see.** Show sample size separately from full dataset size. Give a reason when a resource cannot be previewed. Treat a missing required preview as a build failure and identify the affected dataset. Check the public files for restricted fields before publication.
+
+The product owns record selection, adapters and redistribution decisions. Share generation or validation code when multiple products need the same operation.
+
+## Inspecting a value in Kedro-Viz
+
+Click a dataset to inspect a preview. The tabular guide shows how to set `metadata.kedro-viz.preview_args.nrows`. This changes the displayed sample. The number of rows processed is a separate measurement. A custom dataset can implement `preview()` and return a table with `columns`, `index` and `data`. For a trace, a useful adapter filters by a stable record key before taking the sample and adds observed dtypes to the column labels. Compute full dimensions separately and label them as such. [Tabular previews](https://github.com/kedro-org/kedro-viz/blob/v12.6.0/docs/preview_pandas_datasets.md) · [Custom dataset previews](https://github.com/kedro-org/kedro-viz/blob/v12.6.0/docs/preview_custom_datasets.md)
+
+Click a function to understand its logic. A node can supply an experimental `preview_fn`. A text preview can show the declared output schema, including rules that observed column types cannot express. It has no automatic access to the actual arguments and return value of a historical invocation. To preserve those, record them or their versioned references at execution time. [Node previews in Kedro](https://docs.kedro.org/en/1.8.0/build/nodes/#how-to-add-preview-functions-to-nodes) · [Node previews in Viz](https://github.com/kedro-org/kedro-viz/blob/v12.6.0/docs/preview_nodes.md)
+
+Kedro-Viz 12.6.0 documents Workflow for a full `kedro run` with `SequentialRunner`. It reads `.viz/kedro_pipeline_events.json` for the latest run. Its guide excludes partial selections and the thread and process runners. Keep identifiable run evidence separately when training, inference or independent batch stages must remain inspectable after the next execution. [Workflow view and limits](https://github.com/kedro-org/kedro-viz/blob/v12.6.0/docs/workflow-view.md)
+
+The [Jaffle Shop prototype](../../sources/jaffle-shop-lineage.md) combines the Kedro graph and the Ibis query plan inside one node to expose column dependencies. The [archived Kedro-OpenLineage plugin](../../sources/kedro-openlineage-readme.md) illustrates sending run events to a lineage service. Reproducing a row still depends on the recorded input revisions and contributor keys.
