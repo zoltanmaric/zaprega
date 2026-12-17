@@ -80,3 +80,7 @@ Distinguished [reproducible product examples](knowledge/kedro/index.md#reproduci
 ## 2026-12-17 · CatBoost and linked concepts
 
 The [CatBoost guide](knowledge/catboost/index.md) connects [category statistics](knowledge/catboost/categorical-features.md) to [validation leakage](knowledge/catboost/validation.md) and [quantile loss](knowledge/catboost/quantiles.md) to [interval coverage](knowledge/catboost/uncertainty.md). The [wiki layout](wiki-memory.md#where-new-zaprega-knowledge-goes) gives independently useful questions their own linked explanations.
+
+## 2026-12-17 · Revisiting a manual
+
+The [ingestion workflow](wiki-memory.md#where-new-zaprega-knowledge-goes) distinguishes coverage from retrieval. For CatBoost, the [feature selection default](knowledge/catboost/feature-selection.md) differs from the displayed call, and [total uncertainty](knowledge/catboost/uncertainty.md) has different output columns across objectives.

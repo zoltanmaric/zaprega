@@ -28,6 +28,8 @@ whole-task cost before treating fewer words as an improvement.
 
 ## Where new Zaprega knowledge goes
 
+The [wiki skill](../.apm/skills/llm-wiki/SKILL.md) handles routine findings. The [ingestion skill](../.apm/skills/ingest-knowledge/SKILL.md) covers a requested source review, including a return to a source already in the vault. Its retrieval check asks whether a change of conditions leads the reader to a different answer. For example, a reader choosing inputs needs [feature selection](knowledge/catboost/feature-selection.md), while a reader explaining a fitted model needs [feature attribution](knowledge/catboost/explanations.md).
+
 New shared technical topics live under [knowledge](knowledge/AGENTS.md).
 The [CatBoost guide](knowledge/catboost/index.md) illustrates the distinction
 between a source and a question. A reader asking why validation loss can

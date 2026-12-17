@@ -10,4 +10,6 @@ For example, if the final label in block A arrives after the first prediction in
 
 [Grid search](https://catboost.ai/docs/en/concepts/python-reference_catboost_grid_search) and [randomized search](https://catboost.ai/docs/en/concepts/python-reference_catboost_randomized_search) default to comparing candidates on a shuffled split, then computing cross-validation statistics for the winner. To compare candidates on supplied folds, set `search_by_train_test_split=False` and pass the splits as `cv`. The default `refit=True` fits the winner on all supplied rows.
 
-Keep the final test period outside the search, including its refit. Then check [which iteration survived](model-selection.md) and evaluate [interval coverage](uncertainty.md) on rows that played no part in selection.
+For example, reserve December by passing only January through November to the search. Even if no fold mentions December, [refit calls fit on the full supplied data](https://github.com/catboost/catboost/blob/11f80dc916287b76483e7b0a22311bbd50a4f823/catboost/python-package/catboost/core.py#L4521-L4524). With `refit=False`, fit the chosen settings yourself on eligible rows. Keep December out of [feature selection](feature-selection.md) too.
+
+Then check [which iteration survived](model-selection.md) and evaluate [interval coverage](uncertainty.md) on rows that played no part in selection.

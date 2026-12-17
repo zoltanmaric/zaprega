@@ -14,7 +14,8 @@ CatBoost builds [decision trees in sequence](boosting.md). A training row can re
 - [Objectives](objectives.md) — Match a label to a loss for regression, classification, multiple outputs or ranking. Distinguish the training objective from metrics used to select a model.
 - [Quantiles](quantiles.md) — Reproduce MultiQuantile by hand, resolve a factor-of-three discrepancy and see how crossing levels affect the score.
 - [Uncertainty](uncertainty.md) — Check interval coverage on later observations or separate data noise from disagreement between virtual ensembles.
-- [Explanations](explanations.md) — Trace a single prediction, compare global feature scores and identify training rows that raise a loss.
+- [Feature selection](feature-selection.md) — Reduce six candidate features to two without using test labels. Resolve conflicting defaults for `train_final_model` and avoid refitting an already fitted estimator.
+- [Explanations](explanations.md) — Trace a single prediction, compare global feature scores and check when feature charts and training-row influence scores are available.
 
 ## What must stay consistent between training and use?
 

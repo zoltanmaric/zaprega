@@ -5,13 +5,13 @@
 - [Improving an agent harness](harness-engineering.md) — Trace a failure to the tool, instruction or feedback that shaped it. Choose a domain type at the call site, replay a change with controls and verify longer tasks.
 - [Design and review handoffs](design-and-review-handoffs.md) — What should survive a prototype? Decide where to keep requirements, test a spec with a fresh reader, trace review claims to code and judge whether delegation earns its cost.
 - [Sharing a harness across repositories](harness-distribution.md) — Why package Zaprega as a project dependency? Compare alternatives, follow a local improvement upstream and identify scripts and runtime assumptions that must travel with a skill.
-- [Wiki memory across projects](wiki-memory.md) — Decide what to record, which vault and checkout own it, and how to cite shared evidence. Find the layout for new topics and ways to test index entries and recall.
+- [Wiki memory across projects](wiki-memory.md) — Decide what to record, which vault and checkout own it, and how to cite shared evidence. Choose between recording one finding and ingesting a manual. Find the layout for new topics and ways to test recall.
 
 [Knowledge log](log.md) — Find when a decision changed and follow the dated entry to the relevant guide, source or experiment across the wiki.
 
 ## Machine-learning operations
 
-- [CatBoost](knowledge/catboost/index.md) — Why can validation beat training loss? Trace category statistics, check time splits, reproduce MultiQuantile scores and follow tree selection through to a deployed prediction.
+- [CatBoost](knowledge/catboost/index.md) — Why can validation beat training loss? Trace category statistics, check time splits and feature selection, reproduce MultiQuantile scores and follow tree selection through to a deployed prediction.
 - [Preparing and verifying an ML release](ml-releases.md) — Decide what to publish and what to compute per request. Trace a prediction to its inputs and distinguish fresh-process serving checks from data validation and predictive evaluation.
 
 ## Pipeline engineering

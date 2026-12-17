@@ -37,6 +37,12 @@ between them in the [wiki skill](../../.apm/skills/llm-wiki/SKILL.md#record)
 and [knowledge instructions](../knowledge/AGENTS.md). This is a layout
 preference. No comparison established an optimal number of files.
 
+The owner also requested a separate [ingestion workflow](../../.apm/skills/ingest-knowledge/SKILL.md)
+for full sources and revisits. In the CatBoost case the original page count
+survived verification, yet a reader looking for the default behavior of
+[feature selection](../knowledge/catboost/feature-selection.md) still needed
+to reconcile conflicting passages with the Python implementation.
+
 ## Discover before building
 
 The owner requested a [shared discovery rule](../../.apm/instructions/implementation-boundaries.instructions.md) after two cases in Copper Sushi. Work on [the Forecast Observatory](https://github.com/zoltanmaric/coppersushi/pull/431) duplicated a price fetch already handled by a collector. A later preview used a temporary server before checking the [documented development command](https://github.com/zoltanmaric/coppersushi/blob/9f4d68215a65583414304abab39a72c081eb86b5/README.md#mapbox-token). The server already served local map assets against published data. Forecasts needed its own route. Both cases came from one repository.
