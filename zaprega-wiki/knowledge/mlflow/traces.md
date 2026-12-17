@@ -7,8 +7,15 @@ Suppose an endpoint retrieves documents, calls a model twice and checks the answ
 ## Where did the parent disappear?
 
 - **Worker thread.** Copy the Python context for each submission and run the worker inside it. In a concurrent server, use a context-local trace destination to route requests to different experiments. Switching the global active experiment can affect other requests. [Concurrency and routing](https://mlflow.org/docs/latest/genai/tracing/faq/)
-- **HTTP service.** Capture tracing headers while the caller span is active and enter the received context before the downstream handler runs. Configure both ends with the same server and experiment. The headers carry ancestry. The AI Gateway has a separate design. With endpoint tracing enabled, a lightweight agent span links to the full gateway trace in another experiment. [Distributed tracing](https://mlflow.org/docs/latest/genai/tracing/app-instrumentation/distributed-tracing/#how-it-works)
+- **HTTP service.** Capture tracing headers while the caller span is active and enter the received context before the downstream handler runs. Configure both ends with the same server and experiment. [Distributed tracing](https://mlflow.org/docs/latest/genai/tracing/app-instrumentation/distributed-tracing/#how-it-works)
+- **AI Gateway.** Endpoint usage tracking creates a trace in the gateway experiment. For a [link from the agent](https://mlflow.org/docs/latest/genai/tracing/app-instrumentation/distributed-tracing/#ai-gateway-integration), also send `traceparent` from an active agent span. Look for a `gateway/<endpoint_name>` child span in the agent experiment. The full payload stays in the gateway experiment.
 - **Next conversation turn.** Keep separate traces. Set the same `session_id` across turns and use `user` to group sessions by person. With automatic instrumentation, wrap the handler in `mlflow.tracing.context` to supply both fields. [Sessions](https://mlflow.org/docs/latest/genai/tracing/track-users-sessions/)
+
+## When should the trace appear?
+
+The [trace table](https://mlflow.org/docs/latest/genai/tracing/observe-with-traces/ui/) takes its status from the root span. A successful retry can leave a failed tool span inside an `OK` trace.
+
+The [Codex hook](https://mlflow.org/docs/latest/genai/tracing/integrations/listing/codex/) exports after each turn. The [Claude Code integration](https://mlflow.org/docs/latest/genai/tracing/integrations/listing/claude_code/) waits for session exit. For a stuck operation, [`MLFLOW_TRACE_TIMEOUT_SECONDS`](https://mlflow.org/docs/latest/genai/tracing/faq/#q-the-model-execution-gets-stuck-and-my-trace-is-in-progress-forever) can export a partial trace marked `ERROR` while the application continues running.
 
 ## Which way does telemetry travel?
 

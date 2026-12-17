@@ -92,3 +92,7 @@ The [reported metric](knowledge/catboost/quantiles.md) in CatBoost 1.2.10 averag
 ## 2026-12-17 · MLflow
 
 The [MLflow guide](knowledge/mlflow/index.md) follows a score to its checkpoint and a request to its deployed version. The [source checks](knowledge/mlflow/sources.md) explain how a changed table can retain its digest, duplicate request IDs can still pair and old experiment files can change the default backend.
+
+## 2026-12-17 · MLflow manual review
+
+The [complete indexed text](knowledge/mlflow/sources.md) exposed conflicting guidance on workspace permissions and model tag filters. The [serving example](knowledge/mlflow/ml-serving.md) shows how a batch can lose rows. [Trace coverage](knowledge/mlflow/trace-coverage.md) explains why automatic scoring can miss long requests even at 100%.

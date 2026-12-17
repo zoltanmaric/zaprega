@@ -12,6 +12,8 @@ A scikit-learn classifier can expose `predict_proba` through the native loader. 
 - **Weights.** Logging a local Transformers checkpoint by path saves memory while copying weights. With `save_pretrained=False`, MLflow records a Hub repository and revision and needs access at load time. For the open-source registry, persist weights with `persist_pretrained_model` before registration. Unity Catalog registration handles this step automatically. [Large models](https://mlflow.org/docs/latest/ml/deep-learning/transformers/large-models/#registering-reference-only-models-for-production)
 - **Adapters.** The [Diffusers flavor](https://mlflow.org/docs/latest/ml/deep-learning/diffusers/) stores LoRA adapter weights and looks up the base model separately. Test a cold start without the training machine’s cache.
 
+**Pin components too.** The [multi-model tutorial](https://mlflow.org/docs/latest/ml/traditional-ml/tutorials/serving-multiple-models-with-pyfunc/notebooks/MME_Tutorial/) loads a model per weekday using `/latest`. Restarting the same wrapper can load different components. Its signature also defaults `dow` to 1 (Tuesday). Test what happens when the request omits the day.
+
 ## Does loading run supplied code?
 
 [Models From Code](https://mlflow.org/docs/latest/ml/model/models-from-code/) saves readable Python scripts. Review them before logging or loading because those steps execute code. A pickle-free file can still depend on executable Python. The [loading controls](https://mlflow.org/docs/latest/ml/tracking/pickle-free-models/#global-configuration-to-refuse-model-code-execution) vary by release and runtime, including exceptions on Databricks.
