@@ -18,4 +18,4 @@ MLflow is an open-source platform for tracking machine learning experiments, man
 - [Did the agent improve?](ai-evaluation.md) Identify matched test cases and count usable pairs per scorer.
 - [Which part of the answer failed?](ai-judges.md) Distinguish retrieval, support for an answer and correctness.
 
-[Manual, checks and review limits](sources.md) · [ML release checks](../../ml-releases.md) · [Kedro input tracking](../kedro/development.md#tracking-experiments-and-serving-results)
+[Manual, checks and review limits](sources.md) · [ML release checks](../../guides/mlops/release.md) · [Kedro input tracking](../kedro/development.md#tracking-experiments-and-serving-results)

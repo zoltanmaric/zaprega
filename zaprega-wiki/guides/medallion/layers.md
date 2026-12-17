@@ -9,7 +9,7 @@
 Databricks describes these responsibilities for lakehouse tables and calls the
 pattern optional. The table above expresses them as consumer promises so a team
 can decide which handoffs it needs. Each published guarantee depends on the
-checks and storage behavior that enforce it. [Databricks guide](sources.md#databricks-medallion-guide)
+checks and storage behavior that enforce it. [Databricks guide](../../literature/databricks-medallion-guide.md)
 
 ## Accessibility, meaning and quality
 

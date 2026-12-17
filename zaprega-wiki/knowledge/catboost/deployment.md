@@ -1,6 +1,6 @@
 # Can the target runtime reproduce the model?
 
-Start with a [known prediction](prediction.md) and compare it in the [serving environment](../../ml-releases.md). Check [tree shape](boosting.md), [category encoding](categorical-features.md) and the required [input data](inputs.md) before choosing a format.
+Start with a [known prediction](prediction.md) and compare it in the [serving environment](../../guides/mlops/release.md). Check [tree shape](boosting.md), [category encoding](categorical-features.md) and the required [input data](inputs.md) before choosing a format.
 
 [Spark’s native export](https://catboost.ai/docs/en/concepts/spark-quickstart-python) writes a local CatBoost model separately from Spark persistence. In [Java](https://catboost.ai/docs/en/concepts/java-reference_catboostmodel__predict) and [generated C++](https://catboost.ai/docs/en/concepts/c-plus-plus-api_applycatboostmodel), preserve training order within separate numeric and categorical arrays. Java accepts strings or hashes computed by CatBoost. The [header-only evaluator](https://catboost.ai/docs/en/concepts/c-plus-plus-api_header-only-evaluator) accepts only floating-point features.
 

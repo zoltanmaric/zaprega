@@ -2,11 +2,11 @@
 
 ## 2026-11-30 · Harness engineering
 
-Ingested the [engineering method](harness-engineering.md), [design and review handoffs](design-and-review-handoffs.md), [distribution decision](harness-distribution.md) and [wiki memory trials](wiki-memory.md), with source digests in the [catalog](index.md#evidence).
+Ingested the [engineering method](harness-engineering.md), [design and review handoffs](design-and-review-handoffs.md), [distribution decision](harness-distribution.md) and [wiki memory trials](wiki-memory.md), with source digests in the [catalog](index.md#literature).
 
 ## 2026-11-30 · Machine-learning operations
 
-Added [ML release guidance](ml-releases.md) on portable artifacts, lineage, data checks and the limits of a serving trial.
+Added [ML release guidance](guides/mlops/release.md) on portable artifacts, lineage, data checks and the limits of a serving trial.
 
 ## 2026-11-30 · Pull-request workflow
 
@@ -32,7 +32,7 @@ In the [forecast rebuild](https://github.com/zoltanmaric/coppersushi/pull/400), 
 
 ## 2026-12-02 · Naming pipeline steps
 
-Added [signature review guidance](knowledge/kedro/pipelines.md#naming-a-public-step) with two forecast renames and [sources on naming](sources/naming-functions-and-types.md).
+Added [signature review guidance](knowledge/kedro/pipelines.md#naming-a-public-step) with two forecast renames and [sources on naming](guides/naming-functions-and-types.md).
 
 ## 2026-12-03 · Wiki ownership and Kedro plugins
 
@@ -44,7 +44,7 @@ Recorded the shared default for [placing and registering workflow graphs](knowle
 
 ## 2026-12-06 · Pipeline engineering
 
-Added [medallion layer promises and intermediate retention guidance](knowledge/medallion/index.md), with source notes on Databricks, the CIDR Lakehouse paper and Google Cloud MLOps metadata.
+Added [medallion layer promises and intermediate retention guidance](guides/medallion/index.md), with source notes on Databricks, the CIDR Lakehouse paper and Google Cloud MLOps metadata.
 
 Expanded the guide into pages on layer promises, persistence and execution, with a worked delivery-report example.
 
@@ -120,3 +120,17 @@ A [second test](knowledge/kedro/partitions.md#will-a-rejected-file-be-retried) s
 ## 2026-12-17 · Reading Kedro-Viz previews
 
 The [expanded preview count](knowledge/kedro/previews.md#what-does-previewing-first-96-rows-mean) measures the supplied sample. A captioned HTML table and the native grid use separate renderers.
+
+## 2026-12-17 · Machine learning operations
+
+The [MLOps guide](guides/mlops/index.md) follows a delivery alert from training through rollout and recovery. [Signature selection](knowledge/tensorflow-savedmodel/index.md) and [serving tests](knowledge/tfx-infravalidator/index.md) distinguish automatic signature selection from an explicit serving contract and a successful query from a correct decision. The [release example](guides/mlops/release.md#what-did-validation-establish) shows how a passing tolerance can still change an alert.
+
+## 2026-12-17 · Source readings and engineering guides
+
+[Google Cloud](knowledge/google-cloud-mlops/index.md) distinguishes releasing a workflow from running it. [Data validation](knowledge/tensorflow-data-validation/index.md) and [execution events](knowledge/ml-metadata/index.md) help separate bad inputs from affected fits. A [SavedModel signature](knowledge/tensorflow-savedmodel/signatures.md) can work in a client yet fail [InfraValidator’s request builder](knowledge/tfx-infravalidator/requests.md) before serving starts.
+
+The [MLOps](guides/mlops/index.md) and [Medallion](guides/medallion/index.md) guides combine sources. [Individual documents, source collections and guides](wiki-memory.md#where-new-zaprega-knowledge-goes) now have separate routes from the catalog.
+
+## 2026-12-17 · SavedModel verification
+
+A [literal list](knowledge/tensorflow-savedmodel/sources.md#cli-inputs) passes the input parser used by TensorFlow 2.16.1. A NumPy constructor fails before the command can test the exported signature. A [standard export fingerprint](knowledge/tensorflow-savedmodel/sources.md#fingerprint) can stay unchanged when the vocabulary file changes.

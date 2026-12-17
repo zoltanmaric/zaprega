@@ -28,7 +28,7 @@ The [batch example](tracing.md#worked-batch-trace) uses a cutoff of 5. In a loca
 
 The middle call returned an empty mapping. The old file still existed. A separate one-node CLI check also kept 14 after the input to a doubling step changed from 7 to 9. A full rerun saved 18.
 
-For new files, check the [partition checkpoint](partitions.md) separately. For a changed validation rule, decide whether the [previous result is reusable](../medallion/execution.md).
+For new files, check the [partition checkpoint](partitions.md) separately. For a changed validation rule, decide whether the [previous result is reusable](../../guides/medallion/execution.md).
 
 ## Choosing a runner
 

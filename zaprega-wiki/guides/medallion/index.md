@@ -1,6 +1,6 @@
 # Medallion architecture
 
-Medallion architecture is a way to organize data into layers as it moves from source records to a finished product. Teams use the layers to tell readers what checks the data has passed and which version to use. In the [Databricks pattern](sources.md#databricks-medallion-guide), bronze preserves source data, silver holds validated records and gold serves a specific use such as a weekly report.
+Medallion architecture is a way to organize data into layers as it moves from source records to a finished product. Teams use the layers to tell readers what checks the data has passed and which version to use. In the [Databricks pattern](../../literature/databricks-medallion-guide.md), bronze preserves source data, silver holds validated records and gold serves a specific use such as a weekly report.
 
 ## Read by task
 
@@ -12,5 +12,5 @@ Medallion architecture is a way to organize data into layers as it moves from so
 
 ## Related guides
 
-- [Following a run in Kedro](../kedro/index.md) — Compare what a graph, execution history and dataset preview reveal. Find the record keys and input revisions needed to explain a single value.
-- [Verifying an ML release](../../ml-releases.md) — Choose the artifacts a serving process needs, test a request in a fresh process and trace the result to the training run.
+- [Following a run in Kedro](../../knowledge/kedro/index.md) — Compare what a graph, execution history and dataset preview reveal. Find the record keys and input revisions needed to explain a single value.
+- [Verifying an ML release](../mlops/release.md) — Choose the artifacts a serving process needs, test a request in a fresh process and trace the result to the training run.

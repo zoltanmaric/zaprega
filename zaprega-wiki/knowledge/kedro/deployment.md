@@ -28,6 +28,6 @@ For the platform recipes, plugin names and release-specific caveats, see the [Ke
 
 ## Deployment plugins
 
-[Kedro-Docker 0.7.0](../../sources/kedro-docker-release.md) can build an image for selected pipelines. Its generated Dockerfile installs from uv or requirements files. A project that uses another dependency lock needs a build that consumes that lock.
+[Kedro-Docker 0.7.0](../../literature/kedro-docker-release.md) can build an image for selected pipelines. Its generated Dockerfile installs from uv or requirements files. A project that uses another dependency lock needs a build that consumes that lock.
 
-[Kedro AzureML Pipeline](../../sources/kedro-azureml-pipeline-package.md) defines named jobs that reuse the same pipeline selection and compute settings for manual and scheduled submissions. It translates Kedro nodes into Azure ML steps. Review the resulting task boundaries and the datasets those steps exchange.
+[Kedro AzureML Pipeline](../../literature/kedro-azureml-pipeline-package.md) defines named jobs that reuse the same pipeline selection and compute settings for manual and scheduled submissions. It translates Kedro nodes into Azure ML steps. Review the resulting task boundaries and the datasets those steps exchange.

@@ -24,7 +24,7 @@ Google Cloud describes metadata that helps teams trace and compare runs,
 reproduce results and resume after failure. The bullets apply that guidance
 as separate design obligations. A metadata pointer helps find an output.
 Safe publication, output availability and compatibility checks require their
-own evidence. [Google Cloud MLOps guidance](sources.md#google-cloud-mlops-metadata)
+own evidence. [Google Cloud MLOps guidance](../../knowledge/google-cloud-mlops/records.md)
 
 ## Choose the operation explicitly
 
