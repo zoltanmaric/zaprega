@@ -2,7 +2,7 @@
 
 [Prediction](https://catboost.ai/docs/en/concepts/python-reference_catboost_predict) requires all used features in training order unless both sides supply names for matching. Tree indices start at zero and the upper bound is exclusive. For example, `ntree_end=20` with the default start uses trees 0 through 19. Zero as the end means all remaining trees. [Staged prediction](https://catboost.ai/docs/en/concepts/python-reference_catboost_staged_predict) yields growing prefixes. [Shrinking](https://catboost.ai/docs/en/concepts/python-reference_catboost_shrink) changes the model and resets its bias to zero if the retained range starts after tree 0.
 
-To reproduce the [best iteration](model-selection.md), check the saved tree count and [input columns](inputs.md#columns). For classification, compare [raw scores](scoring.md) before checking the class threshold. To check a [feature explanation](explanations.md), compare its sum with the raw prediction for the same row and tree range. For Gaussian regression, the [uncertainty objective](uncertainty.md) returns a mean and log standard deviation on the raw scale.
+To reproduce the [best iteration](model-selection.md), check the saved tree count and [input columns](inputs.md#columns). For classification, compare [raw scores](scoring.md) before checking the class threshold. To check a [feature explanation](explanations.md), compare its sum with the raw prediction for the same row and tree range. For Gaussian regression, the [uncertainty objective](uncertainty.md) returns a mean and log standard deviation when you explicitly request `RawFormulaVal`.
 
 ## Baselines and model sums
 

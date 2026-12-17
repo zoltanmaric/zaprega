@@ -7,7 +7,7 @@ CatBoost builds [decision trees in sequence](boosting.md). A training row can re
 - [Categorical features](categorical-features.md) — Why can validation loss beat training loss? Work through a category count and check which rows contribute to it.
 - [Validation](validation.md) — Does preserving time order prevent leakage? Choose folds, leave gaps for delayed labels and check how a parameter search uses them.
 - [Model selection](model-selection.md) — Why did fewer trees survive than the training log shows? Separate early stopping from choosing the saved iteration.
-- [Scoring](scoring.md) — Compare raw scores, probabilities and classes. Check weights, callbacks and why a regressor trained on quantiles reports R².
+- [Scoring](scoring.md) — Compare raw scores, probabilities and classes. Check weights, callbacks and why `score()` returns R² for Quantile but fails for multiple quantile levels.
 
 ## What should the model learn?
 
