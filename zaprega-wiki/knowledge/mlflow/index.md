@@ -1,6 +1,6 @@
 # MLflow
 
-To explain a prediction, follow the evidence from the data to the model that actually ran. A training run can produce several checkpoints. A deployment alias can move while a worker still serves the old version. For an agent, the same code can call a different prompt, tool or provider on the next request.
+MLflow is an open-source platform for tracking machine learning experiments, managing model versions and evaluating AI agents. It records what went into a training run and how the model performed so teams can compare versions and decide which to deploy. For an agent, MLflow can show the steps behind an answer, including which tools it called and where a request failed.
 
 ## From training to a prediction
 

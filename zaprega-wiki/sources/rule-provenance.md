@@ -63,6 +63,8 @@ omitted incremental checkpoints. One rewrite also missed a component wiki.
 The owner requested preserving distinctive terms, distinguishing related
 pages and checking all indexes in scope. [Paired rewrite](wiki-adoption-trials.md#distinguishing-related-pages)
 
+On 2026-12-17 the [MLflow introduction](https://github.com/zoltanmaric/zaprega/blob/0b7023da26cb426b0937344a7509a71ee5627942/zaprega-wiki/knowledge/mlflow/index.md) began with checkpoints and aliases. [CatBoost](https://github.com/zoltanmaric/zaprega/blob/0b7023da26cb426b0937344a7509a71ee5627942/zaprega-wiki/knowledge/catboost/index.md) began with tree construction and rescoring. Both satisfied the request for a short synthesis while leaving newcomers to infer what the software was for. The owner asked for the [knowledge indexes](../knowledge/AGENTS.md) to introduce the subject and its purpose first.
+
 ## Reaping the work touched by a PR
 
 The owner requested a visible PR question about cleanup in the affected operation and asked Reaper to look for obsolete backward compatibility. See [Reaper discovery](../../.apm/skills/reaper/SKILL.md#discover).

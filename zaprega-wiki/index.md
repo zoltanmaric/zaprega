@@ -11,14 +11,14 @@
 
 ## Machine-learning operations
 
-- [MLflow](knowledge/mlflow/index.md) — Trace a score to a checkpoint and dataset, identify the model that served a request and check which agent traces reached evaluation.
-- [CatBoost](knowledge/catboost/index.md) — Why can validation beat training loss? Trace category statistics, check time splits and feature selection, reproduce MultiQuantile scores and follow tree selection through to a deployed prediction.
+- [MLflow](knowledge/mlflow/index.md) — A platform for tracking experiments, managing model versions and evaluating AI agents. Trace a score to its checkpoint and dataset, identify the deployed model and check which agent traces reached evaluation.
+- [CatBoost](knowledge/catboost/index.md) — A library for predicting outcomes from tables with decision trees. Why can validation beat training loss? Trace category statistics, check time splits and feature selection, reproduce MultiQuantile scores and follow tree selection through to a deployed prediction.
 - [Preparing and verifying an ML release](ml-releases.md) — Decide what to publish and what to compute per request. Trace a prediction to its inputs and distinguish fresh-process serving checks from data validation and predictive evaluation.
 
 ## Pipeline engineering
 
-- [Medallion architecture](knowledge/medallion/index.md) — What can readers trust in bronze, silver and gold? Choose what to retain, retry or reuse, then follow a weekly delivery report through a correction.
-- [Tracing results with Kedro 1.8.0](knowledge/kedro/index.md) — Distinguish a reproducible product example from a specific run in Kedro-Viz. Trace a forecast or batch measurement to contributing records and check that local and published previews agree.
+- [Medallion architecture](knowledge/medallion/index.md) — A pattern for organizing data by stage of processing. What can readers trust in bronze, silver and gold? Choose what to retain, retry or reuse, then follow a weekly delivery report through a correction.
+- [Tracing results with Kedro 1.8.0](knowledge/kedro/index.md) — A Python framework for building and running data pipelines. Distinguish a reproducible product example from a specific run in Kedro-Viz. Trace a forecast or batch measurement to contributing records and check that local and published previews agree.
 
 ### Working with Kedro
 

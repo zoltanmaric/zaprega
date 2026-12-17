@@ -1,10 +1,6 @@
 # Medallion architecture
 
-Use medallion layers to describe what readers can rely on as data moves from
-source evidence to a validated dataset and then to a product for a specific
-use. Databricks describes bronze, silver and gold as a recommended pattern
-for lakehouse tables. Start by naming the reader and the guarantee it needs.
-Choose storage and execution boundaries after that. [Databricks guide](sources.md#databricks-medallion-guide)
+Medallion architecture is a way to organize data into layers as it moves from source records to a finished product. Teams use the layers to tell readers what checks the data has passed and which version to use. In the [Databricks pattern](sources.md#databricks-medallion-guide), bronze preserves source data, silver holds validated records and gold serves a specific use such as a weekly report.
 
 ## Read by task
 

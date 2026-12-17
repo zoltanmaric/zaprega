@@ -96,3 +96,7 @@ The [MLflow guide](knowledge/mlflow/index.md) follows a score to its checkpoint 
 ## 2026-12-17 · MLflow manual review
 
 The [complete indexed text](knowledge/mlflow/sources.md) exposed conflicting guidance on workspace permissions and model tag filters. The [serving example](knowledge/mlflow/ml-serving.md) shows how a batch can lose rows. [Trace coverage](knowledge/mlflow/trace-coverage.md) explains why automatic scoring can miss long requests even at 100%.
+
+## 2026-12-17 · Introducing knowledge topics
+
+The [catalog](index.md#machine-learning-operations) and all four knowledge folders now introduce each subject and its purpose before the technical questions. [Why the opening matters](sources/rule-provenance.md#descriptive-wiki-indexes)

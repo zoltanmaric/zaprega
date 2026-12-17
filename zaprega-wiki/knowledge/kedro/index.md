@@ -1,6 +1,8 @@
 # Following a result through a Kedro pipeline
 
-Kedro builds a graph from the same declarations its runner executes. A node calls a Python function. Its named inputs and outputs are datasets. If two nodes read the same dataset, the graph shows the branch. A transformation hidden inside a function has no separate edge to inspect. Those properties make Kedro useful for explaining both model predictions and results assembled from many source files. [Kedro 1.8.0 pipeline introduction](https://docs.kedro.org/en/1.8.0/build/pipeline_introduction/) · [Nodes](https://docs.kedro.org/en/1.8.0/build/nodes/)
+Kedro is a Python framework for building and running data pipelines. It helps teams turn processing steps into a repeatable workflow and trace a result back to its inputs.
+
+Each step, or node, calls a Python function. Kedro connects nodes through named datasets and uses the same graph to run the pipeline and show its dependencies. If two nodes read the same dataset, the graph shows the branch. A transformation hidden inside a function has no separate edge to inspect. [Kedro 1.8.0 pipeline introduction](https://docs.kedro.org/en/1.8.0/build/pipeline_introduction/) · [Nodes](https://docs.kedro.org/en/1.8.0/build/nodes/)
 
 ## What can a reader actually recover?
 
