@@ -88,3 +88,7 @@ The wiki skill loads its [ingestion guide](wiki-memory.md#where-new-zaprega-know
 ## 2026-12-17 · MultiQuantile aggregation
 
 The [reported metric](knowledge/catboost/quantiles.md) in CatBoost 1.2.10 averages over quantile levels. The manual’s formula sums over them.
+
+## 2026-12-17 · MLflow
+
+The [MLflow guide](knowledge/mlflow/index.md) follows a score to its checkpoint and a request to its deployed version. The [source checks](knowledge/mlflow/sources.md) explain how a changed table can retain its digest, duplicate request IDs can still pair and old experiment files can change the default backend.

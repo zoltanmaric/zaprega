@@ -11,6 +11,7 @@
 
 ## Machine-learning operations
 
+- [MLflow](knowledge/mlflow/index.md) — Trace a score to a checkpoint and dataset, identify the model that served a request and check which agent traces reached evaluation.
 - [CatBoost](knowledge/catboost/index.md) — Why can validation beat training loss? Trace category statistics, check time splits and feature selection, reproduce MultiQuantile scores and follow tree selection through to a deployed prediction.
 - [Preparing and verifying an ML release](ml-releases.md) — Decide what to publish and what to compute per request. Trace a prediction to its inputs and distinguish fresh-process serving checks from data validation and predictive evaluation.
 
@@ -61,6 +62,7 @@
 
 ### Data architecture and release checks
 
+- [MLflow manual and review limits](knowledge/mlflow/sources.md) — See coverage of the guides and API reference, tests of dataset digests, evaluation pairing and backend selection, and a check of trace loss.
 - [CatBoost manual and review limits](knowledge/catboost/sources.md) — Identifies the English edition, the scope of the 450-page review, the MultiQuantile runtime check and swapped navigation labels for uncertainty and ONNX-ML parameters.
 - [Medallion architecture sources](knowledge/medallion/sources.md) — Compare Databricks’ layer recommendations, the CIDR Lakehouse paper’s account of duplicate storage and Google Cloud’s guidance on recording pipeline metadata.
 - [TensorFlow guides to ML releases](sources/tensorflow-release-checks.md) — Find what SavedModel exports, how ML Metadata connects artifacts to runs, how schema checks detect anomalies and what InfraValidator establishes about serving compatibility.
