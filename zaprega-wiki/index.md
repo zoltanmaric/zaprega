@@ -61,7 +61,7 @@
 
 ### Data architecture and release checks
 
-- [CatBoost manual and review limits](knowledge/catboost/sources.md) — Identifies the English edition, the scope of the 450-page review and the swapped navigation labels for uncertainty and ONNX-ML parameters.
+- [CatBoost manual and review limits](knowledge/catboost/sources.md) — Identifies the English edition, the scope of the 450-page review, the MultiQuantile runtime check and swapped navigation labels for uncertainty and ONNX-ML parameters.
 - [Medallion architecture sources](knowledge/medallion/sources.md) — Compare Databricks’ layer recommendations, the CIDR Lakehouse paper’s account of duplicate storage and Google Cloud’s guidance on recording pipeline metadata.
 - [TensorFlow guides to ML releases](sources/tensorflow-release-checks.md) — Find what SavedModel exports, how ML Metadata connects artifacts to runs, how schema checks detect anomalies and what InfraValidator establishes about serving compatibility.
 

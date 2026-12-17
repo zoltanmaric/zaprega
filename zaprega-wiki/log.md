@@ -84,3 +84,7 @@ The [CatBoost guide](knowledge/catboost/index.md) connects [category statistics]
 ## 2026-12-17 · Revisiting a manual
 
 The wiki skill loads its [ingestion guide](wiki-memory.md#where-new-zaprega-knowledge-goes) on request to check both source coverage and retrieval. For CatBoost, the [feature selection default](knowledge/catboost/feature-selection.md) differs from the displayed call, and [total uncertainty](knowledge/catboost/uncertainty.md) has different output columns across objectives.
+
+## 2026-12-17 · MultiQuantile aggregation
+
+The [reported metric](knowledge/catboost/quantiles.md) in CatBoost 1.2.10 averages over quantile levels. The manual’s formula sums over them.

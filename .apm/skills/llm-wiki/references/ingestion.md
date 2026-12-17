@@ -14,7 +14,10 @@ Start with questions a reader would bring to the topic. Map each to existing
 knowledge before adding pages. On a revisit, follow the old answers back to
 the source and look for missing conditions, contradictions and disconnected
 concepts. Work through a concrete case where the distinction changes the
-answer. Link the explanation to the evidence and to the next decision it affects.
+answer. When a claim depends on software behavior, check the example
+against the implementation or a versioned run. Label what the source
+states and what you verified. Link the explanation to the next decision it
+affects.
 
 ## Test retrieval
 
