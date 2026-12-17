@@ -104,3 +104,5 @@ The [catalog](index.md#machine-learning-operations) and all four knowledge folde
 ## 2026-12-17 · MLflow file storage
 
 The [3.18.2 store test](knowledge/mlflow/sources.md#storage-selection-and-startup) separates URI selection from successful startup. The legacy opt-in also lets a file registry persist numbered versions.
+
+The [registry lookup](knowledge/mlflow/sources.md#registry-destination) also showed that the default registry can differ from the tracking URI for a Databricks profile.

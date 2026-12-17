@@ -25,6 +25,10 @@ This includes inline examples and notebook text. The [feature request board](htt
 - [Search](ml-tracking.md). The [3.18.2 parser](https://github.com/mlflow/mlflow/blob/v3.18.2/mlflow/utils/search_logged_model_utils.py#L15-L31) accepts `tags`. The [SQL query](https://github.com/mlflow/mlflow/blob/v3.18.2/mlflow/store/tracking/sqlalchemy_store.py#L3831-L3840) matches the logged model’s tag key and value.
 - [Trace loss](trace-coverage.md). Source inspection of the [3.18.2 export queue](https://github.com/mlflow/mlflow/blob/v3.18.2/mlflow/tracing/export/async_export_queue.py#L54-L80) confirmed that a full queue can drop work faster than warnings appear.
 
+### Registry destination
+
+The [3.18.2 resolver](https://github.com/mlflow/mlflow/blob/v3.18.2/mlflow/tracking/_model_registry/utils.py#L121-L151) treats Databricks tracking profiles specially. With no registry override, MLflow Skinny 3.18.2 returned `http://localhost:5000` unchanged and resolved `databricks://demo` to `databricks-uc://demo`. These [registry lookups](ml-serving.md) required no server connection.
+
 ### Storage selection and startup
 
 In a temporary directory, MLflow Skinny 3.18.2’s [selector](https://github.com/mlflow/mlflow/blob/v3.18.2/mlflow/tracking/_tracking_service/utils.py#L31-L59) returned SQLite. Without the opt-in, both the [tracking store](https://github.com/mlflow/mlflow/blob/v3.18.2/mlflow/store/tracking/file_store.py#L248-L264) and the [registry](https://github.com/mlflow/mlflow/blob/v3.18.2/mlflow/store/model_registry/file_store.py#L130-L151) rejected file storage. With `MLFLOW_ALLOW_FILE_STORE=true`, tracking initialized and a fresh registry instance read back version 1 of a test model. After removing the flag, the selector still returned `./mlruns` and tracking initialization failed again.
