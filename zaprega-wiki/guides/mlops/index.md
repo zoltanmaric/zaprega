@@ -12,7 +12,9 @@ Suppose a delivery service predicts late arrivals. At 09:00 workers load model 7
 
 ## Where does each tool fit?
 
-Use [Medallion](../medallion/index.md) to decide which input versions to retain, [Kedro](../../knowledge/kedro/index.md) to follow the calculation, [CatBoost](../../knowledge/catboost/index.md) to check what the fitted model learned and [MLflow](../../knowledge/mlflow/index.md) to connect a score or deployment to a particular model.
+- [marimo](../../knowledge/marimo/exploration.md) helps inspect the records behind a chart, move a prediction cutoff and decide which observation should become a repeatable check.
+- [Kedro](../../knowledge/kedro/pipelines.md#sharing-functions-and-composing-graphs) connects reusable calculations to training and serving workflows. [Medallion](../medallion/persistence.md) helps decide which input versions to retain.
+- [CatBoost](../../knowledge/catboost/validation.md) helps check training and validation boundaries. [MLflow](../../knowledge/mlflow/ml-tracking.md) connects a score to a checkpoint and dataset, and its [registry](../../knowledge/mlflow/ml-serving.md) provides numbered deployment candidates.
 
 ## Read the original approaches
 

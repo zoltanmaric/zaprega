@@ -12,6 +12,8 @@ Earlier means earlier **in a permutation** by default. [`has_time=True`](https:/
 
 The [Counter statistic](https://catboost.ai/docs/en/references/training-parameters/ctr#counter_calc_method) uses frequencies alone. Its default `SkipTest` excludes validation rows, while `Full` includes their category counts.
 
-## What if the encoding changes?
+## Should I encode categories before fitting?
 
-Category identity depends on a [stable string representation](https://catboost.ai/docs/en/concepts/faq) across training and prediction. Strings `1` and `1.0` hash differently. The [categorical feature guide](https://catboost.ai/docs/en/features/categorical-features) recommends passing categories directly. Check [export constraints](deployment.md) before changing the one-hot threshold.
+Declare category columns with [`cat_features`](https://catboost.ai/docs/en/concepts/python-reference_pool#cat_features) and pass their values directly. The [categorical feature guide](https://catboost.ai/docs/en/features/categorical-features) advises against one-hot preprocessing because it can affect speed and quality. CatBoost’s `one_hot_max_size` controls when it uses its own one-hot splits instead of category statistics. The threshold is inclusive and normally 2. Ranking defaults to 10, and CPU pairwise scoring losses such as `YetiRankPairwise` do not support one-hot encoding. Check [export constraints](deployment.md) before changing it.
+
+Category identity depends on a [stable string representation](https://catboost.ai/docs/en/concepts/faq) across training and prediction. Strings `1` and `1.0` hash differently. For pandas users, the [speed guide](https://catboost.ai/docs/en/concepts/speed-up-training#pandas-instead-of-objects) recommends the `category` dtype to reduce preprocessing time compared with `object`.

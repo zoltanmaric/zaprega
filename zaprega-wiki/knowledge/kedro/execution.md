@@ -14,6 +14,8 @@ Start with the [registered workflow](pipelines.md#organising-public-pipelines). 
 
 When selecting from several inputs, one selected path can still produce another selected input. Inspect the resulting slice.
 
+After a failure, look for the runner's suggested `--from-nodes` argument. It starts at the nearest nodes with persisted inputs and can include a completed step whose output only lived in memory. Before reusing saved inputs, check that they belong to the run you intend to resume. [Kedro 1.8.0 runner](https://github.com/kedro-org/kedro/blob/1.8.0/kedro/runner/runner.py#L305-L346) · [Release check](sources.md#capability-audit)
+
 ## Can an existing result be stale?
 
 Yes. Missing-output selection checks existence. It can skip a calculation even when its parameters changed. The [slicing tutorial](https://docs.kedro.org/en/1.8.0/build/slice_a_pipeline/) calls `run_only_missing()`. In [Kedro 1.8.0](https://github.com/kedro-org/kedro/blob/1.8.0/kedro/runner/runner.py#L60-L101) use `run(..., only_missing_outputs=True)`. For outputs the runner returns, call `.load()` on each dataset object.

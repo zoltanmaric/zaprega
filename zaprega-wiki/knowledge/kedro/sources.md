@@ -15,3 +15,12 @@ The revisit compared the original paths with the [versioned sitemap](https://doc
 - [Preview and Workflow evidence](previews.md) uses Kedro-Viz 12.6.0 documentation. The [caption and renderer checks](previews.md#what-does-previewing-first-96-rows-mean) use tagged source and package exports. They cover code inspection only. The product preview guidance describes design choices for reproducible examples.
 
 The revisit checked selected passages, implementation details and examples. The path comparison measures coverage only. The original review treated upstream examples as documentation and inspected implementation selectively. Neither review covered external course videos, complete third-party manuals or production cloud trials.
+
+## Capability audit
+
+The audit revisited the 1.8.0 [factory guide](https://docs.kedro.org/en/1.8.0/catalog-data/how_to_use_dataset_factories/), [namespace guide](https://docs.kedro.org/en/1.8.0/build/namespaces/) and [checkpoint recipes](https://docs.kedro.org/en/1.8.0/catalog-data/how_to_use_partitioned_and_incremental_datasets/). It inspected the Kedro 1.8.0 and `kedro-datasets` 10.0.0 release packages and ran local checks with Python 3.14 and filesystem-backed JSON.
+
+- [Catalog resolver](https://github.com/kedro-org/kedro/blob/1.8.0/kedro/io/catalog_config_resolver.py) — One factory created a name-derived file path. An explicit key saved to its own path.
+- [Pipeline constructor and name mapping](https://github.com/kedro-org/kedro/blob/1.8.0/kedro/pipeline/pipeline.py) — Two copies of a graph shared the mapped input and used different parameters and intermediates. Turning off dataset prefixes kept the catalog keys while changing node names.
+- [Runner recovery](https://github.com/kedro-org/kedro/blob/1.8.0/kedro/runner/runner.py#L305-L346) — The sequential runner suggested different starting nodes for the same failure when the preceding output switched between memory and file storage. The checks inspected the suggestions.
+- [IncrementalDataset 10.0.0](https://pypi.org/project/kedro-datasets/10.0.0/) — In the release's `_list_partitions` and `confirm`, the custom comparator filters candidates and confirmation selects the last sorted path. A fresh adapter confirmed the repeated load with numeric comparison.

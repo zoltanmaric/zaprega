@@ -1,14 +1,29 @@
-# Which checkpoint earned this score?
+# Tracking training runs and models
 
 A run records an execution. One training run can produce many checkpoints. MLflow 3 gives each logged model its own ID and stores its files under the experiment. Listing the run’s artifacts can therefore miss the model. Keep the URI returned by `log_model(name=...)`. [Migration guide](https://mlflow.org/docs/latest/ml/mlflow-3/#model-artifacts-storage-location)
 
+## What can I capture from an existing fit?
+
+The [tracking quickstart](https://mlflow.org/docs/latest/ml/tracking/quickstart/#step-3---train-a-model-with-mlflow-autologging) starts with framework-specific autologging before the fit. Use the [integration’s capture list](https://mlflow.org/docs/latest/ml/tracking/autolog/#supported-libraries) to check which fit API, metrics and artifacts it covers. `mlflow.autolog()` enables supported integrations together. A framework-specific call takes precedence, including defaults for its omitted arguments. [MLflow 3.18.2 configuration](https://github.com/mlflow/mlflow/blob/v3.18.2/mlflow/tracking/fluent.py#L3621-L3671)
+
+- Use `set_experiment` to group related runs. For supported fits, autologging can create and close a run. Open `start_run()` yourself when you need to attach custom metrics or input revisions to that fit. With `exclusive=True`, a user-created active run makes supported patches skip automatic capture. [Run setup](https://mlflow.org/docs/latest/ml/tracking/quickstart/#step-1---set-up-mlflow) · [Autologging bypass in 3.18.2](https://github.com/mlflow/mlflow/blob/v3.18.2/mlflow/utils/autologging_utils/safety.py#L375-L404)
+- For scikit-learn fits, `mlflow.sklearn.autolog()` captures estimator parameters, training scores and the fitted model. Log the validation metric explicitly when its calculation or dataset association matters. [scikit-learn API](https://mlflow.org/docs/latest/api_reference/python_api/mlflow.sklearn.html#mlflow.sklearn.autolog)
+- `mlflow.pytorch.autolog()` hooks Lightning’s `Trainer.fit`. For a custom PyTorch loop, call `log_metrics(..., step=epoch)` and the flavor’s `log_model` explicitly. The PyTorch guide’s introductory example incorrectly claims automatic capture for a native loop. Its manual logging section agrees with the hooks in 3.18.2. [Manual logging](https://mlflow.org/docs/latest/ml/deep-learning/pytorch/#manual-logging) · [Fit hooks](https://github.com/mlflow/mlflow/blob/v3.18.2/mlflow/pytorch/__init__.py#L1484-L1504)
+- For a direct CatBoost fit, log parameters and scores explicitly and use `mlflow.catboost.log_model` to package the model. The [CatBoost flavor](https://mlflow.org/docs/latest/api_reference/python_api/mlflow.catboost.html#mlflow.catboost.log_model) handles model packaging. The [3.18.2 automatic integration map](https://github.com/mlflow/mlflow/blob/v3.18.2/mlflow/tracking/fluent.py#L3760-L3806) has no CatBoost fit integration.
+
 ## Which trial should I repeat?
 
-Group trials under a parent run with `start_run(nested=True)`. Put each trial’s parameters, metrics and diagnostic plots on its child. Search runs by `tags.mlflow.parentRunId`. Quote parameter values even for numbers, as in `params.depth = '6' AND metrics.rmse < 2`. [Child runs](https://mlflow.org/docs/latest/ml/traditional-ml/tutorials/hyperparameter-tuning/part1-child-runs/) · [Run filters](https://mlflow.org/docs/latest/ml/search/search-runs/#2---searching-by-params)
+For `GridSearchCV` or `RandomizedSearchCV`, scikit-learn autologging records the search in a parent run and creates child runs for the best five parameter sets by default. Use the parent’s `cv_results.csv` for the whole search or set `max_tuning_runs=None` when every candidate needs a child run. For multiple scorers, the limit follows the first scorer’s rank column, which can differ from the refit criterion. [scikit-learn API](https://mlflow.org/docs/latest/api_reference/python_api/mlflow.sklearn.html#mlflow.sklearn.autolog) · [3.18.2 check](sources.md#fit-capture-and-trial-coverage)
 
-For a repeatable training command, an [MLflow Project](https://mlflow.org/docs/latest/ml/projects/#project-components) describes entry points, inputs and environment. Record the code revision and exact input versions alongside the trial. Check the [autologging integration](https://mlflow.org/docs/latest/ml/tracking/autolog/#autolog-pytorch) for the training API in use. For example, the [PyTorch guide](https://mlflow.org/docs/latest/ml/deep-learning/pytorch/) distinguishes Lightning training from a custom loop that needs explicit logging.
+For a custom sweep, open a parent run and start each trial inside it with `start_run(nested=True)`. Put each trial’s parameters, metrics and diagnostic plots on its child. Search runs by `tags.mlflow.parentRunId`. Quote parameter values even for numbers, as in `params.depth = '6' AND metrics.rmse < 2`. [Child runs](https://mlflow.org/docs/latest/ml/traditional-ml/tutorials/hyperparameter-tuning/part1-child-runs/) · [Run filters](https://mlflow.org/docs/latest/ml/search/search-runs/#2---searching-by-params)
+
+For a repeatable training command, an [MLflow Project](https://mlflow.org/docs/latest/ml/projects/#project-components) describes entry points, inputs and environment. Record the code revision and exact input versions alongside the trial.
 
 **Searching by tag?** The [search guide](https://mlflow.org/docs/latest/ml/search/search-models/#key-differences-from-search_runs) rules out tag filters, but the [tracking example](https://mlflow.org/docs/latest/ml/tracking/tracking-api/#searching-and-querying-logged-models) uses them. In [3.18.2’s SQL store](sources.md), `search_logged_models` checks tags on the logged model. A tag on its parent run alone will not match.
+
+## What resources did the fit use?
+
+Use built-in system metrics for CPU, memory, disk, network and supported GPUs. `start_run(log_system_metrics=True)` enables them for one run and overrides the global setting. Install `psutil` and the GPU backend if needed. The default sampling interval is ten seconds. A run can end before the monitor publishes its first sample. For short runs, shorten the interval and check the recorded history. [System metrics guide](https://mlflow.org/docs/latest/ml/tracking/system-metrics/) · [3.18.2 monitor loop](https://github.com/mlflow/mlflow/blob/v3.18.2/mlflow/system_metrics/system_metrics_monitor.py#L119-L146)
 
 ## Can I recover the same rows?
 

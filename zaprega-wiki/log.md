@@ -146,3 +146,7 @@ The [parcel example](guides/mlops/data.md#what-can-a-scan-tell-us-at-prediction-
 ## 2026-12-21 · marimo notebooks
 
 The [marimo manual](knowledge/marimo/index.md) connects [exploratory analysis](knowledge/marimo/exploration.md) to native table selection, linked charts and controls for expensive queries. [Replay checks](knowledge/marimo/sources.md) show why clearing a chart selection can return every row and how a valid query can lose its dependency on a frame.
+
+## 2026-12-21 · Finding built-in features from a task
+
+The [MLOps guide](guides/mlops/index.md) connects exploration to reusable calculations. The [Kedro](knowledge/kedro/execution.md), [MLflow](knowledge/mlflow/ml-tracking.md) and [CatBoost](knowledge/catboost/scoring.md) notes cover restart suggestions, trial capture and saved-model comparisons. [TensorFlow Data Validation](knowledge/tensorflow-data-validation/schema.md) can sample failing rows. [ML Metadata](knowledge/ml-metadata/lineage.md) can trace their dataset downstream. The [APM guide](guides/microsoft-apm.md) distinguishes local drift from an upstream update.

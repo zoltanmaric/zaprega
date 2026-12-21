@@ -10,6 +10,14 @@ Google Cloud Architecture Center, [MLOps: Continuous delivery and automation pip
 | [Pipeline delivery](https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning#mlops_level_2_cicd_pipeline_automation), Figures 4–5, integration and delivery tests | [Which release changed?](delivery.md) |
 | [Design considerations](https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning#design_considerations) | [Which services does Google suggest?](delivery.md#how-does-google-map-this-onto-its-platform) |
 
-Coverage includes the article text, captions and surrounding explanations of the figures. The shop, identifiers, acceptance rule and numbers are worked examples for this reading. The platform mapping reports the article's recommendations. No cloud resources were provisioned, and the linked product manuals and further reading were outside this ingestion.
+Coverage includes the article text, captions and surrounding explanations of the figures. The shop, identifiers, acceptance rule and numbers are worked examples for this reading. The platform mapping reports the article's recommendations. The initial article review excluded product manuals and further reading.
+
+## Targeted product reference checks
+
+The discovery audit checked three linked product references. These checks cover documented behavior. No cloud resources were provisioned.
+
+- [Agent Platform Pipelines, Track the lineage of ML artifacts](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/pipelines/introduction#track_the_lineage_of_ml_artifacts) describes the lineage graph and the metadata store for each project and region.
+- [Cloud Deploy, What goes into a custom target?](https://docs.cloud.google.com/deploy/docs/custom-targets#what_goes_into_a_custom_target) describes user-provided deployment tasks and supported promotion and approvals.
+- [Feature Store, Serve historical feature values](https://docs.cloud.google.com/gemini-enterprise-agent-platform/machine-learning/featurestore/latest/serve-historical-features) marks offline serving Preview and documents registered BigQuery data and distinct timestamps per entity.
 
 [Back to the framework](index.md)

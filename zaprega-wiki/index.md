@@ -13,36 +13,35 @@
 
 These guides combine several sources to answer an engineering question. For one author's framework or a tool's behaviour, start with the [source collections](#knowledge).
 
-- [Machine learning operations](guides/mlops/index.md) — How does exploratory data analysis (EDA) shape a feature? When should a new scan trigger a prediction, a fit or a code change? Trace a customer alert to a worker and test recovery after an incompatible release.
+- [Machine learning operations](guides/mlops/index.md) — Use exploratory data analysis (EDA) to inspect records behind a chart and test feature availability at prediction time. Choose between prediction, retraining and a code release. Trace an alert and verify rollback.
 - [Preparing and verifying an ML release](guides/mlops/release.md) — Decide what to publish and what to compute per request. Trace a prediction to its inputs and distinguish fresh-process serving checks from data validation and predictive evaluation.
 - [Medallion architecture](guides/medallion/index.md) — A pattern for organizing data by stage of processing. What can readers trust in bronze, silver and gold? Choose what to retain, retry or reuse, then follow a weekly delivery report through a correction.
-- [Microsoft Agent Package Manager](guides/microsoft-apm.md) — Compare locked installs, frozen checks and updates. Find how APM compiles instructions, why patch export can miss generated content and what package governance controls.
+- [Microsoft Agent Package Manager](guides/microsoft-apm.md) — Trace a deployed file or indirect dependency, explain target selection and verify compiled instructions. Distinguish locked installs, upstream updates and local drift. Check patch export limits and package governance.
 - [Naming functions and domain types](guides/naming-functions-and-types.md) — How often do developers choose the same identifier? Compare naming experiments, typed workflow examples and Python conventions before choosing a verb and result type.
 
 ## Knowledge
 
 ### Machine learning operations
 
-- [Google Cloud MLOps](knowledge/google-cloud-mlops/index.md) — Trace a shop's returns model through levels 0–2. Distinguish a trigger from approval, locate the two deployment paths and recover a failed fit. [Article coverage](knowledge/google-cloud-mlops/sources.md)
-- [TensorFlow Data Validation](knowledge/tensorflow-data-validation/index.md) — When is a missing label valid? Find a failing slice hidden by a passing total and compare training with serving or yesterday. [Article and checks](knowledge/tensorflow-data-validation/sources.md)
-- [ML Metadata](knowledge/ml-metadata/index.md) — Trace a suspect dataset into dependent models. See why experiment membership, declared inputs and reported use can yield different answers. [Article and checks](knowledge/ml-metadata/sources.md)
-- [TensorFlow SavedModel](knowledge/tensorflow-savedmodel/index.md) — Which files and functions survive export? Diagnose a missing signature when a Python call succeeds and a serving client fails. [Article and checks](knowledge/tensorflow-savedmodel/sources.md)
-- [TFX InfraValidator](knowledge/tfx-infravalidator/index.md) — Did the server load the model and answer a request? Check request shape, deadlines, retries and the warmup copy. [Article and checks](knowledge/tfx-infravalidator/sources.md)
+- [Google Cloud MLOps](knowledge/google-cloud-mlops/index.md) — Use levels 0–2 to identify manual handoffs. Distinguish a training trigger from promotion and find services for orchestration, historical feature retrieval and traffic splitting. [Article coverage](knowledge/google-cloud-mlops/sources.md)
+- [TensorFlow Data Validation](knowledge/tensorflow-data-validation/index.md) — Profile data, sample failing rows and decide when a missing label is valid. Find a failing slice hidden by a passing total and compare training with serving or yesterday. [Article and checks](knowledge/tensorflow-data-validation/sources.md)
+- [ML Metadata](knowledge/ml-metadata/index.md) — Record an execution and its inputs and outputs atomically. Trace a suspect dataset into dependent models and distinguish experiment membership, declared inputs and reported use. [Article and checks](knowledge/ml-metadata/sources.md)
+- [TensorFlow SavedModel](knowledge/tensorflow-savedmodel/index.md) — Choose how to save a model for further training or inference. Inspect the exported signatures when Python succeeds and a serving client fails. [Article and checks](knowledge/tensorflow-savedmodel/sources.md)
+- [TFX InfraValidator](knowledge/tfx-infravalidator/index.md) — Test a model across server versions before publishing it. Distinguish loading from answering a request, check deadlines and retries, and locate the warmup copy. [Article and checks](knowledge/tfx-infravalidator/sources.md)
 
 ### Tools and manuals
 
 - [marimo](knowledge/marimo/index.md) — A reactive Python notebook for exploratory data analysis (EDA). Profile and edit tables, link charts to records, query large inputs, test feature availability, control reruns, pair with an agent and publish interactive apps.
-
-- [MLflow](knowledge/mlflow/index.md) — A platform for tracking experiments, managing model versions and evaluating AI agents. Trace a score to its checkpoint and dataset, identify the deployed model and check which agent traces reached evaluation.
-- [CatBoost](knowledge/catboost/index.md) — A library for predicting outcomes from tables with decision trees. Why can validation beat training loss? Trace category statistics, check time splits and feature selection, reproduce MultiQuantile scores and follow tree selection through to a deployed prediction.
+- [MLflow](knowledge/mlflow/index.md) — Track experiments automatically, compare tuning trials and measure resource use. Trace a score to its checkpoint and dataset, identify the deployed model and check which agent traces reached evaluation.
+- [CatBoost](knowledge/catboost/index.md) — Train decision trees on tables. Handle categories directly, constrain predictions, check time splits and feature selection, reproduce MultiQuantile scores, resume training and compare saved models. Why can validation beat training loss?
 - [Tracing results with Kedro 1.8.0](knowledge/kedro/index.md) — A Python framework for building and running data pipelines. Distinguish a reproducible product example from a specific run in Kedro-Viz. Trace a forecast or batch measurement to contributing records and check that local and published previews agree.
 
 ### Working with Kedro
 
 - [Project configuration](knowledge/kedro/projects.md) — Decide when to adopt a project scaffold and how to tell which environment, configuration overrides and parameters a run used.
-- [Pipeline design](knowledge/kedro/pipelines.md) — Name and register public workflows, share calculations and choose between importing one function and composing a graph.
-- [Execution and recovery](knowledge/kedro/execution.md) — Select part of a graph, compare runners and see why a missing-output run can retain an old result. Compare [lazy partition loading and incremental checkpoints](knowledge/kedro/partitions.md) when files arrive late.
-- [Datasets and validation](knowledge/kedro/catalog.md) — Resolve catalog entries, enforce Pandera contracts and identify DVC or Delta Lake versions. Check when [filtered files pass the checkpoint](knowledge/kedro/partitions.md#will-a-rejected-file-be-retried).
+- [Pipeline design](knowledge/kedro/pipelines.md) — Register workflows, share a function or run the same graph with different inputs and settings.
+- [Execution and recovery](knowledge/kedro/execution.md) — Resume a failed run from saved inputs, compare runners and see why a missing-output run can retain an old result. Compare [lazy partition loading and incremental checkpoints](knowledge/kedro/partitions.md) when files arrive late.
+- [Datasets and validation](knowledge/kedro/catalog.md) — Avoid repetitive catalog entries with dataset factories, enforce Pandera contracts and identify DVC or Delta Lake versions. Check when [filtered files pass the checkpoint](knowledge/kedro/partitions.md#will-a-rejected-file-be-retried).
 - [Development and extensions](knowledge/kedro/development.md) — Debug a failing input in a notebook, choose between adapters and hooks, and see which input revisions MLflow misses when tracking saves.
 - [Deployment](knowledge/kedro/deployment.md) — Check what enters the configuration archive, validate storage between scheduled tasks and compare Docker image selection with Azure ML job definitions.
 - [Python API](knowledge/kedro/api.md) — Inspect project snapshots, retrieve adapters or loaded values, and check session lifetimes. Includes discrepancies between the 1.8.0 documentation and observed behavior.
@@ -50,7 +49,6 @@ These guides combine several sources to answer an engineering question. For one 
 ### Manual coverage
 
 - [marimo 0.26.1 manual and checks](knowledge/marimo/sources.md) — Compare the navigation with the source tree. See when DuckDB loses a dependency, why a slider override fails and which tests pytest collects.
-
 - [MLflow manual and review limits](knowledge/mlflow/sources.md) — Find the 357-page review scope, a batch prediction test and source checks that resolve conflicting guidance on workspace access and tag filters.
 - [CatBoost manual and review limits](knowledge/catboost/sources.md) — Identifies the English edition, the scope of the 450-page review, the MultiQuantile runtime check and swapped navigation labels for uncertainty and ONNX-ML parameters.
 - [Kedro 1.8.0 manual and review limits](knowledge/kedro/sources.md) — Find the nine pages outside the home navigation, including execution diagrams and Marimo. Check the evidence for batch replay, worker hooks and incremental loading.
