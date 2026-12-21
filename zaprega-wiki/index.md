@@ -13,7 +13,7 @@
 
 These guides combine several sources to answer an engineering question. For one author's framework or a tool's behaviour, start with the [source collections](#knowledge).
 
-- [Machine learning operations](guides/mlops/index.md) — When should a new scan trigger a prediction, a fit or a code change? Trace a customer alert to a worker and test recovery after an incompatible release.
+- [Machine learning operations](guides/mlops/index.md) — How does exploratory data analysis (EDA) shape a feature? When should a new scan trigger a prediction, a fit or a code change? Trace a customer alert to a worker and test recovery after an incompatible release.
 - [Preparing and verifying an ML release](guides/mlops/release.md) — Decide what to publish and what to compute per request. Trace a prediction to its inputs and distinguish fresh-process serving checks from data validation and predictive evaluation.
 - [Medallion architecture](guides/medallion/index.md) — A pattern for organizing data by stage of processing. What can readers trust in bronze, silver and gold? Choose what to retain, retry or reuse, then follow a weekly delivery report through a correction.
 - [Microsoft Agent Package Manager](guides/microsoft-apm.md) — Compare locked installs, frozen checks and updates. Find how APM compiles instructions, why patch export can miss generated content and what package governance controls.

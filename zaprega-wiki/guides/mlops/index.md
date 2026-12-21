@@ -5,7 +5,7 @@ MLOps helps teams put a model into use and keep its predictions reliable as data
 Suppose a delivery service predicts late arrivals. At 09:00 workers load model 7. At 10:00 training produces model 8. At 11:00 a customer receives an alert. The training log alone cannot tell you which model made that call.
 
 - [What should run automatically?](automation.md) Separate a code release, retraining and a prediction. Use Google Cloud’s levels 0–2 to choose which handoff to automate and what to test before doing so.
-- [Can we trust the inputs?](data.md) Distinguish a missing label from a missing feature. Compare training with serving, compare two days and catch a feature swap that leaves the distribution unchanged.
+- [Can we trust the inputs?](data.md) Use exploratory data analysis (EDA) to choose a feature and a cutoff check. Compare training with serving and catch a feature swap that leaves the distribution unchanged.
 - [Which model answered?](lineage.md) Trace the alert through the worker, loaded model and training run to the records it used. Check what remains knowable when an alias moves or an input expires.
 - [Should we release the candidate?](release.md) Decide what to package, compare the candidate with the incumbent on the same cases and distinguish server compatibility from numerical agreement and predictive quality.
 - [What if the release goes wrong?](recovery.md) Decide what to measure before labels arrive. Test a limited rollout, recognize partial rollback and check what the customer can retrieve after recovery.

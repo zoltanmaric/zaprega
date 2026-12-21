@@ -4,7 +4,7 @@ Google Cloud describes machine learning operations (MLOps) as the work of gettin
 
 Imagine a shop that predicts which orders will be returned. Each morning it scores new orders. Each month a new group of orders finishes its return window. Occasionally a developer changes how the system calculates a customer's return rate. Those three events call for different work.
 
-- [Which level describes this system?](levels.md) Follow the shop from experiment to prediction. See why an automated endpoint can coexist with a manual training process and where continuous training begins.
+- [Which level describes this system?](levels.md) See how exploratory data analysis shapes the shop’s training examples and what becomes reusable at Level 1. See why an automated endpoint can coexist with a manual training process and where continuous training begins.
 - [Should a new batch start training or stop it?](validation.md) Distinguish an invalid input from a changing population. Compare the candidate with the incumbent, then test it on a share of live traffic.
 - [What belongs in each store?](records.md) Reconstruct the customer's features, the execution that produced a model and the version that could replace it. Find where recovery evidence ends.
 - [What happens after a code change?](delivery.md) Follow the build through staging, the next fit and a limited rollout. Identify failures a unit test, a load test and production monitoring each catch.

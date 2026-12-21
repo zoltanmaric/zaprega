@@ -134,3 +134,7 @@ The [MLOps](guides/mlops/index.md) and [Medallion](guides/medallion/index.md) gu
 ## 2026-12-17 · SavedModel verification
 
 A [literal list](knowledge/tensorflow-savedmodel/sources.md#cli-inputs) passes the input parser used by TensorFlow 2.16.1. A NumPy constructor fails before the command can test the exported signature. A [standard export fingerprint](knowledge/tensorflow-savedmodel/sources.md#fingerprint) can stay unchanged when the vocabulary file changes.
+
+## 2026-12-21 · Exploratory data analysis in MLOps
+
+The [parcel example](guides/mlops/data.md#what-can-a-scan-tell-us-at-prediction-time) follows a delayed scan from exploration to a feature, a cutoff check and a predictive comparison. [Google Cloud’s Level 1](knowledge/google-cloud-mlops/levels.md#level-1) explains which calculations to share across experiments and production.
