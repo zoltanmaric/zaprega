@@ -1,6 +1,12 @@
 # What should run automatically?
 
-A delivery service receives parcel scans throughout the day. A scan changes the prediction inputs. Confirmed arrivals supply labels for a later fit. Changing the code that turns scans into elapsed minutes changes the calculation itself. Use [Google Cloud’s levels](../../knowledge/google-cloud-mlops/levels.md) to identify the manual handoff that costs the team time.
+## How much automation is useful?
+
+Start with the handoff that slows the team down. [Google Cloud’s levels](../../knowledge/google-cloud-mlops/levels.md) distinguish three choices.
+
+- When releases are rare and the problem is stable, a [manual fit and handoff](../../knowledge/google-cloud-mlops/levels.md#level-0) can be enough.
+- When fresh labels repeatedly justify another fit with the same logic, [automate the training pipeline](../../knowledge/google-cloud-mlops/levels.md#level-1). [Validate inputs and candidates](../../knowledge/google-cloud-mlops/validation.md) before promotion.
+- When the workflow itself changes frequently, [automate testing and delivery of the pipeline](../../knowledge/google-cloud-mlops/levels.md#level-2). Production approval can remain manual.
 
 ## What happened to the parcel?
 

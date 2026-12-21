@@ -12,7 +12,7 @@ Kedro is a Python framework for building and running data pipelines. Teams conne
 ## How should the workflow fit together?
 
 - [Project setup and configuration](projects.md) — Choose an embedded or scaffolded project. Trace OmegaConfigLoader overrides and typed parameters to the values a named run sees.
-- [Pipeline registration and reuse](pipelines.md) — Choose public workflows and diagnose missing discovery entries. Share a calculation, connect graphs, or run two copies with separate inputs and settings through pipeline namespaces and mappings.
+- [How to design a Kedro project](pipelines.md#how-to-design-a-kedro-project) — Choose pipelines, tags, namespaces or dataset layers. Decide what to register and persist, diagnose missing discovery entries and reuse graphs with different settings.
 - [Naming a public step](pipelines.md#naming-a-public-step) — Can callers tell what one output row represents? See a delivery-day request expand into quarter hours and a misleading name expose a redundant step.
 - [Storage and versions](catalog.md) — Avoid repeating catalog entries with dataset factories and inspect which rule or exception matched a name. Check a cache in a fresh process and trace which version a reader loaded.
 - [Validation](catalog.md#enforcing-a-contract) — Choose a Pandera catalog check or an explicit validation node. Check whether a failed gate can actually stop a downstream write.

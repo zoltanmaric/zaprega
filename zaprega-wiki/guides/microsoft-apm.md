@@ -8,9 +8,11 @@ Use `apm view --file PATH` for one deployed file. It looks up the exact path in 
 
 Patch export maps edits to verbatim deployments back to upstream files. A compiled instruction may combine inputs, so its owner can be identifiable even when there is no patchable source mapping. [Patch export](https://microsoft.github.io/apm/reference/cli/export-patch/)
 
-## Where do instructions land?
+## How should shared instructions reach a project?
 
-Use `apm targets` to see which harnesses APM detects and why. Set `targets:` in the manifest to make team output independent of local tool directories. Use `apm compile --dry-run` to preview placement and `apm compile --root DIR` to write the actual text for comparison in a scratch directory. APM 0.39.2 already supports `compilation.agents_md.mode: managed_section` to regenerate only the marked block in a handwritten `AGENTS.md`. Copper Sushi’s scratch comparison checks its own shared section. [Targets](https://microsoft.github.io/apm/reference/cli/targets/) · [Compile](https://microsoft.github.io/apm/reference/cli/compile/) · [0.39.2 managed section](https://github.com/microsoft/apm/blob/v0.39.2/src/apm_cli/compilation/managed_section.py) · [Copper Sushi adoption](../sources/copper-sushi-adoption.md)
+Choose the output by who maintains the file. For a generated file, let [APM compile](https://microsoft.github.io/apm/reference/cli/compile/) the instructions for the target. For a handwritten file, use a managed section if APM can own that block. If the project needs to review or integrate the text itself, compile to a scratch directory.
+
+Use `apm targets` to see which harnesses APM detects and why. Set `targets:` in the manifest to make team output independent of local tool directories. Preview placement with `apm compile --dry-run`. For the actual text use `apm compile --root DIR`. In APM 0.39.2, `compilation.agents_md.mode: managed_section` regenerates only the marked block in `AGENTS.md`. Copper Sushi’s scratch comparison checks its own shared section. [Targets](https://microsoft.github.io/apm/reference/cli/targets/) · [Compile](https://microsoft.github.io/apm/reference/cli/compile/) · [0.39.2 managed section](https://github.com/microsoft/apm/blob/v0.39.2/src/apm_cli/compilation/managed_section.py) · [Copper Sushi adoption](../sources/copper-sushi-adoption.md)
 
 ## Which kind of change should CI catch?
 

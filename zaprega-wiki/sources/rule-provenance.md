@@ -58,6 +58,16 @@ The [first marimo ingestion](https://github.com/zoltanmaric/zaprega/tree/488fcd9
 
 During the [marimo revision](https://github.com/zoltanmaric/zaprega/blob/b8f9c0d6d81c773d5c8fa73b1e09dc0d241d14c9/zaprega-wiki/knowledge/marimo/index.md), a fresh agent starting at the vault index found supported choices for five tasks without feature names. They covered selecting measurements, deferring queries, linking a chart to a table, navigating one report and refreshing a snapshot. This checks those routes. The two reviews used different tasks and cannot establish a change in success rate.
 
+### Choosing between built-in approaches
+
+On 2026-12-21 the owner asked for explicit guidance on how and when to use a tool. In a wiki-only trial, fresh Terra and Luna agents started at the vault index with a forecasting workflow design question. The question mentioned tags and pipelines. It asked for a design, with a general instruction to cite pertinent sections. Only the follow-up explicitly asked whether Kedro had a section on this choice.
+
+Both models understood overlapping tags on [the original wiki](https://github.com/zoltanmaric/zaprega/tree/85742ee4b474b6df8681b7cd14e64b86ab40cfbe/zaprega-wiki) and [the first audit](https://github.com/zoltanmaric/zaprega/tree/e8f2258bba743dd0de09c413dd5cf1cb6d2d1c2b/zaprega-wiki). Neither cited the [grouping guide](https://docs.kedro.org/en/1.8.0/deploy/nodes_grouping/) in either answer. With a comparison in the Kedro index, Terra cited it immediately and Luna missed it. With the same comparison on the pipeline page, Terra cited it immediately and Luna on follow-up.
+
+With the [revised design section](../knowledge/kedro/pipelines.md#how-to-design-a-kedro-project) linked from both indexes, both first answers cited the guide and distinguished graph composition, overlapping selections and dataset layers. One run per model and version tests this route. It cannot isolate the effect of the links from the revised text or establish a general success rate.
+
+A separate question named no grouping mechanism and requested no citations. Both agents composed shared scoring into a nightly fit and a standalone run on a saved model. When the requirement changed to inspecting overlapping sets without another run, both chose tags. Luna incorrectly ruled out namespace selection for execution. After the note distinguished visual inspection from running a selection and linked the namespace option, a fresh Luna replay distinguished inspection from execution but supplied an invalid wiki URL and did not discuss namespace selection. That last claim remains untested in the replay.
+
 ## Discover before building
 
 The owner requested a [shared discovery rule](../../.apm/instructions/implementation-boundaries.instructions.md) after two cases in Copper Sushi. Work on [the Forecast Observatory](https://github.com/zoltanmaric/coppersushi/pull/431) duplicated a price fetch already handled by a collector. A later preview used a temporary server before checking the [documented development command](https://github.com/zoltanmaric/coppersushi/blob/9f4d68215a65583414304abab39a72c081eb86b5/README.md#mapbox-token). The server already served local map assets against published data. Forecasts needed its own route. Both cases came from one repository.

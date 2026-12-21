@@ -10,7 +10,7 @@ CatBoost is a machine learning library for making predictions from tables, such 
 
 ## Why did the score change?
 
-- [Validation](validation.md) — Does preserving time order prevent leakage? Choose folds, leave gaps for delayed labels and check how a parameter search uses them.
+- [Validation](validation.md) — Does preserving time order prevent leakage? Choose a fixed cutoff, expanding windows or custom folds for delayed labels. Check which split a parameter search actually uses.
 - [Model selection](model-selection.md) — Why did fewer trees survive than the training log shows? Separate early stopping from choosing the saved iteration.
 - [Scoring](scoring.md) — Compare two saved models on the same rows without refitting. Get the original learning curve or recompute metrics across tree counts. Check raw scores, weights, callbacks and `score()` for quantile outputs.
 

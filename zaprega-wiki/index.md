@@ -5,7 +5,7 @@
 - [Improving an agent harness](harness-engineering.md) — Trace a failure to the tool, instruction or feedback that shaped it. Choose a domain type at the call site, replay a change with controls and verify longer tasks.
 - [Design and review handoffs](design-and-review-handoffs.md) — What should survive a prototype? Decide where to keep requirements, test a spec with a fresh reader, trace review claims to code and judge whether delegation earns its cost.
 - [Sharing a harness across repositories](harness-distribution.md) — Why package Zaprega as a project dependency? Compare alternatives, follow a local improvement upstream and identify scripts and runtime assumptions that must travel with a skill.
-- [Wiki memory across projects](wiki-memory.md) — Decide what to record, which vault and checkout own it, and how to cite shared evidence. Choose between recording one finding and ingesting a manual. Test whether an agent can discover a tool’s built-in features from a task.
+- [Wiki memory across projects](wiki-memory.md) — Decide what to record, which vault and checkout own it, and how to cite shared evidence. Choose between recording one finding and ingesting a manual. Test whether an agent can discover built-in features and apply the author’s design guidance.
 
 [Knowledge log](log.md) — Find when a decision changed and follow the dated entry to the relevant guide, source or experiment across the wiki.
 
@@ -16,7 +16,7 @@ These guides combine several sources to answer an engineering question. For one 
 - [Machine learning operations](guides/mlops/index.md) — Use exploratory data analysis (EDA) to inspect records behind a chart and test feature availability at prediction time. Choose between prediction, retraining and a code release. Trace an alert and verify rollback.
 - [Preparing and verifying an ML release](guides/mlops/release.md) — Decide what to publish and what to compute per request. Trace a prediction to its inputs and distinguish fresh-process serving checks from data validation and predictive evaluation.
 - [Medallion architecture](guides/medallion/index.md) — A pattern for organizing data by stage of processing. What can readers trust in bronze, silver and gold? Choose what to retain, retry or reuse, then follow a weekly delivery report through a correction.
-- [Microsoft Agent Package Manager](guides/microsoft-apm.md) — Trace a deployed file or indirect dependency, explain target selection and verify compiled instructions. Distinguish locked installs, upstream updates and local drift. Check patch export limits and package governance.
+- [Microsoft Agent Package Manager](guides/microsoft-apm.md) — Trace a deployed file or indirect dependency, choose generated or handwritten instructions and verify the compiled result. Distinguish locked installs, upstream updates and local drift. Check patch export limits and package governance.
 - [Naming functions and domain types](guides/naming-functions-and-types.md) — How often do developers choose the same identifier? Compare naming experiments, typed workflow examples and Python conventions before choosing a verb and result type.
 
 ## Knowledge
@@ -39,7 +39,7 @@ These guides combine several sources to answer an engineering question. For one 
 ### Working with Kedro
 
 - [Project configuration](knowledge/kedro/projects.md) — Decide when to adopt a project scaffold and how to tell which environment, configuration overrides and parameters a run used.
-- [Pipeline design](knowledge/kedro/pipelines.md) — Register workflows, share a function or run the same graph with different inputs and settings.
+- [Pipeline design](knowledge/kedro/pipelines.md#how-to-design-a-kedro-project) — Choose pipelines, tags, namespaces or Viz layers. Decide which workflows to register, which handoffs to persist and how to reuse a graph with different settings.
 - [Execution and recovery](knowledge/kedro/execution.md) — Resume a failed run from saved inputs, compare runners and see why a missing-output run can retain an old result. Compare [lazy partition loading and incremental checkpoints](knowledge/kedro/partitions.md) when files arrive late.
 - [Datasets and validation](knowledge/kedro/catalog.md) — Avoid repetitive catalog entries with dataset factories, enforce Pandera contracts and identify DVC or Delta Lake versions. Check when [filtered files pass the checkpoint](knowledge/kedro/partitions.md#will-a-rejected-file-be-retried).
 - [Development and extensions](knowledge/kedro/development.md) — Debug a failing input in a notebook, choose between adapters and hooks, and see which input revisions MLflow misses when tracking saves.

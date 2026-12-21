@@ -2,6 +2,12 @@
 
 Statistics describe one batch. A schema describes what future batches must satisfy. Infer a draft with `infer_schema(stats)`, review it and keep the approved version for the next batch. Relearning the rules from each incoming batch can make an error look normal.
 
+## Which check should I use?
+
+- For an unfamiliar batch, [profile the relevant population](statistics.md) before choosing rules.
+- For a broken contract, validate against the reviewed schema. If a field is legitimately absent in serving, [scope that rule to training](#is-a-missing-label-expected). To identify individual failures, [inspect records by anomaly](#investigate-a-new-code).
+- For a change in the mix of otherwise valid values, [compare two populations](comparisons.md). Choose training versus serving for skew, or successive batches for drift.
+
 ## Review what the sample implies
 
 The [inference example](https://www.tensorflow.org/tfx/data_validation/get_started#inferring_a_schema_over_the_data) distinguishes three questions about `payment_type`.

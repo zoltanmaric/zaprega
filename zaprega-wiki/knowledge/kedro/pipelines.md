@@ -2,6 +2,17 @@
 
 A node binds a callable to dataset names. A list of input names supplies positional arguments. A dictionary maps Python argument names to catalog names. For a dictionary output, the keys refer to the function’s returned mapping and the values name the output datasets. One side may be empty, for example when reading an external service. If a reader needs to see the service response, give it a named output and declare its downstream consumers. Kedro derives order from those dependencies. Two producers claiming the same logical output, or a cycle, make the pipeline invalid. [Nodes](https://docs.kedro.org/en/1.8.0/build/nodes/) · [Pipeline API](https://docs.kedro.org/en/1.8.0/api/pipeline/kedro.pipeline.Pipeline/)
 
+## How to design a Kedro project
+
+Start with what needs to run together. Kedro’s [node grouping guide](https://docs.kedro.org/en/1.8.0/deploy/nodes_grouping/) compares pipelines, tags and namespaces. A workflow can use all three.
+
+- **Compose related steps** as a [pipeline](#sharing-functions-and-composing-graphs) when they share dependencies. [Register it](#organising-public-pipelines) when callers need a named entry point. Internal pipelines can stay unregistered.
+- **Select overlapping work** with tags. A node can have several tags. Inspecting a tag in Viz runs nothing. Running a tag selection executes each selected node in full. If callers need only part of its calculation, separate that work into another node. [How to slice a pipeline](https://docs.kedro.org/en/1.8.0/build/slice_a_pipeline/)
+- **Show a hierarchy** that expands in Viz or reuse a graph with different names and parameters through [namespaces](#sharing-functions-and-composing-graphs). For a [partial run](deployment.md#choose-and-validate-task-boundaries), `--namespaces` selects a group and its descendants.
+- **Show the processing stage of a dataset** with a [Viz layer](https://docs.kedro.org/projects/kedro-viz/en/stable/kedro-viz_visualisation/#visualise-layers) in its catalog metadata. Layers describe data and do not select nodes for execution.
+
+Before [running a subset](execution.md), check that inputs from skipped steps can be loaded. When groups run in separate processes, persist the handoffs and [validate the actual task boundaries](deployment.md#choose-and-validate-task-boundaries). An in-memory connection that works in the full graph can fail across jobs.
+
 ## Naming a public step
 
 Read the typed signature as a sentence. Given these inputs, what does the function do, and what can its caller assume about the result? For a collection or table, ask what one item or row represents. A pure function can use a precise verb such as `select`. A result type can carry the unit or state that gives the operation meaning. [Naming research and functional domain modeling](../../guides/naming-functions-and-types.md)
@@ -44,6 +55,4 @@ A factory dedicated to a single named stage can use the same name as its namespa
 
 To run the same graph twice, wrap it in a `Pipeline` with a different namespace for each instance. Use the built-in `inputs`, `outputs` and `parameters` mappings to connect each copy to its caller. Inputs can map only free inputs. Outputs can also expose an intermediate. Unmapped datasets and individual parameter names get the prefix by default. A node that reads the entire `parameters` dataset still receives the full mapping. Keep the default prefix when copies need distinct internal keys. Use `prefix_datasets_with_namespace=False` when grouping should preserve existing catalog keys. [Modular pipelines](https://docs.kedro.org/en/1.8.0/build/modular_pipelines/) · [Namespaces](https://docs.kedro.org/en/1.8.0/build/namespaces/) · [Release check](sources.md#capability-audit)
 
-Node-level namespaces group labels visually. Tags select overlapping sets of nodes. For deployment, check the actual dependencies and storage at every group boundary. [Namespaces](https://docs.kedro.org/en/1.8.0/build/namespaces/) · [Deployment](deployment.md)
-
-See the [batch trace](tracing.md#worked-batch-trace) for a runnable example of named inputs. Before [running a subset](execution.md), check which connections become external inputs.
+See the [batch trace](tracing.md#worked-batch-trace) for a runnable example of named inputs.

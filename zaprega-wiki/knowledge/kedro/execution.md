@@ -1,6 +1,6 @@
 # Which steps will run again?
 
-Start with the [registered workflow](pipelines.md#organising-public-pipelines). In the [batch example](tracing.md#worked-batch-trace), running only `summarise` requires `eligible_records`. The archive and cutoff alone cannot supply that input unless the selection step runs too.
+Start with the [registered workflow](pipelines.md#organising-public-pipelines). For repeated selections, [choose a grouping](pipelines.md#how-to-design-a-kedro-project). In the [batch example](tracing.md#worked-batch-trace), running only `summarise` requires `eligible_records`. The archive and cutoff alone cannot supply that input unless the selection step runs too.
 
 ## Starting partway through
 

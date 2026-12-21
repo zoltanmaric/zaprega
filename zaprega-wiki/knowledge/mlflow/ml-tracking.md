@@ -1,6 +1,10 @@
 # Tracking training runs and models
 
-A run records an execution. One training run can produce many checkpoints. MLflow 3 gives each logged model its own ID and stores its files under the experiment. Listing the run’s artifacts can therefore miss the model. Keep the URI returned by `log_model(name=...)`. [Migration guide](https://mlflow.org/docs/latest/ml/mlflow-3/#model-artifacts-storage-location)
+## What should identify a result?
+
+Use a run to compare executions. For a sweep, decide whether you need [every candidate as a run or just its scores](#which-trial-should-i-repeat). For several checkpoints from one fit, [compare logged model IDs on the same validation data](#which-checkpoint-should-i-register). For deployment, record the [registry version the worker loaded](ml-serving.md) because an alias can move.
+
+One training run can produce many checkpoints. MLflow 3 gives each logged model its own ID and stores its files under the experiment. Listing the run’s artifacts can therefore miss the model. Keep the URI returned by `log_model(name=...)`. [Migration guide](https://mlflow.org/docs/latest/ml/mlflow-3/#model-artifacts-storage-location)
 
 ## What can I capture from an existing fit?
 

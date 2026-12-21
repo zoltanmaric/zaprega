@@ -5,7 +5,7 @@ MLflow is an open-source platform for tracking machine learning experiments, man
 ## From training to a prediction
 
 - [Record a fit and compare tuning trials](ml-tracking.md#what-can-i-capture-from-an-existing-fit) Choose framework autologging or explicit logging for a custom loop. Find candidate runs and the full search results, and capture CPU, memory and GPU metrics during training.
-- [Find the checkpoint that earned a score](ml-tracking.md#which-checkpoint-should-i-register) Match model, validation data and metric before applying a release threshold. Check what a dataset digest misses and score saved predictions when labels arrive.
+- [Find the checkpoint that earned a score](ml-tracking.md#what-should-identify-a-result) Choose a run, logged model or registry version. Match model, validation data and metric before applying a release threshold. Check what a dataset digest misses and score saved predictions when labels arrive.
 - [What travels with a model?](ml-flavors.md) Choose a loader and find dependencies that a warm cache can hide.
 - [Which version answered?](ml-serving.md) Identify the registry and workspace, catch a dropped feature and test whether a batch loses rows.
 - [Choose tracking storage and diagnose access](hosting.md) Check SQLite and legacy file-store startup, artifact proxy and direct downloads, and workspace permissions.
