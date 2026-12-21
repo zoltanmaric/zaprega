@@ -36,7 +36,7 @@ for Codex-only consumers.
 
 Use [llm-wiki](.apm/skills/llm-wiki/SKILL.md) for recall, recording and
 maintenance. It loads the [ingestion guide](.apm/skills/llm-wiki/references/ingestion.md)
-when asked to ingest a source or revisit an ingestion.
+when asked to ingest a source, revisit it or review an ingestion.
 
 Project findings belong in the [Zaprega wiki](zaprega-wiki/index.md). In Obsidian, choose **Open folder as vault** and select the primary checkout’s `zaprega-wiki` folder once. Chat links to notes in other worktrees open the local Markdown file by default.
 
