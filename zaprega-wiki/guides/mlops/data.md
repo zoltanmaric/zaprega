@@ -2,6 +2,15 @@
 
 The delivery model predicts whether a parcel will arrive late. Its training rows need a final arrival time to establish the outcome. A live request cannot supply that outcome. Both paths need the promised time and the scans available when the decision is made.
 
+## What can a scan tell us at prediction time?
+
+Use [exploratory data analysis (EDA)](../../knowledge/google-cloud-mlops/levels.md#start-with-one-experiment) to understand what the fields mean, how values vary and which features the data can support. For example, plot the delay between scan and receipt by route in the training data. Suppose a depot records a scan at 08:55 but uploads it at 09:10. A historical join on scan time alone would give a 09:00 prediction information the service lacked.
+
+- **Explore.** The plot and a closer look at that depot can stay in a notebook. Does time since the last known scan help predict late deliveries?
+- **Prepare.** Keep both timestamps. In a [reusable step](../../knowledge/google-cloud-mlops/levels.md#level-1), filter to scans received by the decision time, select the most recent by scan time and compute minutes since it occurred. If none qualifies, leave the wait missing. Zero would mean a scan just happened.
+- **Check the data.** Automatically flag any selected scan received after the cutoff. Test that replaying the 09:00 decision excludes the 08:55 scan.
+- **Evaluate predictions.** Compare models trained with and without the feature on the [same held-out deliveries](release.md#what-did-validation-establish). Count missed late arrivals by route at the same alert budget. Passing the cutoff check leaves the feature’s value an open question.
+
 ## Which differences matter?
 
 | Question | Compare | What to do next |
