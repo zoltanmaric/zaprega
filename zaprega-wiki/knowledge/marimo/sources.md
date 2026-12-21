@@ -15,7 +15,7 @@ Compared the navigation with all 232 Markdown files under `docs/`. The reading i
 
 Resolved 109 API directives to 108 distinct objects in the tagged Python source. Inspected their documentation and the 35 distinct Python files named by the manual's embed directives. The [configuration generator](https://github.com/marimo-team/marimo/blob/0.26.1/docs/config_reference.py) produced 21 categories with 224 option headings. Counts refer to source files and generated entries, not rendered URLs or inherited members.
 
-The review covers the text, code and generated reference material. It excludes a review of every screenshot, video, external article, cloud service and third-party dependency. The checks below use synthetic data. They exercise selected Python paths. Browser gestures, remote deployments and live agent pairing remain unverified. An incompatible NumPy build prevented a local Altair run. Its selection behaviour was checked in source.
+The review covers the text, code and generated reference material. It excludes a review of every screenshot, video, external article, cloud service and third-party dependency. The checks below use synthetic data. They exercise selected Python paths. Browser gestures, remote deployments and live agent pairing remain unverified.
 
 ## Execution
 
@@ -25,11 +25,17 @@ The [expensive notebooks guide](https://github.com/marimo-team/marimo/blob/0.26.
 
 ## Tables and queries
 
-The [DataFrame guide](https://github.com/marimo-team/marimo/blob/0.26.1/docs/guides/working_with_data/dataframes.md) distinguishes transformations from selections. With pandas 3.1.2, a new transformer returned all three input rows. A new table returned an empty frame with the same columns. Setting `initial_selection=[1]` returned just the second row.
+The [DataFrame guide](https://github.com/marimo-team/marimo/blob/0.26.1/docs/guides/working_with_data/dataframes.md) distinguishes transformations from selections. With pandas 3.1.2, a new transformer returned all three input rows. A new table returned an empty frame with the same columns. Setting `initial_selection=[1]` returned just the second row. For the [cell selection modes](https://github.com/marimo-team/marimo/blob/0.26.1/marimo/_plugins/ui/_impl/table.py#L1076), a pandas frame with values 1 and 9 returned a list of `TableCell` records. Selecting row 1 in column v gave the value 9. Selecting both gave 1 and 9.
+
+[Slider inference](https://github.com/marimo-team/marimo/blob/0.26.1/marimo/_plugins/ui/_impl/input.py#L363) on that column gave bounds 1 and 9. A dropdown inferred both ID labels. The range slider accepted deferred updates. The installed signatures included `debounce` for both numeric sliders and omitted it for date, datetime and date range. The setting's effect on gestures was checked only in documentation.
 
 The [data explorer](https://github.com/marimo-team/marimo/blob/0.26.1/marimo/_plugins/ui/_impl/data_explorer.py#L93) accepted a two-row Polars 1.39.3 frame. Its Python value mapped x and y to the two column names. A reader expecting a full chart specification would lose the mark and other properties.
 
 The [SQL guide](https://github.com/marimo-team/marimo/blob/0.26.1/docs/guides/working_with_data/sql.md#bind-values-with-parameters) specifies when marimo can discover a frame reference. With DuckDB 2.0.1 and SQLGlot 30.41.0, a bound value containing an apostrophe matched one row. In separate checks of the [cell compiler](https://github.com/marimo-team/marimo/blob/0.26.1/marimo/_ast/compiler.py), an inline literal query with keyword parameters registered `df` for both `duckdb.sql` and `duckdb.execute`. Moving the query to a variable or passing the second argument positionally to `execute` lost that reference.
+
+## Linked charts
+
+With marimo 0.26.1, Altair 6.4.0 and pandas 3.1.2, a scatter plot and a layered scatter and line plot both started with [an empty widget value](https://github.com/marimo-team/marimo/blob/0.26.1/marimo/_plugins/ui/_impl/altair_chart.py#L706). [Applying the selection](https://github.com/marimo-team/marimo/blob/0.26.1/marimo/_plugins/ui/_impl/altair_chart.py#L749) to the input retained all three rows. Sending an interval of 1.5 to 2.5 to the Python converter selected x = 2 from 1, 2 and 3. Clearing restored the initial difference. This check bypassed the browser.
 
 ## Plotly selections
 
@@ -37,7 +43,7 @@ The DataFrame overview describes chart selections as subsets. For Plotly, inspec
 
 ## Replay and sharing
 
-Converted the fenced Python cells on the three worked pages with `marimo convert` after marking the fences as `{python}`. Ran `marimo check` and [App.run](https://github.com/marimo-team/marimo/blob/0.26.1/marimo/_ast/app.py#L666) with defaults and replacements.
+Converted the [three original probes](https://github.com/zoltanmaric/zaprega/tree/488fcd9a95cc1352a1d62625a7699df3501a3a44/zaprega-wiki/knowledge/marimo) with `marimo convert` after marking the fences as `{python}`. Plain Python fences in the cutoff page passed strict lint but exposed only `mo`. The [documented executable fence](https://github.com/marimo-team/marimo/blob/0.26.1/docs/guides/editor_features/watching.md#L155-L172) also worked. Ran `marimo check` and [App.run](https://github.com/marimo-team/marimo/blob/0.26.1/marimo/_ast/app.py#L666) with defaults and replacements.
 
 - [Cutoff](exploration.md#replay-a-cutoff) gave no wait at minute 36 and waits of 25, 34 and 15 at minutes 60, 69 and 70.
 - [Sample mix](tables.md#did-the-readings-change-or-did-the-mix-change) gave means of 3 and 10 at nine high readings in B, then 3 and 2 at one. At zero the high B group disappeared. Replacing just the slider when it shared a cell with imports raised `IncompleteRefsError`. Moving it into its own cell allowed the override.
@@ -46,6 +52,10 @@ Converted the fenced Python cells on the three worked pages with `marimo convert
 ### Is an export current?
 
 The [session cache](https://github.com/marimo-team/marimo/blob/0.26.1/marimo/_export/_session_cache.py) checks code and script metadata. Changing external inputs or arguments alone can leave a preview unchanged. The [export command](https://github.com/marimo-team/marimo/blob/0.26.1/marimo/_cli/export/commands.py) can write a file before reporting failure. Check both the exit status and the data revision in the result. The [sharing guide](sharing.md) distinguishes directory, single-file and offline exports.
+
+## Agent commands
+
+The installed `marimo pair docs` exposed three [guidance topics](https://github.com/marimo-team/marimo/blob/0.26.1/marimo/_cli/pair/commands.py#L615), including advice to keep setup import-only where possible. The [execute command](https://github.com/marimo-team/marimo/blob/0.26.1/marimo/_cli/pair/commands.py#L304-L306) requires one of `-c` and `-f`. A notebook ID alone failed before contacting a kernel.
 
 ## Test discovery
 

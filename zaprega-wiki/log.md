@@ -141,4 +141,4 @@ The [parcel example](guides/mlops/data.md#what-can-a-scan-tell-us-at-prediction-
 
 ## 2026-12-21 · marimo notebooks
 
-The [marimo manual](knowledge/marimo/index.md) connects reactive notebooks to [exploratory analysis](knowledge/marimo/exploration.md). [Replay checks](knowledge/marimo/sources.md) show how changing the sample mix reverses a comparison and how a valid query can lose its dependency on a frame.
+The [marimo manual](knowledge/marimo/index.md) connects [exploratory analysis](knowledge/marimo/exploration.md) to native table selection, linked charts and controls for expensive queries. [Replay checks](knowledge/marimo/sources.md) show why clearing a chart selection can return every row and how a valid query can lose its dependency on a frame.

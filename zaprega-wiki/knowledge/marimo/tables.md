@@ -8,43 +8,17 @@ Display a DataFrame as the last expression in a cell. In the [column explorer](s
 
 | Question | Create and display in one cell | Read in a later cell |
 | --- | --- | --- |
-| What if I filter, group or sort? | `trial = mo.ui.dataframe(df)` then `trial` | `trial.value` holds the transformed frame. Copy the generated code into a cell once the definition matters. |
+| What if I filter, group or sort? | `trial = mo.ui.dataframe(df)` then `trial` | `trial.value` holds the transformed frame. Use [`lazy=True`](https://github.com/marimo-team/marimo/blob/0.26.1/marimo/_plugins/ui/_impl/dataframes/dataframe.py#L147) to wait for Apply. Preserve the generated code for repeatable transformations. |
 | Which individual records look odd? | `picked = mo.ui.table(df)` then `picked` | `picked.value` holds selected rows. With no selection the tested pandas table returned zero rows. |
 | Which observations lie in this region? | Wrap an Altair scatter plot in `mo.ui.altair_chart(plot)` | Inspect `chart.value` after assigning the widget to `chart`. For an aggregate mark, [recover the source keys](execution.md#from-a-heatmap-to-records). |
+
+For a single measurement in a wide table, use `selection="single-cell"` or `"multi-cell"`. These return [cell records](sources.md#tables-and-queries) with row, column and value. Row modes return selected rows. Keep a domain ID visible with `freeze_columns_left`. Inspect the visible columns and `max_columns` before assuming a field is missing. Use `show_column_summaries`, `style_cell`, `hover_template` and the built-in search, pagination and download controls before building a custom grid. [Table options](https://github.com/marimo-team/marimo/blob/0.26.1/marimo/_plugins/ui/_impl/table.py#L566-L608)
 
 A table sorted to put extremes first can still have an empty selection. Keep the population and the selected records in different variables. Label both counts. If the question concerns every filtered record, feed the transformed frame into the calculation.
 
 ## Did the readings change or did the mix change?
 
-Try this synthetic example in a notebook with pandas. Each row represents a reading. The slider changes the share of high-range readings in B. Put each block in its own cell.
-
-```python
-import marimo as mo
-import pandas as pd
-```
-
-```python
-
-high = mo.ui.slider(0, 10, value=9, label="High-range rows in B")
-high
-```
-
-```python
-df = pd.DataFrame({
-    "batch": ["A"] * 10 + ["B"] * 10,
-    "range": ["low"] * 9 + ["high"] + ["low"] * (10 - high.value) + ["high"] * high.value,
-    "reading": [2] * 9 + [12] + [1] * (10 - high.value) + [11] * high.value,
-})
-df
-```
-
-```python
-overall = df.groupby("batch").reading.agg(["size", "mean"])
-within = df.groupby(["range", "batch"]).reading.agg(["size", "mean"])
-mo.vstack([overall, within])
-```
-
-At nine, B averages 10 and A averages 3. Yet B reads one unit lower in each range. Set the slider to one to match the mix. B now averages 2. At zero, B has no high-range observations. Leave that comparison open. A zero mean would invent evidence.
+Show counts and outcomes overall and by group together with `mo.vstack`. Reweight groups to a common mix before attributing an overall difference to a change within groups. In the [sample mix check](sources.md#replay-and-sharing), the overall ranking reversed even though every within-group difference stayed fixed. When a group disappears, leave its comparison open.
 
 Try the same check on errors by hour and region, or measurements by batch and instrument. Compare like groups, show their sizes and check how many independent units contributed. Repeated readings of one sample tell you less about variation across samples than readings of different samples.
 

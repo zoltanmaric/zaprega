@@ -17,28 +17,9 @@ Write down the prediction time, the unit being predicted and when its outcome be
 
 ## Replay a cutoff
 
-Run each block in its own cell. Minutes start at 08:00. One parcel has two scans. The later scan occurred at 08:55 and arrived at 09:10.
+Keep the event time and the receipt time. Use a slider to choose the decision time. Filter on both timestamps before selecting the latest eligible event for each ID. Show the record IDs alongside the aggregate. Use a [separate initial value](api.md#how-can-i-replay-just-the-calculation) to repeat the check outside the editor.
 
-```python
-import marimo as mo
-import pandas as pd
-
-scans = pd.DataFrame({"event": [35, 55], "received": [37, 70]})
-```
-
-```python
-cutoff = mo.ui.slider(30, 80, value=60, label="Decision minute after 08:00")
-cutoff
-```
-
-```python
-known = scans.loc[(scans.event <= cutoff.value) & (scans.received <= cutoff.value)]
-wait = None if known.empty else cutoff.value - known.event.max()
-_text = "No scan available" if wait is None else f"{wait} minutes since scan"
-mo.vstack([mo.md(f"**{_text}**"), mo.ui.table(known)])
-```
-
-At 09:00 the wait is 25 minutes. An event-only join gives five. Move from minute 69 to 70. The wait drops from 34 to 15 because the second record becomes available. At 36 even the first record is still in transit. This example includes receipts exactly at the cutoff. Check that convention against the actual decision process.
+Two scans occurred at 08:35 and 08:55 and arrived at 08:37 and 09:10. At 09:00 the wait is 25 minutes. An event-only join gives five. At 09:10 the second scan qualifies if the receipt cutoff is inclusive. Before 08:37 the wait is unknown. [Boundary checks](sources.md#replay-and-sharing)
 
 ## What survives the investigation?
 

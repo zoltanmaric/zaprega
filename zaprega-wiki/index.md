@@ -31,7 +31,7 @@ These guides combine several sources to answer an engineering question. For one 
 
 ### Tools and manuals
 
-- [marimo](knowledge/marimo/index.md) — A reactive Python notebook for exploratory data analysis (EDA). Investigate missing records, test a feature cutoff, query large tables, diagnose stale outputs and choose how to share an analysis.
+- [marimo](knowledge/marimo/index.md) — A reactive Python notebook for exploratory data analysis (EDA). Profile and edit tables, link charts to records, query large inputs, test feature availability, control reruns, pair with an agent and publish interactive apps.
 
 - [MLflow](knowledge/mlflow/index.md) — A platform for tracking experiments, managing model versions and evaluating AI agents. Trace a score to its checkpoint and dataset, identify the deployed model and check which agent traces reached evaluation.
 - [CatBoost](knowledge/catboost/index.md) — A library for predicting outcomes from tables with decision trees. Why can validation beat training loss? Trace category statistics, check time splits and feature selection, reproduce MultiQuantile scores and follow tree selection through to a deployed prediction.
