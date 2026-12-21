@@ -5,7 +5,7 @@
 - [Improving an agent harness](harness-engineering.md) — Trace a failure to the tool, instruction or feedback that shaped it. Choose a domain type at the call site, replay a change with controls and verify longer tasks.
 - [Design and review handoffs](design-and-review-handoffs.md) — What should survive a prototype? Decide where to keep requirements, test a spec with a fresh reader, trace review claims to code and judge whether delegation earns its cost.
 - [Sharing a harness across repositories](harness-distribution.md) — Why package Zaprega as a project dependency? Compare alternatives, follow a local improvement upstream and identify scripts and runtime assumptions that must travel with a skill.
-- [Wiki memory across projects](wiki-memory.md) — Decide what to record, which vault and checkout own it, and how to cite shared evidence. Choose between recording one finding and ingesting a manual. Find the layout for new topics and ways to test recall.
+- [Wiki memory across projects](wiki-memory.md) — Decide what to record, which vault and checkout own it, and how to cite shared evidence. Choose between recording one finding and ingesting a manual. Test whether an agent can discover a tool’s built-in features from a task.
 
 [Knowledge log](log.md) — Find when a decision changed and follow the dated entry to the relevant guide, source or experiment across the wiki.
 

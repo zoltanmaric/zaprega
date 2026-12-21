@@ -138,3 +138,7 @@ A [literal list](knowledge/tensorflow-savedmodel/sources.md#cli-inputs) passes t
 ## 2026-12-21 · Exploratory data analysis in MLOps
 
 The [parcel example](guides/mlops/data.md#what-can-a-scan-tell-us-at-prediction-time) follows a delayed scan from exploration to a feature, a cutoff check and a predictive comparison. [Google Cloud’s Level 1](knowledge/google-cloud-mlops/levels.md#level-1) explains which calculations to share across experiments and production.
+
+## 2026-12-21 · Reviewing tool manuals
+
+The [ingestion review](wiki-memory.md#where-new-zaprega-knowledge-goes) now checks whether an agent can discover a built-in solution from a task and identify when the guide recommends another approach.

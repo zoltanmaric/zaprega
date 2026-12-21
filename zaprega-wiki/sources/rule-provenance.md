@@ -54,6 +54,8 @@ survived verification, yet a reader looking for the default behavior of
 [feature selection](../knowledge/catboost/feature-selection.md) still needed
 to reconcile conflicting passages with the Python implementation.
 
+The [first marimo ingestion](https://github.com/zoltanmaric/zaprega/tree/488fcd9a95cc1352a1d62625a7699df3501a3a44/zaprega-wiki/knowledge/marimo) covered the manual but missed [individual cell selection](https://github.com/marimo-team/marimo/blob/0.26.1/marimo/_plugins/ui/_impl/table.py#L566) and [delaying slider updates](https://github.com/marimo-team/marimo/blob/0.26.1/marimo/_plugins/ui/_impl/input.py#L389). A fresh agent built an analysis. The review focused on making the examples runnable and missed both capabilities. Like the [lost checkpoint cue](#descriptive-wiki-indexes), the omission matters before an agent knows the feature name. On 2026-12-21 the owner chose discovery of supported approaches and the guide’s recommendations as the test for tool ingestions.
+
 ## Discover before building
 
 The owner requested a [shared discovery rule](../../.apm/instructions/implementation-boundaries.instructions.md) after two cases in Copper Sushi. Work on [the Forecast Observatory](https://github.com/zoltanmaric/coppersushi/pull/431) duplicated a price fetch already handled by a collector. A later preview used a temporary server before checking the [documented development command](https://github.com/zoltanmaric/coppersushi/blob/9f4d68215a65583414304abab39a72c081eb86b5/README.md#mapbox-token). The server already served local map assets against published data. Forecasts needed its own route. Both cases came from one repository.
