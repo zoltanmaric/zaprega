@@ -26,5 +26,7 @@ Start at the vault index with a task that names neither the feature nor
 the file. For a tool, pose an open-ended design decision without asking for
 the manual. Check the first answer. Did the agent find and apply the author’s
 guidance? Change one condition and check the alternative and its citation.
+If the baseline and revision both pass, check for a ceiling effect by
+replaying both with the same lighter model and unchanged grading criteria.
 Repair misleading routes, orphan pages and competing explanations. Report
 what you verified and any gaps in coverage.
