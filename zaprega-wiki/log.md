@@ -138,3 +138,7 @@ A [literal list](knowledge/tensorflow-savedmodel/sources.md#cli-inputs) passes t
 ## 2026-12-21 · Exploratory data analysis in MLOps
 
 The [parcel example](guides/mlops/data.md#what-can-a-scan-tell-us-at-prediction-time) follows a delayed scan from exploration to a feature, a cutoff check and a predictive comparison. [Google Cloud’s Level 1](knowledge/google-cloud-mlops/levels.md#level-1) explains which calculations to share across experiments and production.
+
+## 2026-12-21 · marimo notebooks
+
+The [marimo manual](knowledge/marimo/index.md) connects [exploratory analysis](knowledge/marimo/exploration.md) to native table selection, linked charts and controls for expensive queries. [Replay checks](knowledge/marimo/sources.md) show why clearing a chart selection can return every row and how a valid query can lose its dependency on a frame.

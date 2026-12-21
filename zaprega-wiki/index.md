@@ -31,6 +31,8 @@ These guides combine several sources to answer an engineering question. For one 
 
 ### Tools and manuals
 
+- [marimo](knowledge/marimo/index.md) — A reactive Python notebook for exploratory data analysis (EDA). Profile and edit tables, link charts to records, query large inputs, test feature availability, control reruns, pair with an agent and publish interactive apps.
+
 - [MLflow](knowledge/mlflow/index.md) — A platform for tracking experiments, managing model versions and evaluating AI agents. Trace a score to its checkpoint and dataset, identify the deployed model and check which agent traces reached evaluation.
 - [CatBoost](knowledge/catboost/index.md) — A library for predicting outcomes from tables with decision trees. Why can validation beat training loss? Trace category statistics, check time splits and feature selection, reproduce MultiQuantile scores and follow tree selection through to a deployed prediction.
 - [Tracing results with Kedro 1.8.0](knowledge/kedro/index.md) — A Python framework for building and running data pipelines. Distinguish a reproducible product example from a specific run in Kedro-Viz. Trace a forecast or batch measurement to contributing records and check that local and published previews agree.
@@ -46,6 +48,8 @@ These guides combine several sources to answer an engineering question. For one 
 - [Python API](knowledge/kedro/api.md) — Inspect project snapshots, retrieve adapters or loaded values, and check session lifetimes. Includes discrepancies between the 1.8.0 documentation and observed behavior.
 
 ### Manual coverage
+
+- [marimo 0.26.1 manual and checks](knowledge/marimo/sources.md) — Compare the navigation with the source tree. See when DuckDB loses a dependency, why a slider override fails and which tests pytest collects.
 
 - [MLflow manual and review limits](knowledge/mlflow/sources.md) — Find the 357-page review scope, a batch prediction test and source checks that resolve conflicting guidance on workspace access and tag filters.
 - [CatBoost manual and review limits](knowledge/catboost/sources.md) — Identifies the English edition, the scope of the 450-page review, the MultiQuantile runtime check and swapped navigation labels for uncertainty and ONNX-ML parameters.
