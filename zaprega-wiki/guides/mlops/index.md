@@ -4,7 +4,7 @@ MLOps helps teams put a model into use and keep its predictions reliable as data
 
 Suppose a delivery service predicts late arrivals. At 09:00 workers load model 7. At 10:00 training produces model 8. At 11:00 a customer receives an alert. The training log alone cannot tell you which model made that call.
 
-- [What should run automatically?](automation.md) Separate a code release, retraining and a prediction. Use Google Cloud’s levels 0–2 to choose which handoff to automate and what to test before doing so.
+- [What should run automatically?](automation.md) Separate a code release, retraining and a prediction. Choose when to keep a manual handoff, automate repeated fits or automate delivery of a changed pipeline.
 - [Can we trust the inputs?](data.md) Use exploratory data analysis (EDA) to choose a feature and a cutoff check. Compare training with serving and catch a feature swap that leaves the distribution unchanged.
 - [Which model answered?](lineage.md) Trace the alert through the worker, loaded model and training run to the records it used. Check what remains knowable when an alias moves or an input expires.
 - [Should we release the candidate?](release.md) Decide what to package, compare the candidate with the incumbent on the same cases and distinguish server compatibility from numerical agreement and predictive quality.
@@ -12,7 +12,9 @@ Suppose a delivery service predicts late arrivals. At 09:00 workers load model 7
 
 ## Where does each tool fit?
 
-Use [Medallion](../medallion/index.md) to decide which input versions to retain, [Kedro](../../knowledge/kedro/index.md) to follow the calculation, [CatBoost](../../knowledge/catboost/index.md) to check what the fitted model learned and [MLflow](../../knowledge/mlflow/index.md) to connect a score or deployment to a particular model.
+- [marimo](../../knowledge/marimo/exploration.md) helps inspect the records behind a chart, move a prediction cutoff and decide which observation should become a repeatable check.
+- [Kedro](../../knowledge/kedro/pipelines.md#sharing-functions-and-composing-graphs) connects reusable calculations to training and serving workflows. [Medallion](../medallion/persistence.md) helps decide which input versions to retain.
+- [CatBoost](../../knowledge/catboost/validation.md) helps check training and validation boundaries. [MLflow](../../knowledge/mlflow/ml-tracking.md) connects a score to a checkpoint and dataset, and its [registry](../../knowledge/mlflow/ml-serving.md) provides numbered deployment candidates.
 
 ## Read the original approaches
 

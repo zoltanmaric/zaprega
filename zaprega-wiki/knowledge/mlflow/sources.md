@@ -35,4 +35,10 @@ In a temporary directory, MLflow Skinny 3.18.2’s [selector](https://github.com
 
 The [registry workflow](https://mlflow.org/docs/latest/ml/model-registry/workflow/) states a database requirement. The test confirms the maintenance-mode exception. The [server exit](hosting.md#why-did-the-server-select-a-store-and-then-exit) follows from the CLI error path.
 
-These checks did not run a tracking server, train a model or call a live provider.
+The storage checks did not run a tracking server, train a model or call a live provider.
+
+### Fit capture and trial coverage
+
+A targeted tracking revisit used [MLflow Skinny 3.18.2](https://pypi.org/project/mlflow-skinny/3.18.2/), scikit-learn 1.8.0 and pandas 3.0.6 against a temporary SQLite store. A six-candidate, two-fold `GridSearchCV` produced five child runs by default and six with `max_tuning_runs=None`. Both parents had six rows in `cv_results.csv`. An explicit run around `Ridge.fit` with `exclusive=True` held no automatic fit parameters. [Rank selection](https://github.com/mlflow/mlflow/blob/v3.18.2/mlflow/sklearn/utils.py#L810-L846) · [Separate artifact write](https://github.com/mlflow/mlflow/blob/v3.18.2/mlflow/sklearn/__init__.py#L1785-L1815) · [Fit bypass](https://github.com/mlflow/mlflow/blob/v3.18.2/mlflow/utils/autologging_utils/safety.py#L375-L404)
+
+The [tracking note](ml-tracking.md#what-can-i-capture-from-an-existing-fit) also checks the PyTorch guide’s conflicting examples against the Lightning fit patches, and checks the CatBoost packaging API and system metrics guide against 3.18.2 source. Those checks did not run PyTorch, CatBoost or the system monitor.

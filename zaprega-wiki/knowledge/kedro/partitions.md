@@ -15,7 +15,9 @@ A local check with `kedro-datasets` 10.0.0 used text files whose names were thei
 | Confirm that batch, then add `02` | None |
 | Add `04` | `04` |
 
-The checkpoint records the last ID, so the gap at `02` is invisible to the next comparison. An empty batch can coexist with an unread file. If IDs can arrive out of order, reconcile the source listing with accepted records before declaring the batch complete. [Checkpoint model](https://docs.kedro.org/en/1.8.0/catalog-data/partitioned_and_incremental_datasets/)
+The checkpoint records the last ID, so the gap at `02` is invisible to the next comparison. An empty batch can coexist with an unread file. If IDs can arrive out of order, use `PartitionedDataset` to select from the listing against a record of what was accepted. [Checkpoint model](https://docs.kedro.org/en/1.8.0/catalog-data/partitioned_and_incremental_datasets/)
+
+A custom `checkpoint.comparison_func` controls which IDs qualify. Confirmation still chooses the last ID in the sorted listing. With a numeric comparator and partition IDs `1`, `2`, and `10`, confirmation recorded `2` and the next load returned `10` again. Use sortable IDs, such as zero-padded sequence numbers, when a single checkpoint represents all earlier files. [Checkpoint configuration](https://docs.kedro.org/en/1.8.0/catalog-data/how_to_use_partitioned_and_incremental_datasets/#how-to-configure-incremental-dataset-checkpoints) · [Release check](sources.md#capability-audit)
 
 ## Will a rejected file be retried?
 

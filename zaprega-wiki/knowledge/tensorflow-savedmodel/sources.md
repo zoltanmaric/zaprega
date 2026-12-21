@@ -1,6 +1,6 @@
 # SavedModel sources and coverage
 
-Read [Using the SavedModel format](https://www.tensorflow.org/guide/saved_model), TensorFlow Core, updated 5 November 2026, in full on 17 December 2026. [Export](export.md) covers Keras, serving versions, disk contents, tracked state and fine-tuning. [Signatures](signatures.md) covers tracing, explicit endpoints, C++ graph selection and the CLI. The linked notebooks, converter manuals and server tutorial are outside this review.
+Read [Using the SavedModel format](https://www.tensorflow.org/guide/saved_model), TensorFlow Core, updated 5 November 2026, in full on 17 December 2026. [Export](export.md) covers Keras, serving versions, disk contents, tracked state and fine-tuning. [Signatures](signatures.md) covers tracing, explicit endpoints, C++ graph selection and the CLI. The linked notebooks, converter manuals and server tutorial are outside this review. A follow-up checked the format choices in the guide's introduction and Keras section against the 19 December 2026 edition.
 
 ## Export checks
 

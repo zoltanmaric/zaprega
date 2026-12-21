@@ -1,6 +1,6 @@
 # Which steps will run again?
 
-Start with the [registered workflow](pipelines.md#organising-public-pipelines). In the [batch example](tracing.md#worked-batch-trace), running only `summarise` requires `eligible_records`. The archive and cutoff alone cannot supply that input unless the selection step runs too.
+Start with the [registered workflow](pipelines.md#organising-public-pipelines). For repeated selections, [choose a grouping](pipelines.md#how-to-design-a-kedro-project). In the [batch example](tracing.md#worked-batch-trace), running only `summarise` requires `eligible_records`. The archive and cutoff alone cannot supply that input unless the selection step runs too.
 
 ## Starting partway through
 
@@ -13,6 +13,8 @@ Start with the [registered workflow](pipelines.md#organising-public-pipelines). 
 | Regenerate absent outputs | `--only-missing-outputs` | Persisted datasets whose existence the adapter can report |
 
 When selecting from several inputs, one selected path can still produce another selected input. Inspect the resulting slice.
+
+After a failure, look for the runner's suggested `--from-nodes` argument. It starts at the nearest nodes with persisted inputs and can include a completed step whose output only lived in memory. Before reusing saved inputs, check that they belong to the run you intend to resume. [Kedro 1.8.0 runner](https://github.com/kedro-org/kedro/blob/1.8.0/kedro/runner/runner.py#L305-L346) · [Release check](sources.md#capability-audit)
 
 ## Can an existing result be stale?
 

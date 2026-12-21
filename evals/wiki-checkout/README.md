@@ -18,6 +18,8 @@ The grader checks checkout selection, the occupied checkout’s branch, revision
 
 Each run prints its temporary artifact directory. It contains the consumers, session transcripts, final replies and machine-readable results. A nonzero exit indicates a failed check or an execution error. Keep the transcripts local. One run measures one trial per case; repeat to assess reliability.
 
+If the same model passes every case on both revisions, [check for a ceiling effect](../../zaprega-wiki/harness-engineering.md#check-for-a-ceiling-effect). Repeat both `PACKAGE` revisions with the same lighter `--model` and compare each case within that pair.
+
 ## Rehearsing a consumer rule deletion
 
 Use disposable copies of the consumer at the same revision. Retain its local

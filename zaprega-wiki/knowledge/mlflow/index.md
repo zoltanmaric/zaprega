@@ -4,14 +4,15 @@ MLflow is an open-source platform for tracking machine learning experiments, man
 
 ## From training to a prediction
 
-- [Which checkpoint earned this score?](ml-tracking.md) Match model, validation data and metric. See how two different tables can share a digest.
+- [Record a fit and compare tuning trials](ml-tracking.md#what-can-i-capture-from-an-existing-fit) Choose framework autologging or explicit logging for a custom loop. Find candidate runs and the full search results, and capture CPU, memory and GPU metrics during training.
+- [Find the checkpoint that earned a score](ml-tracking.md#what-should-identify-a-result) Choose a run, logged model or registry version. Match model, validation data and metric before applying a release threshold. Check what a dataset digest misses and score saved predictions when labels arrive.
 - [What travels with a model?](ml-flavors.md) Choose a loader and find dependencies that a warm cache can hide.
 - [Which version answered?](ml-serving.md) Identify the registry and workspace, catch a dropped feature and test whether a batch loses rows.
-- [Why can I see a run but not load its files?](hosting.md) Diagnose storage transfers and workspace permissions, including a download that fails after listing succeeds.
+- [Choose tracking storage and diagnose access](hosting.md) Check SQLite and legacy file-store startup, artifact proxy and direct downloads, and workspace permissions.
 
 ## From an agent request to a quality claim
 
-- [Why did one request produce several traces?](traces.md) Follow a tool call across services and group conversation turns.
+- [Trace an agent across services](traces.md) Choose framework instrumentation or record custom steps. Follow calls across threads and services, group conversation turns, and send or receive OpenTelemetry traces.
 - [Which requests are missing?](trace-coverage.md) Check whether long requests missed scoring, where raw data survives and what archival hides.
 - [Can the same commit produce a different agent?](ai-versions.md) Check prompt caches, mutable model settings, tools and skills alongside code.
 - [Why did the answer or bill change?](ai-gateway.md) Check routing, fallbacks and budget enforcement.

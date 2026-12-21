@@ -13,6 +13,10 @@ In the [guide's training example, steps 1–8](https://www.tensorflow.org/tfx/gu
 
 A later question about the TensorFlow version requires additional evidence. The trainer type shown here records only state. Include the version and relevant parameters when recording the run if they must be recoverable.
 
+## Can a partial write leave orphan metadata?
+
+The guide's example uses separate writes. In ML Metadata 1.15.0, [`MetadataStore.put_execution`](https://github.com/google/ml-metadata/blob/v1.15.0/ml_metadata/metadata_store/metadata_store.py#L641-L679) writes an execution, its artifacts and events, and their context links atomically. Use a known execution ID to update that run. Reuse an existing context when appropriate. The transaction covers metadata in the store, so the writer still has to ensure that the referenced model or dataset exists.
+
 ## Which records belong to the experiment?
 
 [Step 9](https://www.tensorflow.org/tfx/guide/mlmd#integrate_ml_metadata_into_your_ml_workflows) defines an `Experiment` context type and creates `exp1` with a note. Context names are unique within their type. An **attribution** joins the model to the context. An **association** joins the trainer to it. The [schema](https://github.com/google/ml-metadata/blob/v1.15.0/ml_metadata/proto/metadata_store.proto#L447-L462) shows the two different ID pairs.

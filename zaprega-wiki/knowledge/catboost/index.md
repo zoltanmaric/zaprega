@@ -2,12 +2,17 @@
 
 CatBoost is a machine learning library for making predictions from tables, such as estimating a sale price or predicting whether a customer will renew. It can learn directly from categories such as product type. It [builds decision trees in sequence](boosting.md), with each tree correcting errors in the predictions so far.
 
+## How should I prepare the data?
+
+- [Categorical features](categorical-features.md#should-i-encode-categories-before-fitting) — Pass product codes directly using `cat_features`. Compare built-in one-hot encoding with category statistics, and explain why validation loss can beat training loss.
+- [Input data](inputs.md) — Bind types, weights, ranking pairs and graph edges to the right rows with `Pool`. Use CatBoost’s text and embedding transformations and choose a faster input representation.
+- [Quantization](quantization.md) — Handle missing numbers, reuse training borders across splits and save pre-binned numeric data for repeated fits.
+
 ## Why did the score change?
 
-- [Categorical features](categorical-features.md) — Why can validation loss beat training loss? Work through a category count and check which rows contribute to it.
-- [Validation](validation.md) — Does preserving time order prevent leakage? Choose folds, leave gaps for delayed labels and check how a parameter search uses them.
+- [Validation](validation.md) — Does preserving time order prevent leakage? Choose a fixed cutoff, expanding windows or custom folds for delayed labels. Check which split a parameter search actually uses.
 - [Model selection](model-selection.md) — Why did fewer trees survive than the training log shows? Separate early stopping from choosing the saved iteration.
-- [Scoring](scoring.md) — Compare raw scores, probabilities and classes. Check weights, callbacks and why `score()` returns R² for Quantile but fails for multiple quantile levels.
+- [Scoring](scoring.md) — Compare two saved models on the same rows without refitting. Get the original learning curve or recompute metrics across tree counts. Check raw scores, weights, callbacks and `score()` for quantile outputs.
 
 ## What should the model learn?
 
@@ -19,10 +24,8 @@ CatBoost is a machine learning library for making predictions from tables, such 
 
 ## What must stay consistent between training and use?
 
-- [Input data](inputs.md) — Match Pool columns, ranking pairs and graph edges to the right rows. Find out what survives text and embedding transformations.
-- [Quantization](quantization.md) — Reuse training borders and check where missing numbers fall. Understand why equal-width and equal-count bins yield different splits.
-- [Boosting and tree growth](boosting.md) — Follow one tree from loss to leaf. Check how tree shape limits export and affects prediction speed.
-- [Training cost and recovery](performance.md) — Choose sampling and hardware, interpret memory limits and recover an interrupted fit without losing a usable model.
+- [Boosting and tree growth](boosting.md) — Require predictions to move in one direction or discourage costly inputs. Check how tree shape limits export and affects prediction speed.
+- [Training cost and recovery](performance.md) — Choose sampling and hardware and interpret memory limits. Resume an interrupted fit or add trees to a completed model.
 - [Prediction](prediction.md) — Reproduce a tree prefix, account for a baseline exactly once and distinguish averaging models from adding their outputs.
 - [Deployment](deployment.md) — Check Python, R, Spark and command-line differences. Choose an export format that preserves the required features.
 

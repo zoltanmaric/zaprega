@@ -12,6 +12,14 @@ The final state can also conceal a failure. In τ-bench, an agent could process 
 
 A useful browser example starts with a real failure: a page returned HTTP 200 and showed a loading shell, then failed to load the catalog the requested interaction needed. A proposed replay would hold the request, then release a good response or a failure. The grader would check that the requested click caused the visible result and that the agent inspected it before claiming success. Opening a deep link to the same final screen makes a useful negative example. Copper Sushi documented the incident and proposed this trial. It reported no measured outcome for the proposed replay. [Incident and trial design](https://github.com/zoltanmaric/coppersushi/blob/85a673874511434b68876c15b65addeaa7e79a09/coppersushi-wiki/agent-harness-engineering.md#worked-example--hypothetical-browser-verification-replay)
 
+## Check for a ceiling effect
+
+When a strong model already earns full marks on the baseline, the score cannot show whether a change makes the task easier. Try both versions with a less capable model that can still do the task. Use fresh sessions and hold the prompt, inputs, tools, effort and grading criteria fixed. Compare before and after **within each model**.
+
+If the lighter model improves, report which task became easier for it. If both versions still pass, try a harder real case. If both versions fail, inspect the failures. When the test has room to show improvement and repeated trials show no gain, reconsider the change.
+
+In the [Kedro trials](sources/rule-provenance.md#choosing-between-built-in-approaches), explaining overlapping tags was easy even when agents missed the author’s guidance. Checking whether they found and applied that guidance exposed a difference.
+
 ## Choosing a domain type at the call site
 
 Copper Sushi pairs each calibrated reference with price models trained on the same history. A date alias would explain which date indexes the reference, but two windows can end on the same date and start on different dates. The existing immutable `TrainingWindow` describes what the reference belongs to. Calibration now returns `dict[TrainingWindow, Reference]`, and publication uses the same key to pair the results. A regression test exercises different training starts with the same end date. [Implementation and lookup test](https://github.com/zoltanmaric/coppersushi/commit/6cdd9493ecaa5012cac8eeb676c8ebd5d765e661)

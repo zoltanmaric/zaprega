@@ -18,7 +18,9 @@ In the guide's [image classifier](https://www.tensorflow.org/guide/saved_model#c
 
 Record the vocabulary’s SHA-256 digest with the approved release and compare it with the file the reader loads. A prediction on a word whose row changed can then show the effect on the classifier.
 
-Treat exports as executable code. For Keras, the guide flags its introductory workflow as deprecated and points to `.keras` for saving a Keras model and `Model.export` for inference. Its low-level examples use `tf.saved_model.save`.
+## Which format should I save?
+
+Use a [training checkpoint](https://www.tensorflow.org/guide/saved_model#using_the_savedmodel_format) when you need to restore weights into training code you already have. For a reloadable Keras model, use `.keras`. For an inference artifact, use `tf.keras.Model.export`, or `tf.saved_model.save` for a custom `tf.Module` with [explicit endpoints](signatures.md). The [Keras section](https://www.tensorflow.org/guide/saved_model#creating_a_savedmodel_from_keras) uses legacy Keras for its example and recommends the high-level APIs for current Keras. Treat SavedModel exports as executable code.
 
 ## Can I keep training it?
 

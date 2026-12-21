@@ -2,7 +2,11 @@
 
 No. [Category order](categorical-features.md) affects feature construction inside a fit. The validation split decides which observations enter that fit. For a forecast, check when each feature and label became available as well as when the event occurred.
 
-[Cross-validation](https://catboost.ai/docs/en/concepts/python-reference_cv) with `type="TimeSeries"` makes one more consecutive block than the fold count. With three folds, training on A predicts B, training on AB predicts C and training on ABC predicts D. The best iteration uses the mean metric across folds. Explicit `folds` take priority, so they can express gaps or unequal windows.
+## How should I split the data?
+
+Reserve the final test period before tuning. For a single fixed cutoff, use a validation set for [early stopping and tree selection](model-selection.md). To estimate performance across successive cutoffs, use expanding windows. Supply explicit folds when labels arrive late or the windows must have different lengths.
+
+[Cross-validation](https://catboost.ai/docs/en/concepts/python-reference_cv) with `type="TimeSeries"` makes one more consecutive block than the fold count. With three folds, training on A predicts B, training on AB predicts C and training on ABC predicts D. The best iteration uses the mean metric across folds. Explicit `folds` take priority over the built-in split.
 
 For example, if the final label in block A arrives after the first prediction in B, drop that row from the training indices for this fold. Fit learned transformations such as [numeric borders](quantization.md) on the eligible rows. A chronological split alone cannot recover the earlier version of a revised feature.
 
