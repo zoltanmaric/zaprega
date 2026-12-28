@@ -20,4 +20,3 @@ The manual recommends parallel reads of partitions around 0.1–1 GB, compute in
 For a stored run reference, check [metadata, namespace and tags](results.md)
 before loading data. See [production namespaces](production.md#isolate-development-and-production-results)
 for deployment tokens and how a new namespace changes which runs are visible.
-Use [run and task identifiers](results.md) to trace an external object to its producing task. See [production deployment](production.md) for shared deployment namespaces.

@@ -75,3 +75,11 @@ schedule precedence, project branch naming and the skip outside Argo for
 The generated [card reference](https://github.com/Netflix/metaflow-docs/blob/1d023210f7a4281612715eea4983d80d2b739fd7/docs/api/cards.md#L288-L343) contains a
 generator exception in place of the static render entry. The [base class](https://github.com/Netflix/metaflow/blob/e00d81e3bbdab78da7b289f37f680d1ea8a960b8/metaflow/plugins/cards/card_modules/card.py#L81-L96)
 confirms that `render` takes a task and returns HTML. See [card choices](results.md#choose-a-report-that-fits-the-audience).
+
+A local retry test recorded attempts 0 and 1. The default task log showed
+attempt 1, and requesting attempt 0 returned the earlier output. A downstream
+step received the caught exception artifact. A separate package check included
+a selected SQL file and Python under a symlink and omitted an unselected text
+file. With a simulated AWS client, the Batch plugin accepted an 80 GiB disk
+request for Fargate and Fargate Spot and rejected it for EC2 and EC2 Spot.
+A colon inside a log option value survived parsing.
