@@ -53,7 +53,7 @@ Hello World to check installation. Compare Playlist's fixed branches with
 Statistics' per-genre tasks. Run Statistics before Playlist Redux, which
 reads its results. Playlist Plus isolates an extra library with Conda.
 
-The [cloud series](https://github.com/Netflix/metaflow/blob/e00d81e3bbdab78da7b289f37f680d1ea8a960b8/metaflow/tutorials) moves one step and then all
+The [cloud series](https://github.com/Netflix/metaflow/tree/e00d81e3bbdab78da7b289f37f680d1ea8a960b8/metaflow/tutorials) moves one step and then all
 steps to Kubernetes, inspects runs in a dashboard and deploys to Argo.
 [Episode 6](https://github.com/Netflix/metaflow-docs/blob/1d023210f7a4281612715eea4983d80d2b739fd7/docs/getting-started/tutorials/season-2-scaling-out-and-up/episode06.md)
 limits parallel workers while the developer controls the run.

@@ -35,7 +35,7 @@ The [core test harness](https://github.com/Netflix/metaflow-docs/blob/1d023210f7
 combines execution contexts, graph shapes, step templates and result checkers.
 Assert values inside the step and inspect persisted results through the CLI
 or client. Narrow the combination while debugging. Keep qualifiers broad
-when testing general behavior. See the [core suite](https://github.com/Netflix/metaflow/blob/e00d81e3bbdab78da7b289f37f680d1ea8a960b8/test/core) for
+when testing general behavior. See the [core suite](https://github.com/Netflix/metaflow/tree/e00d81e3bbdab78da7b289f37f680d1ea8a960b8/test/core) for
 current contexts and examples.
 
 Check [release notes](https://github.com/Netflix/metaflow-docs/blob/1d023210f7a4281612715eea4983d80d2b739fd7/docs/internals/release-notes.md) for exceptions to the
