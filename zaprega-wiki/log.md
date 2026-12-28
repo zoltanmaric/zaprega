@@ -170,3 +170,7 @@ Recorded the [owner’s review preferences](sources/rule-provenance.md#correctio
 ## 2026-12-28 · Python layout
 
 Recorded the owner’s [Python layout preferences](sources/rule-provenance.md#python-layout).
+
+## 2026-12-28 · README working directory
+
+Recorded [where readers start README commands](sources/rule-provenance.md#readme-working-directory) to avoid redundant directory changes.

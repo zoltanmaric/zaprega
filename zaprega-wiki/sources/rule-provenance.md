@@ -116,3 +116,7 @@ On 2026-12-28 the owner asked to keep short [Python function signatures](../../.
 The owner also adopted explicit keyword arguments, keyword-only parameters and vertical [Kedro node and configuration layout](../../.apm/instructions/pipelines.instructions.md) from Kpler. These are shared style preferences.
 
 The owner selected an 88-character default for Python and requested both Ruff formatting and the E501 line-length check in CI. The formatter can leave long comments and strings intact.
+
+## README working directory
+
+On 2026-12-28 the owner asked for [README commands](../../.apm/instructions/writing.instructions.md) to start in the directory containing the README. A component guide had told readers already in the component directory to enter it again.
