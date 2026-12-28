@@ -182,3 +182,9 @@ Added the [Metaflow guide](knowledge/metaflow/index.md) and [manual coverage](kn
 ## 2026-12-28 · Logical plans and physical execution plans
 
 Recorded a [provisional split between pipeline design, orchestration and experiment tracking](investigations/kedro-metaflow-integration.md). Linked the [Kedro dataset and Viz checks](knowledge/kedro/sources.md#distributed-execution-checks), [Metaflow recovery and packaging trial](knowledge/metaflow/sources.md#kedro-integration-trial) and [MLflow comparison guidance](knowledge/mlflow/ml-tracking.md#which-run-should-i-compare).
+
+## 2026-12-28 · Dagster
+
+Added the [Dagster guide](knowledge/dagster/index.md) and [manual coverage](knowledge/dagster/sources.md).
+[Local checks](knowledge/dagster/trial.md) traced one result across two graph views,
+distinguished an empty event from a newer sample and recovered failed work.
