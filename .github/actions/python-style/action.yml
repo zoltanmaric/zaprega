@@ -1,0 +1,22 @@
+name: Python style
+description: Check formatting, line length and Pyflakes diagnostics on tracked Python
+inputs:
+  files:
+    description: Optional path to a NUL-separated list of repository Python files
+    default: ''
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: python -m pip install ruff==0.17.7
+    - shell: bash
+      env:
+        FILES: ${{ inputs.files }}
+      run: |
+        if [[ -z "$FILES" ]]; then
+          FILES=$(mktemp)
+          git ls-files -z -- '*.py' > "$FILES"
+        fi
+        config="$GITHUB_ACTION_PATH/../../../ruff.toml"
+        xargs -0 -r ruff format --config "$config" --check -- < "$FILES"
+        xargs -0 -r ruff check --config "$config" -- < "$FILES"

@@ -83,9 +83,23 @@ On Linux, add `--with-deps` to the install command to install system libraries.
 
 ## Python style
 
-[CI](.github/workflows/python-style.yml) runs Ruff 0.17.7 on tracked Python files. Use the same checks from the repository root with Ruff on your path. The formatter targets 88 characters. The E501 check catches long lines the formatter leaves intact.
+[CI](.github/workflows/python-style.yml) runs the [Python style action](.github/actions/python-style/action.yml)
+on tracked Python files. It uses Ruff 0.17.7 with [88 columns, E501, E9 and Pyflakes](ruff.toml).
+For a quick local check, pass changed paths to `ruff format --check` and `ruff check`.
+Leave full scans to CI during normal iteration.
 
-```sh
-git ls-files -z -- '*.py' | xargs -0 ruff format --config ruff.toml --check
-git ls-files -z -- '*.py' | xargs -0 ruff check --config ruff.toml
-```
+After checkout and Python setup on Linux, consumers can run the style action
+with a pinned Zaprega revision. To narrow the file set, pass the path of a
+NUL-separated file list as `files`. Copy the Ruff configuration for local use.
+
+The [project action](.github/actions/python-checks/action.yml) also needs uv.
+Set `project` to a locked project directory with mypy in its development
+dependencies and targets in its mypy configuration. Set `metaflow: 'true'`
+for projects with Metaflow installed. CI then adds Pylint 4.2.1 for one
+command and checks tracked flow files using Metaflow's own errors-only filters.
+The check fails if it finds no flows or the analyzer cannot run.
+
+Discovery reads Python syntax without importing flow modules. Define flows as
+module-level subclasses with explicit imports. The check follows import aliases
+and unambiguous inheritance across tracked files. Dynamic class creation,
+re-exports and conditional imports can escape discovery.

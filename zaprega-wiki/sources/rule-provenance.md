@@ -120,3 +120,11 @@ The owner selected an 88-character default for Python and requested both Ruff fo
 ## README working directory
 
 On 2026-12-28 the owner asked for [README commands](../../.apm/instructions/writing.instructions.md) to start in the directory containing the README. A component guide had told readers already in the component directory to enter it again.
+
+## Python static checks
+
+On 2026-12-28 the owner asked to keep agent iteration fast and delegate full
+Python checks to CI. The owner chose shared Ruff correctness rules, project
+mypy targets and errors-only Pylint for every Metaflow flow. A manually
+maintained list could miss new flows. The [CI actions](../../README.md#python-style)
+keep project dependencies and exceptions under consumer control.
