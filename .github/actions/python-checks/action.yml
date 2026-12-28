@@ -1,0 +1,25 @@
+name: Python project checks
+description: Check configured mypy targets and optionally lint every Metaflow flow
+inputs:
+  project:
+    description: Locked uv project with mypy and its target configuration
+    required: true
+  metaflow:
+    description: Run errors-only Pylint on all tracked flow definitions
+    default: 'false'
+runs:
+  using: composite
+  steps:
+    - name: Check types
+      shell: bash
+      env:
+        PROJECT: ${{ inputs.project }}
+      run: uv run --locked --directory "$PROJECT" mypy
+    - name: Check Metaflow files
+      if: inputs.metaflow == 'true'
+      shell: bash
+      env:
+        PROJECT: ${{ inputs.project }}
+      run: |
+        uv run --locked --project "$PROJECT" --with pylint==4.2.1 \
+          python "$GITHUB_ACTION_PATH/check_flows.py"

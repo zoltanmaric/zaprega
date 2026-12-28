@@ -1,4 +1,4 @@
 line-length = 88
 
 [lint]
-select = ["E501"]
+select = ["E501", "E9", "F"]
