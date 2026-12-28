@@ -11,7 +11,7 @@
 
 ## Investigations
 
-- [Kedro and Metaflow integration for local and AWS Batch execution](investigations/kedro-metaflow-integration.md) — Compare Kedro’s logical plan with Metaflow’s physical execution plan. Covers task grouping, recovery, run visibility, alternatives and when to add MLflow tracking.
+- [Kedro and Metaflow integration for local and AWS Batch execution](investigations/kedro-metaflow-integration.md) — Compare Kedro’s logical plan with Metaflow’s physical execution plan. See [why we would keep both tools over Dagster](investigations/kedro-metaflow-integration.md#should-we-switch-to-dagster), how to recover a run and when to add MLflow tracking.
 
 ## Guides
 
