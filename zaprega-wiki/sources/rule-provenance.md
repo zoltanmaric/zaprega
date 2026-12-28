@@ -108,3 +108,11 @@ On 2026-12-28 the owner asked for the [pull-request skill](../../.apm/skills/pul
 On 2026-12-28 the owner chose to [diagnose corrections](../../.apm/instructions/user-questions.instructions.md) and make [tests](../../.apm/instructions/testing.instructions.md), [prose](../../.apm/instructions/writing.instructions.md) and [data conventions](../../.apm/instructions/implementation-boundaries.instructions.md) understandable without the original conversation. These are preferences. Their effect on review time has not been measured.
 
 For example, consider three orders with promised and actual delivery days. One arrived two days early, one arrived four days late and one is still open. A test for mean absolute delivery error among completed orders can show the three rows, select the result by customer and assert both the count of two and the mean of `(2 + 4) / 2` days. The reader can see why the open order contributes nothing to either total.
+
+## Python layout
+
+On 2026-12-28 the owner asked to keep short [Python function signatures](../../.apm/instructions/writing.instructions.md) compact and put each parameter on its own line when a signature wraps. Each project sets its own line length.
+
+The owner also adopted explicit keyword arguments, keyword-only parameters and vertical [Kedro node and configuration layout](../../.apm/instructions/pipelines.instructions.md) from Kpler. These are shared style preferences.
+
+The owner selected an 88-character default for Python and requested both Ruff formatting and the E501 line-length check in CI. The formatter can leave long comments and strings intact.

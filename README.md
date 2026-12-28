@@ -80,3 +80,12 @@ uv run --locked python -m unittest discover -v -s evals/browser
 ```
 
 On Linux, add `--with-deps` to the install command to install system libraries.
+
+## Python style
+
+[CI](.github/workflows/python-style.yml) runs Ruff 0.17.7 on tracked Python files. Use the same checks from the repository root with Ruff on your path. The formatter targets 88 characters. The E501 check catches long lines the formatter leaves intact.
+
+```sh
+git ls-files -z -- '*.py' | xargs -0 ruff format --config ruff.toml --check
+git ls-files -z -- '*.py' | xargs -0 ruff check --config ruff.toml
+```

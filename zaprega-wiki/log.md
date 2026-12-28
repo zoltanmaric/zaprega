@@ -166,3 +166,7 @@ Recorded [why the pull-request skill starts listening before checking GitHub](so
 ## 2026-12-28 · Reviewing work without the original conversation
 
 Recorded the [owner’s review preferences](sources/rule-provenance.md#corrections-and-review-context) and a [fresh catalog check](knowledge/kedro/previews.md#check-saved-previews-in-ci) for saved previews.
+
+## 2026-12-28 · Python layout
+
+Recorded the owner’s [Python layout preferences](sources/rule-provenance.md#python-layout).
