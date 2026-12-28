@@ -17,7 +17,9 @@ The product owns record selection, adapters and redistribution decisions. Share 
 
 Can a reviewer reopen an intermediate table after the pipeline exits? Run the registered example in a clean output directory. Open a fresh catalog with the same configuration and data versions. An in-memory result from the run could hide a missing file.
 
-For example, if the graph shows hourly predictions and their daily score, walk `pipeline.datasets()`, skip parameters and select the datasets promised to reviewers. Call each dataset’s `preview()` through the fresh catalog. Check that the selected hour appears as a visible column value, even if the table stores it in the index. Check that the score covers the same day. Report the dataset name on failure.
+For example, if the graph shows hourly predictions and their daily score, walk `pipeline.datasets()`, skip parameters and select the datasets promised to reviewers. From the fresh catalog, call `dataset.preview(**preview_args)` with the dataset’s configured `metadata.kedro-viz.preview_args`. Use `dataset.preview()` only when no arguments are configured. Otherwise the test could sample different rows or miss an invalid setting. [Kedro-Viz 12.6.0 preview call](https://github.com/kedro-org/kedro-viz/blob/v12.6.0/package/kedro_viz/models/flowchart/node_metadata.py#L296-L302)
+
+Check that the selected hour appears as a visible column value, even if the table stores it in the index. Check that the score covers the same day. Report the dataset name on failure.
 
 For an example that should return no rows, verify the expected columns and zero rows. A failed read cannot establish that the table is empty. The CI check exercises the data behind the preview. Open the graph separately to verify what readers see.
 
