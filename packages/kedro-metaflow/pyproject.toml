@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zaprega-kedro-metaflow"
+version = "0.1.0"
+description = "Generate Metaflow Python from a registered Kedro pipeline"
+requires-python = ">=3.12"
+dependencies = ["kedro==1.8.0", "metaflow==2.19.41"]
+
+[project.scripts]
+kedro-metaflow = "zaprega_kedro_metaflow.__main__:main"

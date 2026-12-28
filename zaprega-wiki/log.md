@@ -201,3 +201,7 @@ views and taking responsibility for Batch placement. The
 The [decision](investigations/kedro-metaflow-integration.md#should-we-switch-to-dagster)
 keeps Kedro and Metaflow for visual review and native Batch placement.
 It explains the historical preview risk and what would justify a switch.
+
+## 2026-12-28 · Generate Metaflow Python from a Kedro graph
+
+Recorded the [one-node-per-step boundary](investigations/kedro-metaflow-integration.md#why-not-generate-the-physical-plan) and local join behavior.

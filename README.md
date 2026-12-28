@@ -63,7 +63,10 @@ Actions write. Rerun a failed dispatch from Actions or run the workflow on main.
 See [Copper Sushi CI](https://github.com/zoltanmaric/coppersushi/blob/main/.github/workflows/README.md#automatic-zaprega-updates)
 for the update and merge checks.
 
-## Browser packages
+## Packages
+
+[Kedro to Metaflow](packages/kedro-metaflow/README.md) generates Python flows
+from a registered Kedro graph and runs each node through the project catalog.
 
 The [Kedro-Viz embed](packages/kedro-viz-embed/README.md) provides a lazy React
 viewer for static and offline pages. Its npm version and build are independent of APM.

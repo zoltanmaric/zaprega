@@ -114,6 +114,15 @@ execution are [different infrastructure decisions](../knowledge/metaflow/infrast
 
 ## Why not generate the physical plan?
 
+[The shared generator](../../packages/kedro-metaflow/README.md) covers the
+one-node-per-step case. It removes redundant scheduling edges while retaining
+the dataset inputs they represent. Two branches can serialize the same
+inherited value differently, so the join takes one copy of each common
+ancestor's results before merging the branch outputs. The
+[standalone tests](../../packages/kedro-metaflow/tests/test_generate.py)
+exercise catalog conversions, a shared in-memory input and independent
+branches. These checks cover local workers.
+
 A pure converter can extract the dependency order without knowing what the
 functions calculate. It cannot infer whether a list should be processed as
 a whole, once per item or in groups. It also needs to know where values can
