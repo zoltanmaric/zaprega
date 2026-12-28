@@ -99,6 +99,10 @@ The owner requested a visible PR question about cleanup in the affected operatio
 
 On 2026-12-15 the owner had to ask whether a forecast preview principle applied across projects and whether individual wiki corrections should change the shared skill. [#51](https://github.com/zoltanmaric/zaprega/pull/51) proposed a common way to reproduce product previews while leaving example selection to each project. [#49](https://github.com/zoltanmaric/zaprega/pull/49) taught the wiki skill to preserve search terms across rewrites. [#53](https://github.com/zoltanmaric/zaprega/pull/53) illustrates shared code too. The viewer inherits the host theme and validates the selected graph.
 
+## Waiting for pull request changes
+
+On 2026-12-28 the owner asked for the [pull-request skill](../../.apm/skills/pull-request/SKILL.md#lifecycle-protocol) to follow the event hint from GitHub CLI 2.108.0. The CLI skips events before the stream connects and during disconnections. Its `gh event listen --help` explains that events can repeat and that the default listener exits after one event.
+
 ## Corrections and review context
 
 On 2026-12-28 the owner chose to [diagnose corrections](../../.apm/instructions/user-questions.instructions.md) and make [tests](../../.apm/instructions/testing.instructions.md), [prose](../../.apm/instructions/writing.instructions.md) and [data conventions](../../.apm/instructions/implementation-boundaries.instructions.md) understandable without the original conversation. These are preferences. Their effect on review time has not been measured.
