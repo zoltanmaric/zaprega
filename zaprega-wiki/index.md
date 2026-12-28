@@ -35,6 +35,7 @@ These guides combine several sources to answer an engineering question. For one 
 
 ### Tools and manuals
 
+- [Dagster](knowledge/dagster/index.md) — Trace a result through assets and operations. Choose when validation should block publication, recover failed steps and compare open source with Dagster+. [Manual coverage and local checks](knowledge/dagster/sources.md)
 - [Metaflow](knowledge/metaflow/index.md) — Run selected tasks on AWS Batch, join parallel results, recover a failed run and trace its artifacts. Choose when to move orchestration off the laptop, schedule a deployment or wait for upstream data. [Manual coverage and checks](knowledge/metaflow/sources.md)
 
 - [marimo](knowledge/marimo/index.md) — A reactive Python notebook for exploratory data analysis (EDA). Profile and edit tables, link charts to records, query large inputs, test feature availability, control reruns, pair with an agent and publish interactive apps.
