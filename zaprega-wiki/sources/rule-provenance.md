@@ -24,7 +24,9 @@ On 2026-12-03, the owner requested a shared default after reviewing Czarphage’
 
 ## Remove dangling Docker images
 
-The owner authorized [dangling Docker image cleanup](../../.apm/instructions/docker-cleanup.instructions.md#remove-dangling-docker-images) after a local Czarphage preview build ran out of Docker disk space. Removing dangling images reclaimed 9.8 GB and the build succeeded on retry. The amount reclaimed reflects that local Docker engine at the time of the incident.
+The owner authorized [dangling Docker image cleanup](../../.apm/instructions/docker-cleanup.instructions.md#reclaim-local-docker-disk-space) after a local Czarphage preview build ran out of Docker disk space. Removing dangling images reclaimed 9.8 GB and the build succeeded on retry. The amount reclaimed reflects that local Docker engine at the time of the incident.
+
+On 2026-12-28, both local worker image builds for [Czarphage #147](https://github.com/LyzorTx/czarphage/pull/147) ran out of Docker disk space. Dangling image cleanup reclaimed zero bytes. Docker reported 21.3 GB of reclaimable build cache. The owner authorized `docker builder prune --force` for unused local build cache. The reported cache size was an estimate. No build cache was cleared during that check.
 
 
 ## Naming datasets and collections

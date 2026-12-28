@@ -205,3 +205,7 @@ It explains the historical preview risk and what would justify a switch.
 ## 2026-12-28 · Python static checks
 
 Recorded [why agents use focused local checks and CI checks all flows](sources/rule-provenance.md#python-static-checks).
+
+## 2026-12-28 · Local Docker build cache cleanup
+
+Recorded the owner's [permission to prune unused build cache](sources/rule-provenance.md#remove-dangling-docker-images) when a local Docker task needs disk space.
