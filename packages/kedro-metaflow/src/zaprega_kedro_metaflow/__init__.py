@@ -1,10 +1,13 @@
 """Generate one Metaflow step per Kedro node."""
 
+import builtins
 from importlib.resources import files
 from keyword import iskeyword
 import re
 
 from kedro.pipeline import Pipeline
+
+from . import _runtime
 
 
 def _identifier(*, name: str) -> str:
@@ -17,7 +20,12 @@ def render(
     """Return a Python entry point for a registered pipeline or its selected nodes."""
     if flow_name is None:
         flow_name = "Kedro_" + _identifier(name=pipeline_name)
-    if not flow_name.isidentifier() or iskeyword(flow_name):
+    if (
+        not flow_name.isidentifier()
+        or iskeyword(flow_name)
+        or flow_name in vars(_runtime)
+        or flow_name in vars(builtins)
+    ):
         raise ValueError(f"Invalid Python flow name: {flow_name!r}")
 
     nodes = pipeline.nodes

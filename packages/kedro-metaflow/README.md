@@ -24,6 +24,7 @@ For a slice, use the same registry key as the complete pipeline. The selected
 nodes must be available under that key when workers start.
 
 ```python
+from kedro.framework.project import pipelines
 from zaprega_kedro_metaflow import render
 
 source = render(
@@ -39,8 +40,9 @@ Each step opens a fresh Kedro session and runs one node through
 `SequentialRunner`. Downstream steps reopen persistent datasets through the
 catalog. Metaflow carries outputs of `MemoryDataset` and its subclasses.
 In-memory inputs supplied only by a previous process need a persistent
-source or a producing node. A run does not share session hooks or mutable
-state between workers.
+source or a producing node. The runner is invoked directly. Kedro pipeline, node and
+dataset execution hooks do not run. Do not use this path for a project that
+depends on those hooks for validation, input changes or other side effects.
 
 Use `check` before execution. Metaflow requires structured splits and joins.
 Some Kedro graphs have overlapping branches that cannot form those blocks.

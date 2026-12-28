@@ -9,6 +9,19 @@ from tempfile import TemporaryDirectory
 import unittest
 
 
+class FlowNameTest(unittest.TestCase):
+    def test_rejects_names_that_replace_worker_dependencies(self):
+        from kedro.pipeline import Pipeline
+        from zaprega_kedro_metaflow import render
+
+        for name in ("execute", "KedroSession", "isinstance"):
+            with (
+                self.subTest(name=name),
+                self.assertRaisesRegex(ValueError, "Invalid Python flow name"),
+            ):
+                render(pipeline=Pipeline([]), pipeline_name="example", flow_name=name)
+
+
 class GenerateTest(unittest.TestCase):
     def setUp(self):
         work = TemporaryDirectory()
