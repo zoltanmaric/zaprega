@@ -150,7 +150,7 @@ and [Metaflow checks](../knowledge/metaflow/sources.md#kedro-integration-trial).
 | Metaflow alone | One flow definition with artifacts and task inspection | Reviewers can reason from steps and task artifacts without a separate graph of named datasets. |
 | [Airflow](../knowledge/kedro/deployment.md#what-do-deployment-integrations-generate) | A maintained Kedro DAG generator and strong scheduled backfills | Operating a scheduler is already justified by recurring date-based work. |
 | [Prefect](../knowledge/kedro/deployment.md#what-do-deployment-integrations-generate) | Dynamic Python control flow and task mapping | That flexibility outweighs adapting the Kedro example and handling Batch job completion. |
-| [AWS Step Functions](../knowledge/metaflow/production.md) | Coordination survives the launching machine | Unattended completion matters. Check supported transitions before adopting this deployment target. |
+| [AWS Step Functions](../knowledge/metaflow/production.md) | Coordination survives the launching machine | Unattended completion matters. The 2.19.41 integration rejects conditional transitions such as the trial’s empty branch. Deploying that flow would require a change. |
 | [MLflow](../knowledge/mlflow/ml-tracking.md#which-run-should-i-compare) | Searchable metrics, parameters and artifacts across experiments | Repeated comparisons on identified datasets justify tracking the extra records. |
 | Dagster | An open question about combining asset review and orchestration | Evaluation deliberately postponed. No comparative verdict yet. |
 

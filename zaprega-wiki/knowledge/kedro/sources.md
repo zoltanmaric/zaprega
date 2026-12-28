@@ -53,5 +53,5 @@ class-resolution issue seen in the [five-graph trial](../../investigations/pipel
 With Kedro 1.8.0 and Kedro-Viz 12.6.0, a named three-node sequential
 pipeline wrote three completion events. A separate ThreadRunner run
 warned and produced no event file. The check inspected the file and
-[selection predicate](https://github.com/kedro-org/kedro-viz/blob/v12.6.0/src/kedro_viz/integrations/kedro/hooks_utils.py#L132-L189).
+[selection predicate](https://github.com/kedro-org/kedro-viz/blob/v12.6.0/package/kedro_viz/integrations/kedro/hooks_utils.py#L132-L189).
 It did not verify rendering for partial runs.
