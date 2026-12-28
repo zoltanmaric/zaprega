@@ -48,7 +48,7 @@ entry, `validate_deployment_grouping` returned no errors. After accessing
 in that catalog only. A second catalog from the same configuration reported
 no value. The [dataset inspection code](https://github.com/kedro-org/kedro/blob/1.8.0/kedro/inspection/grouping.py#L177-L274)
 distinguishes a dataset object from a configuration. This reproduced the
-class-resolution issue seen in the [five-graph trial](../../investigations/pipeline-execution.md#what-the-experiments-established).
+class-resolution issue seen in the [five-graph trial](../../investigations/kedro-metaflow-integration.md#what-the-experiments-established).
 
 With Kedro 1.8.0 and Kedro-Viz 12.6.0, a named three-node sequential
 pipeline wrote three completion events. A separate ThreadRunner run

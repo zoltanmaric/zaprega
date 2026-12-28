@@ -1,4 +1,4 @@
-# One logical plan, two places to run it
+# Kedro and Metaflow integration for local and AWS Batch execution
 
 **Working decision · 28 December 2026 · Open to revision.** For a team that
 reviews data pipelines visually and runs the same work locally and on AWS

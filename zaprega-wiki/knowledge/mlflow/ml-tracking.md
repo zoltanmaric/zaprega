@@ -59,5 +59,5 @@ resume as another trial.
 The [Kedro integration](../kedro/development.md#tracking-experiments-and-serving-results)
 can log parameters and saved artifacts. Identify unchanged input versions
 explicitly. A link to an artifact alone does not establish which input
-produced it. See [the workflow investigation](../../investigations/pipeline-execution.md)
+produced it. See [the Kedro and Metaflow integration study](../../investigations/kedro-metaflow-integration.md)
 for when to introduce a separate experiment history.

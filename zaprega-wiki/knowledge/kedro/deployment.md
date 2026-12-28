@@ -75,5 +75,5 @@ for queue scope and the seven-day limit on searches for finished jobs.
 - The [distributed guide](https://docs.kedro.org/en/1.8.0/deploy/distributed/)
   describes converting dependencies and selecting node groups. The
   [source check](sources.md#distributed-execution-checks) found no dedicated
-  Metaflow integration in Kedro 1.8.0. See the [two-plan investigation](../../investigations/pipeline-execution.md)
+  Metaflow integration in Kedro 1.8.0. See the [Kedro and Metaflow integration study](../../investigations/kedro-metaflow-integration.md)
   for the tradeoff between explicit orchestration and generation.

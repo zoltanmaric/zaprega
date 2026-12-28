@@ -11,7 +11,7 @@
 
 ## Investigations
 
-- [One logical plan, two places to run it](investigations/pipeline-execution.md) — How can reviewers trust a pipeline graph when the work runs in parallel? Compare local and AWS execution, read the recovery tests and find the provisional split between Kedro, Metaflow and MLflow.
+- [Kedro and Metaflow integration for local and AWS Batch execution](investigations/kedro-metaflow-integration.md) — Compare Kedro’s logical plan with Metaflow’s physical execution plan. Covers task grouping, recovery, run visibility, alternatives and when to add MLflow tracking.
 
 ## Guides
 

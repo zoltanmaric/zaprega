@@ -115,4 +115,4 @@ translation algorithm were validated by these checks.
 The [archive test](environments.md#starting-a-kedro-worker) used
 `package save`, a fresh directory per extraction and the same installed
 dependencies in a new interpreter. It verified the value 35 for input 7
-with both packaged environments. See the [decision and limits](../../investigations/pipeline-execution.md).
+with both packaged environments. See the [decision and limits](../../investigations/kedro-metaflow-integration.md).
