@@ -13,6 +13,14 @@ Use a versioned, executable example to teach the calculation. Check that a clean
 
 The product owns record selection, adapters and redistribution decisions. Share generation or validation code when multiple products need the same operation.
 
+## Check saved previews in CI
+
+Can a reviewer reopen an intermediate table after the pipeline exits? Run the registered example in a clean output directory. Open a fresh catalog with the same configuration and data versions. An in-memory result from the run could hide a missing file.
+
+For example, if the graph shows hourly predictions and their daily score, walk `pipeline.datasets()`, skip parameters and select the datasets promised to reviewers. Call each dataset’s `preview()` through the fresh catalog. Check that the selected hour appears as a visible column value, even if the table stores it in the index. Check that the score covers the same day. Report the dataset name on failure.
+
+For an example that should return no rows, verify the expected columns and zero rows. A failed read cannot establish that the table is empty. The CI check exercises the data behind the preview. Open the graph separately to verify what readers see.
+
 ## Inspecting a value in Kedro-Viz
 
 Click a dataset to inspect a preview. The tabular guide shows how to set `metadata.kedro-viz.preview_args.nrows`. This changes the displayed sample. The number of rows processed is a separate measurement. A custom dataset can implement `preview()` and return a table with `columns`, `index` and `data`. For a trace, a useful adapter filters by a stable record key before taking the sample and adds observed dtypes to the column labels. Compute full dimensions separately and label them as such. [Tabular previews](https://github.com/kedro-org/kedro-viz/blob/v12.6.0/docs/preview_pandas_datasets.md) · [Custom dataset previews](https://github.com/kedro-org/kedro-viz/blob/v12.6.0/docs/preview_custom_datasets.md)

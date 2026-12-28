@@ -98,3 +98,9 @@ The owner requested a visible PR question about cleanup in the affected operatio
 ## PR ownership
 
 On 2026-12-15 the owner had to ask whether a forecast preview principle applied across projects and whether individual wiki corrections should change the shared skill. [#51](https://github.com/zoltanmaric/zaprega/pull/51) proposed a common way to reproduce product previews while leaving example selection to each project. [#49](https://github.com/zoltanmaric/zaprega/pull/49) taught the wiki skill to preserve search terms across rewrites. [#53](https://github.com/zoltanmaric/zaprega/pull/53) illustrates shared code too. The viewer inherits the host theme and validates the selected graph.
+
+## Corrections and review context
+
+On 2026-12-28 the owner chose to [diagnose corrections](../../.apm/instructions/user-questions.instructions.md) and make [tests](../../.apm/instructions/testing.instructions.md), [prose](../../.apm/instructions/writing.instructions.md) and [data conventions](../../.apm/instructions/implementation-boundaries.instructions.md) understandable without the original conversation. These are preferences. Their effect on review time has not been measured.
+
+For example, consider three orders with promised and actual delivery days. One arrived two days early, one arrived four days late and one is still open. A test for mean absolute delivery error among completed orders can show the three rows, select the result by customer and assert both the count of two and the mean of `(2 + 4) / 2` days. The reader can see why the open order contributes nothing to either total.
