@@ -158,3 +158,7 @@ The [ingestion review](wiki-memory.md#where-new-zaprega-knowledge-goes) now chec
 ## 2026-12-21 · Ceiling effects in harness evaluations
 
 The [harness guide](harness-engineering.md#check-for-a-ceiling-effect) explains when to rerun both versions with a lighter model. The [Kedro trials](sources/rule-provenance.md#choosing-between-built-in-approaches) distinguish knowing a feature from finding the guidance for choosing it.
+
+## 2026-12-28 · Waiting for pull request changes
+
+Recorded [why the pull-request skill starts listening before checking GitHub](sources/rule-provenance.md#waiting-for-pull-request-changes).
