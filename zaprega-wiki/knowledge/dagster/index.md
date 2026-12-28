@@ -55,4 +55,4 @@ in the [directory of library integrations](connect-directory.md).
   for the edition, gaps and evidence behind these guides.
 
 For a comparison with Kedro-Viz and Metaflow, see
-[Could Dagster own both plans?](../../investigations/kedro-metaflow-integration.md#could-dagster-own-both-plans).
+[Should we switch to Dagster?](../../investigations/kedro-metaflow-integration.md#should-we-switch-to-dagster).

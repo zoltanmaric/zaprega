@@ -191,7 +191,13 @@ distinguished an empty event from a newer sample and recovered failed work.
 
 ## 2026-12-28 · Comparing Dagster with Kedro and Metaflow
 
-The [integration investigation](investigations/kedro-metaflow-integration.md#could-dagster-own-both-plans)
+The [integration investigation](investigations/kedro-metaflow-integration.md#should-we-switch-to-dagster)
 weighs a shared definition and integrated recovery against switching graph
 views and taking responsibility for Batch placement. The
 [Dagster trial](knowledge/dagster/trial.md) records the local evidence.
+
+## 2026-12-28 · Dagster decision
+
+The [decision](investigations/kedro-metaflow-integration.md#should-we-switch-to-dagster)
+keeps Kedro and Metaflow for visual review and native Batch placement.
+It explains the historical preview risk and what would justify a switch.
