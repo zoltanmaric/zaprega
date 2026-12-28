@@ -16,3 +16,5 @@ Before adding a project-local extension to a third-party tool, check its stock c
 Prefer brief disruption over adding complexity to keep an unpublished interface continuously available, unless a dependent workflow requires continuity.
 
 Document what missing values mean and why a representation matters. Include units and measurement conditions in quantity names when they affect interpretation. Preserve source names at the input boundary and explain them there. Keep model-specific encodings in model preparation.
+
+In Python, prefer explicit keyword arguments wherever supported. Use keyword-only parameters for our functions and dataclasses.

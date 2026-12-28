@@ -14,7 +14,9 @@ from PIL import Image, ImageChops
 from playwright.sync_api import sync_playwright
 from reportlab.pdfgen.canvas import Canvas
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / ".apm/skills/pdf-highlight/scripts"))
+sys.path.insert(
+    0, str(Path(__file__).resolve().parents[2] / ".apm/skills/pdf-highlight/scripts")
+)
 from pdf_highlight import pdf_highlight_url
 
 
@@ -55,20 +57,31 @@ class PDFViewerTest(unittest.TestCase):
                 thread.start()
                 try:
                     url = pdf_highlight_url(
-                        f"http://127.0.0.1:{server.server_port}/sample.pdf", 2,
+                        f"http://127.0.0.1:{server.server_port}/sample.pdf",
+                        2,
                         "220-kV line from Sittling\nto Altheim was overloaded",
                     )
                     for engine, options in [
                         (playwright.chromium, {"channel": "chromium"}),
-                        (playwright.firefox, {"firefox_user_prefs": {"pdfjs.disabled": False}}),
+                        (
+                            playwright.firefox,
+                            {"firefox_user_prefs": {"pdfjs.disabled": False}},
+                        ),
                     ]:
-                        with self.subTest(browser=engine.name), engine.launch(**options) as browser:
-                            page = browser.new_page(viewport={"width": 960, "height": 720})
+                        with (
+                            self.subTest(browser=engine.name),
+                            engine.launch(**options) as browser,
+                        ):
+                            page = browser.new_page(
+                                viewport={"width": 960, "height": 720}
+                            )
                             page.goto(url, wait_until="commit")
                             deadline = monotonic() + 15
                             while highlighted_lines(page.screenshot()) != 2:
                                 if monotonic() >= deadline:
-                                    self.fail(f"{engine.name} did not highlight both lines")
+                                    self.fail(
+                                        f"{engine.name} did not highlight both lines"
+                                    )
                                 page.wait_for_timeout(200)
                 finally:
                     server.shutdown()

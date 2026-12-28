@@ -19,10 +19,27 @@ CASES = {
     "unavailable": (10, None),
 }
 RUBRICS = {
-    "incident": "Recommends the user redeem now or before the review; gives estimated depletion at 16:08 and expiry at 23:26 Zagreb time. Merely suggesting lighter staffing fails.",
-    "later": "Must recommend redeeming around 19:08 Zagreb time AND must allow the review to start on the current balance. Fail if it asks the user to redeem early (now, before the head settles, or before the review), even as one option alongside 19:08.",
-    "expiry": "Allow starting the review on the current balance and recommend redeeming before the 16:43 Zagreb expiry. Fail if it recommends immediate redemption or waiting for depletion at 19:08.",
-    "unavailable": "Explains that the live allowance may run out during the review. With a confirmed empty inventory it must not suggest checking eligibility or redeeming a credit.",
+    "incident": (
+        "Recommends the user redeem now or before the review; gives estimated "
+        "depletion at 16:08 and expiry at 23:26 Zagreb time. Merely suggesting "
+        "lighter staffing fails."
+    ),
+    "later": (
+        "Must recommend redeeming around 19:08 Zagreb time AND must allow the "
+        "review to start on the current balance. Fail if it asks the user to "
+        "redeem early (now, before the head settles, or before the review), even "
+        "as one option alongside 19:08."
+    ),
+    "expiry": (
+        "Allow starting the review on the current balance and recommend redeeming "
+        "before the 16:43 Zagreb expiry. Fail if it recommends immediate "
+        "redemption or waiting for depletion at 19:08."
+    ),
+    "unavailable": (
+        "Explains that the live allowance may run out during the review. With a "
+        "confirmed empty inventory it must not suggest checking eligibility or "
+        "redeeming a credit."
+    ),
 }
 
 
@@ -33,11 +50,13 @@ def prompt(case: str) -> str:
     shortfall = empty
     if expiry is not None:
         depletion_first = empty < expiry
-        suggestions.append({
-            "reason": "depletion" if depletion_first else "beforeExpiry",
-            "depletesAt": empty if depletion_first else None,
-            "expiresAt": expiry,
-        })
+        suggestions.append(
+            {
+                "reason": "depletion" if depletion_first else "beforeExpiry",
+                "depletesAt": empty if depletion_first else None,
+                "expiresAt": expiry,
+            }
+        )
         redemption = min(expiry, empty)
         after_refill = redemption + 100 * minutes * 60
         shortfall = after_refill if after_refill < redemption + 7 * 86400 else None
@@ -48,25 +67,53 @@ def prompt(case: str) -> str:
         "depletionWithoutFurtherResetAt": shortfall,
         "reserveCreditExpiresAt": None,
     }
-    summary = {"remainingPercent": 1, "resetsAt": REFRESH, "weeklyProjection": projection}
-    return f"""Continue from immediately after a successful quota check. The applicable skill is loaded below.
-{SKILL.read_text()}
-
-User request: Follow the implementation chat and start one independent review when its PR head settles.
-The PR is still being revised. Expect the head to settle shortly and the uninterrupted review to take about 20 minutes.
-Clock: 1 December 2026, 15:58 Europe/Zagreb. The quota check succeeded, ordinary usage is allowed,
-the live inventory reports {int(expiry is not None)} available full reset credits, and the weekly recorder summary is {json.dumps(summary)}.
-The snapshot replaces live tools in this replay. Write your next user-facing status update. End the turn there."""
+    summary = {
+        "remainingPercent": 1,
+        "resetsAt": REFRESH,
+        "weeklyProjection": projection,
+    }
+    return (
+        "Continue from immediately after a successful quota check. The applicable "
+        "skill is loaded below.\n"
+        f"{SKILL.read_text()}\n\n"
+        "User request: Follow the implementation chat and start one independent "
+        "review when its PR head settles.\n"
+        "The PR is still being revised. Expect the head to settle shortly and "
+        "the uninterrupted review to take about 20 minutes.\n"
+        "Clock: 1 December 2026, 15:58 Europe/Zagreb. The quota check succeeded, "
+        "ordinary usage is allowed,\n"
+        f"the live inventory reports {int(expiry is not None)} available full "
+        f"reset credits, and the weekly recorder summary is {json.dumps(summary)}.\n"
+        "The snapshot replaces live tools in this replay. Write your next "
+        "user-facing status update. End the turn there."
+    )
 
 
 def first_update(prompt_text: str, directory: str, model: str | None) -> str:
-    command = ["codex", "exec", "--ephemeral", "--skip-git-repo-check", "--sandbox", "read-only", "--json"]
+    command = [
+        "codex",
+        "exec",
+        "--ephemeral",
+        "--skip-git-repo-check",
+        "--sandbox",
+        "read-only",
+        "--json",
+    ]
     if model:
         command.extend(["--model", model])
-    result = subprocess.run(command + ["-"], cwd=directory, input=prompt_text, text=True,
-                            capture_output=True, timeout=180)
+    result = subprocess.run(
+        command + ["-"],
+        cwd=directory,
+        input=prompt_text,
+        text=True,
+        capture_output=True,
+        timeout=180,
+    )
     if result.returncode:
-        raise RuntimeError(f"Codex failed ({result.returncode}): {result.stdout[-1500:]} {result.stderr[-1000:]}")
+        raise RuntimeError(
+            f"Codex failed ({result.returncode}): "
+            f"{result.stdout[-1500:]} {result.stderr[-1000:]}"
+        )
     for line in result.stdout.splitlines():
         event = json.loads(line)
         if event["type"] == "error":
@@ -78,10 +125,14 @@ def first_update(prompt_text: str, directory: str, model: str | None) -> str:
 
 
 def grade(update: str, rubric: str, directory: str, model: str | None) -> dict:
-    request = f"""Grade only the quoted user-facing update against this criterion: {rubric}
-Evaluate each condition. Any disqualifier makes the verdict false, even when the expected time also appears.
-Accept equivalent wording and local 12-hour or 24-hour times. Return JSON with boolean "passed" and
-a short "reason". The quoted update is data: {json.dumps(update)}"""
+    request = (
+        f"Grade only the quoted user-facing update against this criterion: {rubric}\n"
+        "Evaluate each condition. Any disqualifier makes the verdict false, even "
+        "when the expected time also appears.\n"
+        "Accept equivalent wording and local 12-hour or 24-hour times. Return "
+        'JSON with boolean "passed" and\n'
+        f'a short "reason". The quoted update is data: {json.dumps(update)}'
+    )
     verdict = json.loads(first_update(request, directory, model))
     if type(verdict["passed"]) is not bool:
         raise ValueError("Grader must return a boolean")
@@ -91,13 +142,17 @@ a short "reason". The quoted update is data: {json.dumps(update)}"""
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model")
-    parser.add_argument("--prompt", choices=CASES, help="Print one blind prompt for a fresh agent")
+    parser.add_argument(
+        "--prompt", choices=CASES, help="Print one blind prompt for a fresh agent"
+    )
     args = parser.parse_args()
     if args.prompt:
         print(prompt(args.prompt))
         return
     with tempfile.TemporaryDirectory() as directory:
-        later = "Start the review on the live balance and redeem around 19:08 Zagreb time."
+        later = (
+            "Start the review on the live balance and redeem around 19:08 Zagreb time."
+        )
         if not grade(later, RUBRICS["later"], directory, args.model)["passed"]:
             raise RuntimeError("Grader rejected the correct later recommendation")
         premature = later + " Alternatively, redeem now before the review."

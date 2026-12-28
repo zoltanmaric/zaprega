@@ -12,7 +12,12 @@ class BrowserTest(unittest.TestCase):
                 (playwright.chromium, {"channel": "chromium"}),
                 (playwright.firefox, {}),
             ]:
-                with self.subTest(browser=engine.name), engine.launch(**options) as browser:
+                with (
+                    self.subTest(browser=engine.name),
+                    engine.launch(**options) as browser,
+                ):
                     page = browser.new_page()
                     page.set_content("<h1>Ready</h1>")
-                    self.assertTrue(page.get_by_role("heading", name="Ready").is_visible())
+                    self.assertTrue(
+                        page.get_by_role("heading", name="Ready").is_visible()
+                    )
