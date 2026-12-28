@@ -6,6 +6,8 @@ steps and transitions. A **run** executes the flow. A **task** executes one
 step for one set of inputs. An **artifact** is a value saved by a task.
 [Framework overview](https://github.com/Netflix/metaflow-docs/blob/1d023210f7a4281612715eea4983d80d2b739fd7/docs/introduction/what-is-metaflow.md) · [Execution model](internals.md)
 
+[From a logical plan to a physical execution plan](../../investigations/kedro-metaflow-integration.md) — Which operations can share a worker? Compare explicit flows and generated steps, local execution and AWS Batch. See the limits of the Kedro integration trial.
+
 ## Choose how the work runs
 
 - [Choose infrastructure](infrastructure.md) when a laptop runs out of memory, a colleague cannot find a result, or the workflow has to finish after the launcher disconnects. Find local tutorials and the Kubernetes dev stack.

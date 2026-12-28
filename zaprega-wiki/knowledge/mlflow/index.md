@@ -2,6 +2,8 @@
 
 MLflow is an open-source platform for tracking machine learning experiments, managing model versions and evaluating AI agents. It records what went into a training run and how the model performed so teams can compare versions and decide which to deploy. For an agent, MLflow can show the steps behind an answer, including which tools it called and where a request failed.
 
+[Which run should I compare?](ml-tracking.md#which-run-should-i-compare) — Distinguish an experiment from a scheduler retry and connect the measured result to the execution that produced it.
+
 ## From training to a prediction
 
 - [Record a fit and compare tuning trials](ml-tracking.md#what-can-i-capture-from-an-existing-fit) Choose framework autologging or explicit logging for a custom loop. Find candidate runs and the full search results, and capture CPU, memory and GPU metrics during training.

@@ -9,6 +9,10 @@
 
 [Knowledge log](log.md) — Find when a decision changed and follow the dated entry to the relevant guide, source or experiment across the wiki.
 
+## Investigations
+
+- [Kedro and Metaflow integration for local and AWS Batch execution](investigations/kedro-metaflow-integration.md) — Compare Kedro’s logical plan with Metaflow’s physical execution plan. Covers task grouping, recovery, run visibility, alternatives and when to add MLflow tracking.
+
 ## Guides
 
 These guides combine several sources to answer an engineering question. For one author's framework or a tool's behaviour, start with the [source collections](#knowledge).

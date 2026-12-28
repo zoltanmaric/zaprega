@@ -42,3 +42,12 @@ The storage checks did not run a tracking server, train a model or call a live p
 A targeted tracking revisit used [MLflow Skinny 3.18.2](https://pypi.org/project/mlflow-skinny/3.18.2/), scikit-learn 1.8.0 and pandas 3.0.6 against a temporary SQLite store. A six-candidate, two-fold `GridSearchCV` produced five child runs by default and six with `max_tuning_runs=None`. Both parents had six rows in `cv_results.csv`. An explicit run around `Ridge.fit` with `exclusive=True` held no automatic fit parameters. [Rank selection](https://github.com/mlflow/mlflow/blob/v3.18.2/mlflow/sklearn/utils.py#L810-L846) · [Separate artifact write](https://github.com/mlflow/mlflow/blob/v3.18.2/mlflow/sklearn/__init__.py#L1785-L1815) · [Fit bypass](https://github.com/mlflow/mlflow/blob/v3.18.2/mlflow/utils/autologging_utils/safety.py#L375-L404)
 
 The [tracking note](ml-tracking.md#what-can-i-capture-from-an-existing-fit) also checks the PyTorch guide’s conflicting examples against the Lightning fit patches, and checks the CatBoost packaging API and system metrics guide against 3.18.2 source. Those checks did not run PyTorch, CatBoost or the system monitor.
+
+### Tracking alongside an orchestrator
+
+The [comparison guidance](ml-tracking.md#which-run-should-i-compare) draws
+on the [Tracking API and UI overview](https://mlflow.org/docs/latest/tracking/index.html),
+[Kedro integration](https://docs.kedro.org/en/1.8.0/integrations-and-plugins/mlflow/)
+and [Metaflow recovery checks](../metaflow/sources.md#kedro-integration-trial).
+Linking the run identifiers is design advice. No combined tracking service
+was deployed.

@@ -28,3 +28,15 @@ An image can supply OS tools and supporting files while the step uses an isolate
 ## Supply settings and credentials
 
 Use `@environment(vars={...})` for ordinary variables that must exist before a task starts. Use `@secrets(sources=[...])` to fetch credentials at execution time from AWS Secrets Manager, Azure Key Vault or GCP Secret Manager and expose them as task environment variables. Set `METAFLOW_DEFAULT_SECRETS_BACKEND_TYPE` or give a source dictionary with `type`, `id` and optional provider-specific `options`. The AWS source can use a full ARN to specify another account or region. Use `role` when the running identity is allowed to assume a dedicated role. Azure and GCP support short names with a configured prefix. Select different secret names by run or deployment and grant each task identity access to its intended secrets. Read credentials without logging or storing their values as artifacts. [Environment API](https://github.com/Netflix/metaflow-docs/blob/1d023210f7a4281612715eea4983d80d2b739fd7/docs/api/step-decorators/environment.md#environment) · [Secrets configuration](https://github.com/Netflix/metaflow-docs/blob/1d023210f7a4281612715eea4983d80d2b739fd7/docs/scaling/secrets.md#configuring-a-secrets-backend) · [Roles and provider addressing](https://github.com/Netflix/metaflow-docs/blob/1d023210f7a4281612715eea4983d80d2b739fd7/docs/scaling/secrets.md#advanced-topics) · [Secrets API](https://github.com/Netflix/metaflow-docs/blob/1d023210f7a4281612715eea4983d80d2b739fd7/docs/api/step-decorators/secrets.md#secrets).
+
+## Starting a Kedro worker
+
+Test startup from an extracted package. In a [local trial](sources.md#kedro-integration-trial)
+the default archive contained the Python code but omitted `pyproject.toml`.
+Kedro could not bootstrap the project from that directory. With
+`--package-suffixes=.py,.yml,.toml` the project loaded, but the empty
+`conf/local` directory was absent. Selecting a packaged environment
+explicitly in the worker session fixed startup. Inspect the archive for
+unintended files before using broad suffixes. A worker image can supply
+the project instead. Verify which root and configuration the worker loads
+when code exists in both places.

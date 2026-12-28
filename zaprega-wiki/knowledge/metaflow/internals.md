@@ -52,3 +52,14 @@ editor and UI features, Kubernetes tests, devcontainers and Nomad.
 Verify availability separately. The [applicant guide](https://github.com/Netflix/metaflow-docs/blob/1d023210f7a4281612715eea4983d80d2b739fd7/docs/internals/gsoc-2026-contributor-guide.md)
 has program-specific rules on starter issues, end-to-end reproduction,
 mentor contact and disclosure of AI assistance.
+
+## Can a configuration generate steps?
+
+The [2.19.41 parser](https://github.com/Netflix/metaflow/blob/e00d81e3bbdab78da7b289f37f680d1ea8a960b8/metaflow/graph.py#L432-L476)
+reads source and parses transitions for ordinary multi-step flows.
+[Mutators](configuration.md#decide-how-to-share-behavior-across-flows)
+can change the decorators on those steps. Use foreach for a runtime
+number of items. A static dependency graph from another framework can
+contain edges that do not fit structured splits and joins. The
+[Kedro trial](sources.md#kedro-integration-trial) separates the order
+in which tasks must run from the values they must exchange.
