@@ -162,3 +162,7 @@ The [harness guide](harness-engineering.md#check-for-a-ceiling-effect) explains 
 ## 2026-12-28 · Waiting for pull request changes
 
 Recorded [why the pull-request skill starts listening before checking GitHub](sources/rule-provenance.md#waiting-for-pull-request-changes).
+
+## 2026-12-28 · Reviewing work without the original conversation
+
+Recorded the [owner’s review preferences](sources/rule-provenance.md#corrections-and-review-context) and a [fresh catalog check](knowledge/kedro/previews.md#check-saved-previews-in-ci) for saved previews.

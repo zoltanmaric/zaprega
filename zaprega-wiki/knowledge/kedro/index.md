@@ -6,6 +6,7 @@ Kedro is a Python framework for building and running data pipelines. Teams conne
 
 - [Trace a result](tracing.md) — What can the graph tell you about a particular run? Follow a forecast to its training data and request, or replay a batch total from the records that contributed.
 - [Reproducible product previews](previews.md) — How can a local build and a published graph show the same example? Follow one record through branches, joins and aggregates.
+- [Check saved previews in CI](previews.md#check-saved-previews-in-ci) — Can a fresh catalog reopen intermediate tables with the same preview settings after the pipeline exits?
 - [Inspect a value in Kedro-Viz](previews.md#inspecting-a-value-in-kedro-viz) — Does a sample explain a historical result? Check node inputs, column dependencies and which runs appear in Workflow.
 - [Read a preview count](previews.md#what-does-previewing-first-96-rows-mean) — Why can a selected day look like the first 96 rows? Choose between the native grid and a captioned HTML table.
 

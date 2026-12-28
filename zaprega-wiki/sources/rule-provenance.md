@@ -102,3 +102,9 @@ On 2026-12-15 the owner had to ask whether a forecast preview principle applied 
 ## Waiting for pull request changes
 
 On 2026-12-28 the owner asked for the [pull-request skill](../../.apm/skills/pull-request/SKILL.md#lifecycle-protocol) to follow the event hint from GitHub CLI 2.108.0. The CLI skips events before the stream connects and during disconnections. Its `gh event listen --help` explains that events can repeat and that the default listener exits after one event.
+
+## Corrections and review context
+
+On 2026-12-28 the owner chose to [diagnose corrections](../../.apm/instructions/user-questions.instructions.md) and make [tests](../../.apm/instructions/testing.instructions.md), [prose](../../.apm/instructions/writing.instructions.md) and [data conventions](../../.apm/instructions/implementation-boundaries.instructions.md) understandable without the original conversation. These are preferences. Their effect on review time has not been measured.
+
+For example, consider three orders with promised and actual delivery days. One arrived two days early, one arrived four days late and one is still open. A test for mean absolute delivery error among completed orders can show the three rows, select the result by customer and assert both the count of two and the mean of `(2 + 4) / 2` days. The reader can see why the open order contributes nothing to either total.
