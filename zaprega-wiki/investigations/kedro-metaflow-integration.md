@@ -4,7 +4,10 @@
 reviews data pipelines visually and runs the same work locally and on AWS
 Batch, keep the **logical plan in Kedro** and describe the **physical
 execution plan in Metaflow**. Leave MLflow out until comparing experiments
-becomes a recurring need.
+becomes a recurring need. [Dagster](#could-dagster-own-both-plans)
+can express both plans in one project. For this use case, reviewing an
+operation beside its datasets and retaining native Batch placement carry
+more weight than having one application for graph review and recovery.
 
 This is a design under evaluation. It does not prescribe a stack for every
 project. The terms describe the roles we want these tools to play. There is
@@ -141,6 +144,52 @@ and [Metaflow checks](../knowledge/metaflow/sources.md#kedro-integration-trial).
 | Can every dependency become a transition? | Two of five empty graph translations failed join checks. Removing redundant ordering edges let all five pass. | The original data edges still matter. Graph validation cannot test the handoff. |
 | Can every group run separately? | The first check flagged one in-memory value. Resolving custom dataset classes exposed six more. | A saved preview and a reloadable worker input are different contracts. |
 
+## Could Dagster own both plans?
+
+For local execution, yes. Keeping AWS Batch requires additional integration
+work. The [Dagster 1.13.35 trial](../knowledge/dagster/trial.md) kept the
+selection, two calculations and a three-input join in one definition.
+The direct dependency from selection to join remained visible. A second
+test [mapped work inside one asset](../knowledge/dagster/trial.md#can-one-graph-record-table-updates-and-retry-individual-items).
+Only the failed item retried. All five tables still recorded one update
+each. When the selection was empty, the join produced an empty table.
+This test ran in process. It verified the combination of table updates
+and per-item retries. It did not establish parallel execution on workers.
+
+**Before a run**, a reviewer can challenge the direct edge in asset
+lineage. To see the operation and its three inputs, open the job, turn
+off **View as Asset Graph** and enable **Explode graphs**. These views
+share executable definitions. The author decides which intermediates
+deserve [separate asset histories](../knowledge/dagster/build-review.md#which-boundaries-should-reviewers-see).
+Kedro-Viz puts operations and datasets on the same canvas within one
+pipeline. It also needs a second view when a launch node hides a worker
+pipeline. [Dagster+ branch deployments](../knowledge/dagster/deploy-branches.md)
+can highlight changes to asset definitions. An unchanged edge can still
+carry different rows after a code change.
+
+**After a run**, Dagster OSS keeps step attempts, logs and asset events
+in one application. The trial supplied counts, schemas and sample rows.
+The built-in sidebar rendered all five samples. After a later write,
+[the empty run's historical Overview](../knowledge/dagster/trial.md#which-rows-belonged-to-which-run)
+showed newer rows. Its selected event still showed zero. Check the event
+against the producing run and retain [versioned outputs](../knowledge/dagster/api-execution.md#retrieve-a-stored-asset-and-its-recorded-history)
+for replay. In [Dagster+ Hybrid](../knowledge/dagster/deploy-hosted.md#what-leaves-a-hybrid-environment),
+preview metadata can reach the hosted service even when workers run locally.
+
+**For recovery**, both Metaflow and Dagster reused successful items. In a
+separate [Dagster job](../knowledge/dagster/trial.md#what-ran-again-after-a-failure),
+the UI reran item 4 and the join after Launchpad or `dagster job launch`.
+The same action failed after `dagster job execute`. The latter run lacked
+the origin the UI needed. [Check the launch path](../knowledge/dagster/api-cli.md#does-dg-launch-test-the-configured-launcher)
+before treating a local run as a deployment test.
+
+**For AWS Batch**, the [AWS library check](../knowledge/dagster/trial.md#what-did-the-aws-check-establish)
+found ECS placement and no Batch launcher, executor or Pipes client in
+`dagster-aws` 0.29.35. A step could submit a Batch job through the AWS
+SDK. The team would own tracking, cancellation and safe retries after
+an uncertain submission. A [custom Pipes client](../knowledge/dagster/connect-external-compute.md#customize-only-the-part-that-differs)
+could bring back events. Neither approach was tested on AWS.
+
 ## Which alternatives would change the decision?
 
 | Option | What it buys | When to reconsider |
@@ -152,7 +201,7 @@ and [Metaflow checks](../knowledge/metaflow/sources.md#kedro-integration-trial).
 | [Prefect](../knowledge/kedro/deployment.md#what-do-deployment-integrations-generate) | Dynamic Python control flow and task mapping | That flexibility outweighs adapting the Kedro example and handling Batch job completion. |
 | [AWS Step Functions](../knowledge/metaflow/production.md) | Coordination survives the launching machine | Unattended completion matters. The 2.19.41 integration rejects conditional transitions such as the trial’s empty branch. Deploying that flow would require a change. |
 | [MLflow](../knowledge/mlflow/ml-tracking.md#which-run-should-i-compare) | Searchable metrics, parameters and artifacts across experiments | Repeated comparisons on identified datasets justify tracking the extra records. |
-| Dagster | An open question about combining asset review and orchestration | Evaluation deliberately postponed. No comparative verdict yet. |
+| [Dagster](#could-dagster-own-both-plans) | One project for lineage, step attempts and recovery | Reviewers can follow the linked views and verify historical inputs. Native Batch placement is optional or maintaining a Batch integration is worthwhile. |
 
 The most useful next test is a small run that crosses one real worker
 boundary. Change a parameter, exercise empty and failed inputs, and compare

@@ -53,3 +53,6 @@ in the [directory of library integrations](connect-directory.md).
 - [Move an existing workflow](migration.md). Separately check [what happens to stored data, run history and automation](move-history.md).
 - [Check compatibility and upgrade](releases.md). Consult the [source coverage and limitations](sources.md)
   for the edition, gaps and evidence behind these guides.
+
+For a comparison with Kedro-Viz and Metaflow, see
+[Could Dagster own both plans?](../../investigations/kedro-metaflow-integration.md#could-dagster-own-both-plans).

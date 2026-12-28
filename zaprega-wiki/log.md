@@ -188,3 +188,10 @@ Recorded a [provisional split between pipeline design, orchestration and experim
 Added the [Dagster guide](knowledge/dagster/index.md) and [manual coverage](knowledge/dagster/sources.md).
 [Local checks](knowledge/dagster/trial.md) traced one result across two graph views,
 distinguished an empty event from a newer sample and recovered failed work.
+
+## 2026-12-28 · Comparing Dagster with Kedro and Metaflow
+
+The [integration investigation](investigations/kedro-metaflow-integration.md#could-dagster-own-both-plans)
+weighs a shared definition and integrated recovery against switching graph
+views and taking responsibility for Batch placement. The
+[Dagster trial](knowledge/dagster/trial.md) records the local evidence.
