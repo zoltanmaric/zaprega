@@ -26,3 +26,32 @@ The audit revisited the 1.8.0 [factory guide](https://docs.kedro.org/en/1.8.0/ca
 - [IncrementalDataset 10.0.0](https://pypi.org/project/kedro-datasets/10.0.0/) — In the release's `_list_partitions` and `confirm`, the custom comparator filters candidates and confirmation selects the last sorted path. A fresh adapter confirmed the repeated load with numeric comparison.
 
 The [design choices](pipelines.md#how-to-design-a-kedro-project) combine Kedro’s [grouping guidance](https://docs.kedro.org/en/1.8.0/deploy/nodes_grouping/) with its [multi-tag slicing example](https://docs.kedro.org/en/1.8.0/build/slice_a_pipeline/). The separate [Kedro-Viz manual](https://docs.kedro.org/projects/kedro-viz/en/stable/kedro-viz_visualisation/#visualise-layers) describes dataset layers. This follow-up checked the published guidance without running Viz.
+
+## Distributed execution checks
+
+A targeted reading of the 1.8.0 documentation tree, CLI and session
+implementation found the distributed recipe and platform examples linked
+in [deployment](deployment.md#who-selects-the-runner). Searches of GitHub
+and PyPI on 28 December 2026 found comparisons but no maintained Kedro
+to Metaflow converter. The package names `kedro-metaflow` and
+`metaflow-kedro` returned no PyPI records. This does not exclude other
+integrations. The [Equilibrium Energy account](https://www.anaconda.com/blog/climate-tech-ml-ai-metaflow)
+reports evaluating both tools and choosing Metaflow. It does not describe
+combining them. The comparison checked the published Kedro-Airflow 0.11.0
+wheel template, the Prefect 2 recipe and current provider documentation.
+Neither scheduler ran in the experiment.
+
+A Python 3.13 check used a two-node Kedro 1.8.0 pipeline with one intermediate
+configured as a custom subclass of `MemoryDataset`. Before resolving the
+entry, `validate_deployment_grouping` returned no errors. After accessing
+`catalog[name]` it returned `ephemeral_boundary`. Saving 7 made it readable
+in that catalog only. A second catalog from the same configuration reported
+no value. The [dataset inspection code](https://github.com/kedro-org/kedro/blob/1.8.0/kedro/inspection/grouping.py#L177-L274)
+distinguishes a dataset object from a configuration. This reproduced the
+class-resolution issue seen in the [five-graph trial](../../investigations/pipeline-execution.md#what-the-experiments-established).
+
+With Kedro 1.8.0 and Kedro-Viz 12.6.0, a named three-node sequential
+pipeline wrote three completion events. A separate ThreadRunner run
+warned and produced no event file. The check inspected the file and
+[selection predicate](https://github.com/kedro-org/kedro-viz/blob/v12.6.0/src/kedro_viz/integrations/kedro/hooks_utils.py#L132-L189).
+It did not verify rendering for partial runs.

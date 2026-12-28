@@ -9,6 +9,10 @@
 
 [Knowledge log](log.md) — Find when a decision changed and follow the dated entry to the relevant guide, source or experiment across the wiki.
 
+## Investigations
+
+- [One logical plan, two places to run it](investigations/pipeline-execution.md) — How can reviewers trust a pipeline graph when the work runs in parallel? Compare local and AWS execution, read the recovery tests and find the provisional split between Kedro, Metaflow and MLflow.
+
 ## Guides
 
 These guides combine several sources to answer an engineering question. For one author's framework or a tool's behaviour, start with the [source collections](#knowledge).

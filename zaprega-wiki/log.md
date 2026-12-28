@@ -178,3 +178,7 @@ Recorded [where readers start README commands](sources/rule-provenance.md#readme
 ## 2026-12-28 · Metaflow workflows
 
 Added the [Metaflow guide](knowledge/metaflow/index.md) and [manual coverage](knowledge/metaflow/sources.md). A local run showed why resuming from the first step still uses the original file input and parameter.
+
+## 2026-12-28 · Logical plans and physical execution plans
+
+Recorded a [provisional split between pipeline design, orchestration and experiment tracking](investigations/pipeline-execution.md). Linked the [Kedro dataset and Viz checks](knowledge/kedro/sources.md#distributed-execution-checks), [Metaflow recovery and packaging trial](knowledge/metaflow/sources.md#kedro-integration-trial) and [MLflow comparison guidance](knowledge/mlflow/ml-tracking.md#which-run-should-i-compare).

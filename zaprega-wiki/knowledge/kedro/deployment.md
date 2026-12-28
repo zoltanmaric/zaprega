@@ -16,6 +16,8 @@ The grouping guide says only one namespace can run at a time, but its own exampl
 
 Use the deployment environment’s catalog and match the scheduler’s task boundaries. `validate_deployment_grouping(pipeline, catalog)` checks namespace groups by default. Pass `group_by=None` for one task per node or `groups=actual_groups` for a custom partition. Two nodes can safely share an in-memory intermediate inside one namespace task and lose it when scheduled separately. The check resolves catalog configuration and factory patterns without loading data or importing dataset classes. It reports issues but does not stop deployment. `raise_if_failed()` raises on errors, while warnings need separate attention. A passing result is not proof of storage access, valid credentials, data availability, or a successful run. [Grouping guide](https://docs.kedro.org/en/1.8.0/deploy/nodes_grouping/).
 
+Custom subclasses can escape the first check. In a [two-node test](sources.md#distributed-execution-checks), resolving the custom dataset with `catalog[name]` exposed an in-memory boundary. Check the actual consumer in a fresh catalog before relying on a saved preview.
+
 | Code | Severity | Meaning |
 | --- | --- | --- |
 | `invalid_grouping` | error | Missing, repeated, unknown or empty group membership, or duplicate group names. Other checks are skipped. |
@@ -31,3 +33,47 @@ For the platform recipes, plugin names and release-specific caveats, see the [Ke
 [Kedro-Docker 0.7.0](../../literature/kedro-docker-release.md) can build an image for selected pipelines. Its generated Dockerfile installs from uv or requirements files. A project that uses another dependency lock needs a build that consumes that lock.
 
 [Kedro AzureML Pipeline](../../literature/kedro-azureml-pipeline-package.md) defines named jobs that reuse the same pipeline selection and compute settings for manual and scheduled submissions. It translates Kedro nodes into Azure ML steps. Review the resulting task boundaries and the datasets those steps exchange.
+
+## Who selects the runner?
+
+In Kedro 1.8.0, `--env` selects session configuration. The CLI constructs
+the runner separately from `--runner` and `--runner-params`. It defaults to
+`SequentialRunner`. Naming an environment `aws` has no built-in scheduling
+effect. The [CLI](https://github.com/kedro-org/kedro/blob/1.8.0/kedro/framework/cli/project.py#L291-L320)
+passes the runner to the session. The [session](https://github.com/kedro-org/kedro/blob/1.8.0/kedro/framework/session/session.py#L398-L449)
+passes the filtered pipeline, catalog, hooks, run ID and missing-output
+option to the runner. A remote process still needs its own project and
+effective configuration.
+
+The [AWS Batch recipe](https://docs.kedro.org/en/1.8.0/deploy/supported-platforms/aws_batch/)
+builds a custom runner to submit named groups from a driver. Batch can
+[order jobs by prerequisites](https://docs.aws.amazon.com/batch/latest/userguide/job_dependencies.html),
+[run arrays](https://docs.aws.amazon.com/batch/latest/userguide/array_jobs.html)
+and [retry failed attempts](https://docs.aws.amazon.com/batch/latest/userguide/job_retries.html).
+When a prerequisite fails permanently, dependent jobs fail too. Repeating
+just the invalid part of a historical workflow after a code change requires
+a record of inputs, completed outputs and dependencies. See
+[Batch job search](https://docs.aws.amazon.com/batch/latest/userguide/searching-filtering-jobs.html)
+for queue scope and the seven-day limit on searches for finished jobs.
+
+## What do deployment integrations generate?
+
+- [Kedro-Airflow](https://docs.kedro.org/en/stable/deploy/supported-platforms/airflow/)
+  generates tasks per node, with grouping by memory or namespace. The
+  [0.11.0 template](https://pypi.org/project/kedro-airflow/0.11.0/)
+  calls a Kedro session inside each task. Sending that work to Batch
+  requires a further choice of execution environment or operator.
+  Airflow’s [BatchOperator](https://airflow.apache.org/docs/apache-airflow-providers-amazon/stable/_api/airflow/providers/amazon/aws/operators/batch/index.html)
+  can wait for completion. [Backfills](https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/backfill.html)
+  create runs for past scheduled intervals.
+- The [Kedro 1.8.0 Prefect example](https://docs.kedro.org/en/1.8.0/deploy/supported-platforms/prefect/)
+  builds a Prefect 2 flow with a script. Check the [migration from
+  Deployment.build_from_flow to flow.deploy](https://www.prefect.io/docs/v3/how-to-guides/migrate/upgrade-agents-to-workers)
+  for Prefect 3. [Task mapping](https://www.prefect.io/docs/v3/concepts/task-runners)
+  submits work concurrently. The [AWS Batch submission helper](https://reference.prefect.io/prefect_aws/batch/)
+  returns a job ID. A caller that needs the result must also follow completion.
+- The [distributed guide](https://docs.kedro.org/en/1.8.0/deploy/distributed/)
+  describes converting dependencies and selecting node groups. The
+  [source check](sources.md#distributed-execution-checks) found no dedicated
+  Metaflow integration in Kedro 1.8.0. See the [two-plan investigation](../../investigations/pipeline-execution.md)
+  for the tradeoff between explicit orchestration and generation.

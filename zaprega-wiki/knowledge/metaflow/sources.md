@@ -83,3 +83,36 @@ a selected SQL file and Python under a symlink and omitted an unselected text
 file. With a simulated AWS client, the Batch plugin accepted an 80 GiB disk
 request for Fargate and Fargate Spot and rejected it for EC2 and EC2 Spot.
 A colon inside a log option value survived parsing.
+
+## Kedro integration trial
+
+A local Python 3.13 project paired Metaflow 2.19.41 with Kedro 1.8.0.
+A Kedro node used [Runner](https://docs.metaflow.org/metaflow/managing-flows/runner)
+to launch a static flow. Each foreach worker opened a new session and ran
+a registered three-node pipeline computing twice the input plus three times
+the input. The join collected the results. A separate failure test logged
+each worker input. The Client API showed two tasks with origin paths on
+resume. Only the failed input appeared again in the log. An empty input
+list failed in the caller. A nonempty list with no positive values took
+an explicit empty branch and produced an empty result.
+
+A [flow mutator](https://docs.metaflow.org/metaflow/composing-flows/mutators)
+read the placement configuration and added Batch only to the worker.
+The local configuration attached no Batch decorators. The AWS test stopped
+at `check` with an unused S3 root. It did not contact a queue or start
+a container. The [Batch decorator](https://github.com/Netflix/metaflow/blob/e00d81e3bbdab78da7b289f37f680d1ea8a960b8/metaflow/plugins/aws/batch/batch_decorator.py#L210-L240)
+requires an S3 datastore.
+
+A separate structural test generated Python source with one empty step per
+Kedro namespace group, plus start and end. Five graphs had 2, 5, 4, 4 and 1
+groups respectively. The second and fourth raised `IndexError` in the
+[join check](https://github.com/Netflix/metaflow/blob/e00d81e3bbdab78da7b289f37f680d1ea8a960b8/metaflow/lint.py#L321-L364).
+A minimal shape to consider is A feeding B and C, with B also feeding C.
+Removing the direct A to C transition preserves ordering through B.
+Both revised graphs passed. No task bodies, data transfers or general
+translation algorithm were validated by these checks.
+
+The [archive test](environments.md#starting-a-kedro-worker) used
+`package save`, a fresh directory per extraction and the same installed
+dependencies in a new interpreter. It verified the value 35 for input 7
+with both packaged environments. See the [decision and limits](../../investigations/pipeline-execution.md).

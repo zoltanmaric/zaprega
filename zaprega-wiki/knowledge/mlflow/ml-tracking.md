@@ -44,3 +44,20 @@ Ranking still returns a winner when every model is poor. Use `mlflow.models.eval
 ## Can I score predictions after the labels arrive?
 
 Join outcomes to the original predictions by request ID. Pass the aligned columns as `targets` and `predictions` to `mlflow.data.from_pandas`. Then call [`mlflow.models.evaluate`](https://mlflow.org/docs/latest/ml/dataset/#integration-with-mlflow-evaluate) on that dataset without supplying a model. Rerunning the current alias instead would score a potentially different deployment.
+
+## Which run should I compare?
+
+A scheduler’s successful retry answers whether a task completed. To compare
+two configurations, choose the same evaluation inputs and metric definition.
+Record their revisions alongside the settings, score and output reference
+in [MLflow Tracking](https://mlflow.org/docs/latest/tracking/index.html).
+When another system launches the work, keep its execution identifier as a
+tag. A Metaflow resume creates a new run and may reuse earlier tasks.
+Decide whether the comparison needs a new measurement before counting that
+resume as another trial.
+
+The [Kedro integration](../kedro/development.md#tracking-experiments-and-serving-results)
+can log parameters and saved artifacts. Identify unchanged input versions
+explicitly. A link to an artifact alone does not establish which input
+produced it. See [the workflow investigation](../../investigations/pipeline-execution.md)
+for when to introduce a separate experiment history.
