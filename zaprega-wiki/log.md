@@ -171,6 +171,10 @@ Recorded the [owner’s review preferences](sources/rule-provenance.md#correctio
 
 Recorded the owner’s [Python layout preferences](sources/rule-provenance.md#python-layout).
 
+## 2026-12-28 · README working directory
+
+Recorded [where readers start README commands](sources/rule-provenance.md#readme-working-directory) to avoid redundant directory changes.
+
 ## 2026-12-28 · Metaflow workflows
 
 Added the [Metaflow guide](knowledge/metaflow/index.md) and [manual coverage](knowledge/metaflow/sources.md). A local run showed why resuming from the first step still uses the original file input and parameter.
