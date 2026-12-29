@@ -209,3 +209,7 @@ Recorded [why agents use focused local checks and CI checks all flows](sources/r
 ## 2026-12-28 · Local Docker build cache cleanup
 
 Recorded the owner's [permission to prune unused build cache](sources/rule-provenance.md#remove-dangling-docker-images) when a local Docker task needs disk space.
+
+## 2026-12-29 · Checklist sign-off
+
+Recorded [who posts the checklist before human review](sources/rule-provenance.md#checklist-sign-off-before-human-review).

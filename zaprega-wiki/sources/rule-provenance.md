@@ -130,3 +130,10 @@ Python checks to CI. The owner chose shared Ruff correctness rules, project
 mypy targets and errors-only Pylint for every Metaflow flow. A manually
 maintained list could miss new flows. The [CI actions](../../README.md#python-style)
 keep project dependencies and exceptions under consumer control.
+
+## Checklist sign-off before human review
+
+On 2026-12-29 the owner reported repeated handoffs that left checklist
+sign-off to the human after independent review. The owner directed the
+lead to publish Goldfish’s acceptance and verify the checklist and CI
+before [handing the PR to a human](../../.apm/skills/pull-request/SKILL.md#lifecycle-protocol).
