@@ -13,7 +13,7 @@ Use domain types in public operations. When a name needs an explanation, say wha
 
 In Python, type every table input and output with a named Pandera schema and every structured record with a Pydantic model. Use these types in function signatures. Define the row, column types, keys and required relationships. Prefer pandas for new tables. Introduce Polars when measured performance gains on a critical path justify it.
 
-Validate data at entry and when a transformation produces a new or changed value. Pass validated values on without repeating checks on unchanged data. Keep raw dictionaries and untyped frames local to parsing or transformation. Serialize at storage and transport boundaries. Keep simple primitives when they express the full meaning and preserve native artifacts.
+Require fields that determine meaning. Report missing or invalid values at entry. Validate inputs and new or changed outputs at runtime. An annotation or cast alone performs no validation. Pass validated values on without repeating checks on unchanged data. Keep raw dictionaries and untyped frames local to parsing or transformation. Serialize at storage and transport boundaries. Keep simple primitives when they express the full meaning and preserve native artifacts.
 
 For multiple Kedro outputs, prefer a `TypedDict` over a positional tuple. Use a Pandera-typed frame or a Pydantic model for each nonprimitive value, including a model for a file reference. Leave the outer mapping unwrapped.
 
