@@ -20,3 +20,5 @@ jobs:
       - uses: ./.github/actions/python-style
       - name: Test flow checks
         run: python -m unittest discover -s .github/actions/python-checks -v
+      - name: Test mypy policy
+        run: python -m unittest discover -s .github/actions/mypy-policy -v

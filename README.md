@@ -104,6 +104,31 @@ After checkout and Python setup on Linux, consumers can run the style action
 with a pinned Zaprega revision. To narrow the file set, pass the path of a
 NUL-separated file list as `files`. Copy the Ruff configuration for local use.
 
+### Mypy for Pydantic and Pandera
+
+Run the [mypy policy action](.github/actions/mypy-policy/action.yml) with
+Python 3.11 or later. Set `config` to the same `pyproject.toml` or `mypy.ini`
+that the project's mypy command reads. The action checks these explicit
+global settings. Each project chooses its files and module overrides.
+
+```toml
+[tool.mypy]
+plugins = ["pydantic.mypy", "pandera.mypy"]
+disallow_untyped_defs = true
+check_untyped_defs = true
+warn_unused_ignores = true
+
+[tool.pydantic-mypy]
+init_typed = true
+warn_required_dynamic_aliases = true
+```
+
+For INI, omit the `tool.` prefix and use a comma-separated plugin list.
+Run mypy separately with both packages installed in the project environment.
+The policy check reads configuration only.
+
+### Project checks
+
 The [project action](.github/actions/python-checks/action.yml) also needs uv.
 Set `project` to a locked project directory with mypy in its development
 dependencies and targets in its mypy configuration. Set `metaflow: 'true'`
