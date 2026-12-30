@@ -12,6 +12,54 @@ A catalog key names a value in the graph. Its entry chooses the adapter that wil
 
 A Kedro timestamp identifies a stored version. A content digest identifies bytes. A record key identifies a member of the dataset. One cannot stand in for the others when answering which input produced a particular result. [Versioning in configuration](https://docs.kedro.org/en/1.8.0/catalog-data/how_to_configure_the_data_catalog/) · [Cache and transcoding examples](https://docs.kedro.org/en/1.8.0/catalog-data/data_catalog_yaml_examples/) · [Catalog in Python](https://docs.kedro.org/en/1.8.0/catalog-data/how_to_access_the_data_catalog_in_code/)
 
+## Type the values of a multi-output node
+
+Kedro uses the [output mapping](pipelines.md) to distribute values. The function
+can return a plain dictionary with a `TypedDict` annotation. Its field names
+match the keys of `outputs`. The catalog names can differ.
+
+```python
+class Outputs(TypedDict):
+    table: DataFrame[Counts]
+    summary: Summary
+    title: str
+```
+
+Here `Counts` is a Pandera schema for a table of nonnegative counts.
+`Summary` is a Pydantic model with a required integer total. The title is a
+string. For a saved report, use a Pydantic reference with its location and
+checksum. The file stays in its native format.
+
+The annotation lets mypy check the shape of the return value. It cannot
+check a count read at runtime. Validate the frame with `Counts.validate` or
+a configured [catalog validator](#enforcing-a-contract). Construct the summary
+as a model. At a JSON boundary, write `summary.model_dump(mode="json")` and
+parse the loaded document with `Summary.model_validate`. A fresh read crosses
+a new boundary even if the producer validated the original value.
+[Local check and limits](sources.md#what-the-checks-establish)
+
+## Keep a report alongside a table
+
+A tool produces measurements for another calculation and an HTML report for a reader.
+Give each its own [node output](pipelines.md). The following adapter test compared
+serialized values. It tested an existing Polars adapter and made no performance
+comparison. Use pandas by default for new tables.
+
+| Catalog name | Value and adapter | What a fresh reader recovered in a local test |
+| --- | --- | --- |
+| `results` | Polars frame via `polars.EagerPolarsDataset` with `file_format: parquet` | The same row and a table preview |
+| `summary` | Counts via `json.JSONDataset` | The same document and a JSON preview |
+| `html` | Self-contained HTML via `text.TextDataset` | The same string. This adapter had no `preview()` method. |
+
+A text adapter only saves the string. If the HTML links to local images or styles,
+publish the files together with their relative paths intact. Keep an original ZIP
+when the tool supplies one. A temporary worker path stops working when the worker
+exits. Pass a reference once the reader can reach the durable copy.
+
+Reopen each promised output from a fresh catalog and compare it with the original
+value. Check [preview support](previews.md#check-saved-previews-in-ci) separately.
+See the [test versions and limits](sources.md#what-the-checks-establish).
+
 ## Finding the effective entry
 
 When many graph datasets follow one naming convention, use a dataset factory instead of generating catalog entries in Python. A pattern such as `outputs.{name}` can reuse `{name}` in its filepath and other configuration values. Use an explicit entry for an exception, such as a different path for `outputs.special`. Explicit entries take precedence. [Factory guide](https://docs.kedro.org/en/1.8.0/catalog-data/how_to_use_dataset_factories/) · [Release check](sources.md#capability-audit)

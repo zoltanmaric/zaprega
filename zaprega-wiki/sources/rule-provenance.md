@@ -155,3 +155,11 @@ volumes when the behavior under test depends on volume.
 ## Dataset handoffs
 
 On 2026-12-30 the owner asked Zaprega to share [pipeline defaults](../../.apm/instructions/pipelines.instructions.md) across projects. Review which handoffs consumers need before choosing what to save. The owner chose Parquet for collections and JSON for documents, with exceptions for native formats and other consumer needs. The owner clarified that repeating identifiers and context can make a record easier to understand or process independently and avoid unnecessary joins. The owner also asked to distinguish small, readable values from large or opaque payloads that readers can reference.
+
+The owner asked to preserve rich tool reports and use stock Kedro adapters where they fit. A tool can produce both structured data and an independently useful report. The format defaults allow both, even when Kedro-Viz cannot preview the report.
+
+The first draft of [#80](https://github.com/zoltanmaric/zaprega/pull/80) changed the general pipeline instructions and left the Kedro skill unchanged. The owner asked for a review of the whole skill against the [Kedro guide](../knowledge/kedro/index.md). Keep the actions in the [skill](../../.apm/skills/kedro/SKILL.md) and link each decision to its explanation, examples and evidence in the guide.
+
+The owner asked to share [Python data contracts](../../.apm/instructions/implementation-boundaries.instructions.md) across projects and repeat the boundary checks in the Kedro skill. Use Pandera for tables and Pydantic for structured values. Prefer pandas for new tables to support the owner's mypy workflow. Introduce Polars when measured gains on a critical path justify it. For [multiple node outputs](../knowledge/kedro/catalog.md#type-the-values-of-a-multi-output-node), the owner chose a bare `TypedDict` with independently typed values.
+
+The owner also asked to require fields that determine meaning and report invalid inputs where they enter. Use [fixtures](../../.apm/instructions/testing.instructions.md) that match the input contract of the operation under test. Exercise conversions through production code so test setup cannot hide a broken conversion.
