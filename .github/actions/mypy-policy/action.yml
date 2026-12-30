@@ -1,0 +1,13 @@
+name: Check mypy policy
+description: Verify the shared Pydantic and Pandera settings before running mypy
+inputs:
+  config:
+    description: Path to the project's pyproject.toml or mypy.ini
+    required: true
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        CONFIG: ${{ inputs.config }}
+      run: python3 "$GITHUB_ACTION_PATH/check_policy.py" "$CONFIG"
