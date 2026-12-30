@@ -9,6 +9,8 @@ For a product’s core pipelines, make the executable graph reachable from the p
 
 Write Kedro nodes and configuration vertically, with trailing commas. Keep simple expressions compact.
 
-Before mapping each existing dataset to a new one, ask which handoffs you can merge, remove or reroute. Keep intermediate calculations in memory when no consumer needs a saved copy. Keep records self-contained when repeating identifiers or context improves clarity, avoids unnecessary joins or enables independent processing. Avoid copying entire upstream results without a concrete benefit.
+Before mapping each existing dataset to a new one, ask which handoffs you can merge, remove or reroute. Keep intermediate calculations in memory when no consumer needs a saved copy.
+
+Repeat small, readable values such as identifiers, names, counts and measurements when they help readers, avoid unnecessary joins or enable independent processing. Store large or opaque payloads, such as sequences and binary objects, once and reference them. Avoid copying entire upstream results without a concrete benefit.
 
 Prefer Parquet for collections of observations, measurements, decisions and results. Prefer JSON for individual documents, configuration, provenance and publication manifests. Preserve original files in their native formats. Keep outputs in native formats when consumers require them. Use other approaches when a specific need justifies them.
