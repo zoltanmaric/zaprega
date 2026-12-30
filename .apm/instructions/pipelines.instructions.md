@@ -9,6 +9,8 @@ For a product’s core pipelines, make the executable graph reachable from the p
 
 Name Kedro objects for what they produce. Use `_node` for one node, `_nodes` for a collection and `_pipeline` for a pipeline. In an explicit registry, build each pipeline once before returning the mapping so each alias points to a named pipeline.
 
+Where practical, use the same domain name for a Kedro dataset, its node input parameter and its Pandera schema. For example, pass `delivery_outcomes` as `delivery_outcomes: DataFrame[DeliveryOutcomes]`.
+
 Write Kedro nodes and configuration vertically, with trailing commas. Keep simple expressions compact.
 
 Before mapping each existing dataset to a new one, ask which handoffs you can merge, remove or reroute. Keep intermediate calculations in memory when no consumer needs a saved copy.

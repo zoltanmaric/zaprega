@@ -9,7 +9,7 @@ When naming or changing a domain concept, consult the component vocabulary linke
 
 Name modules for the responsibility they own so readers can predict their contents. Name variables for what they represent in the domain. Prefer specific names over modules like `utils.py` or `models.py` and variables like `data` or `results`. Prefix private Python helpers with `_` and put them after public functions.
 
-When naming a table or collection, describe what one row or item represents to its consumer. Name that entity or relationship. If competing names imply different units, use an example that distinguishes them, such as one record with several matches.
+Name a table or collection for what one row or item represents to its consumer. Prefer the plural of that entity or relationship. If competing names imply different units, use an example that distinguishes them, such as one record with several matches. If rows include failed or skipped attempts, name the outcomes explicitly.
 
 Use domain types in public operations. When a name needs an explanation, say what the value represents at the call site. Check whether an existing domain type expresses that meaning before refining the name. Decode external values at entry and exercise that entry point. Inspect the value reaching the consumer. For configurable inputs, exercise defaults and overrides where supported. Use named fields for distinct results and a schema for tables with a known shape.
 

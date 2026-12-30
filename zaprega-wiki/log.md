@@ -229,3 +229,7 @@ Recorded the [owner’s naming and docstring guidance](sources/rule-provenance.m
 ## 2026-12-30 · Dataset round trips
 
 Recorded the [owner’s handoff rule](sources/rule-provenance.md#dataset-handoffs) and updated the [Kedro skill](../.apm/skills/kedro/SKILL.md) to check types on fresh reads and inspect saved intermediate results directly.
+
+## 2026-12-30 · Name tables for their rows
+
+Recorded the [owner’s naming preference](sources/rule-provenance.md#docstrings-and-domain-names) for tables and their corresponding Kedro inputs and Pandera schemas.
