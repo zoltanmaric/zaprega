@@ -213,3 +213,7 @@ Recorded the owner's [permission to prune unused build cache](sources/rule-prove
 ## 2026-12-29 · Checklist sign-off
 
 Recorded [who posts the checklist before human review](sources/rule-provenance.md#checklist-sign-off-before-human-review).
+
+## 2026-12-30 · CI feedback time and test scope
+
+Recorded the owner's [CI timing and test coverage guidance](sources/rule-provenance.md#ci-feedback-time-and-test-scope).

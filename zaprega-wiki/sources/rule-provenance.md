@@ -137,3 +137,17 @@ On 2026-12-29 the owner reported repeated handoffs that left checklist
 sign-off to the human after independent review. The owner directed the
 lead to publish Goldfish’s acceptance and verify the checklist and CI
 before [handing the PR to a human](../../.apm/skills/pull-request/SKILL.md#lifecycle-protocol).
+
+## CI feedback time and test scope
+
+On 2026-12-30 the owner asked to measure elapsed time until all relevant CI
+results are available, before and after a workflow change. Run independent
+checks in parallel when the time saved justifies the runner minutes and setup
+cost. Avoid repeating unaffected checks. Remove redundant work and investigate
+slow tests before adding infrastructure, caches or parallelism. Keep meaningful
+coverage. [CI workflow instructions](../../.apm/instructions/ci-workflows.instructions.md)
+
+The owner also asked to use the smallest representative fixtures, with real
+examples when practical. Exercise pure decisions directly and use full data
+volumes when the behavior under test depends on volume.
+[Testing instructions](../../.apm/instructions/testing.instructions.md)
