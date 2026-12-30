@@ -174,3 +174,9 @@ guessing what a row contained. “Link each order to its inspection report”
 illustrates the level of detail a reader needs. The owner also flagged a
 generic “list pairs” step that never said what was paired. Use domain names
 in code and keep the first sentence useful when read on its own.
+
+On 2026-12-30 the owner asked for plural table names that tell readers
+what one row represents. A table of attempted deliveries can include failed
+or skipped attempts. Calling the rows delivery outcomes makes that clear.
+The owner also asked to keep the same domain name in the Kedro graph,
+the node signature and the Pandera schema where practical.
