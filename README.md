@@ -28,6 +28,12 @@ workflow rules in `.github/workflows/AGENTS.md`. Keep the generated scope
 headings, local clauses, and one copy of each shared rule. Review the diff
 and repeat these steps when updating the package.
 
+[Codex loads instructions](https://developers.openai.com/codex/guides/agents-md/)
+from the project root down to its starting directory. More specific instructions
+take precedence when rules conflict. A session started at the root can miss
+nested rules. For a root session that edits workflows, ask Codex to read
+`.github/workflows/AGENTS.md` explicitly.
+
 If Claude uses `CLAUDE.md` to import the rules, keep the `@AGENTS.md` import at
 each corresponding path and preserve any local Claude instructions. If both
 agents read `AGENTS.md` directly, leave the generated imports in scratch. For a
