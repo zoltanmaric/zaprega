@@ -40,9 +40,18 @@ defaults and supported overrides through the real configuration boundary.
 Inspect the values that reach the node.
 [Effective configuration](../../../zaprega-wiki/knowledge/kedro/projects.md#which-configuration-did-the-run-see)
 
-Give independently consumed results and reports separate named outputs.
-For example, return a `TypedDict` and map its keys to catalog names in
-`outputs`. Keep a rich report in its native format. If the worker’s files
+Type every node input and output. Use a named Pandera schema for each table
+and a Pydantic model for each structured record. Validate incoming data and
+new results at runtime. Reuse unchanged validated values. Check the actual
+path through a node or catalog, including paths that bypass the catalog.
+
+For multiple outputs, prefer a `TypedDict` over a positional tuple. Map its
+keys to dataset names in `outputs`. Each value is a primitive, a Pandera-typed
+frame or a Pydantic model. Leave the mapping itself unwrapped.
+[Typed outputs and runtime checks](../../../zaprega-wiki/knowledge/kedro/catalog.md#type-the-values-of-a-multi-output-node)
+
+Use a Pydantic reference for a native file in that mapping.
+Keep a rich report in its native format. If the worker’s files
 are temporary, publish the report with its assets before handing off a reference.
 [Table and report example](../../../zaprega-wiki/knowledge/kedro/catalog.md#keep-a-report-alongside-a-table) · [Task boundaries](../../../zaprega-wiki/knowledge/kedro/deployment.md#choose-and-validate-task-boundaries)
 

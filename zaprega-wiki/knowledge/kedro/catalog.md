@@ -12,11 +12,38 @@ A catalog key names a value in the graph. Its entry chooses the adapter that wil
 
 A Kedro timestamp identifies a stored version. A content digest identifies bytes. A record key identifies a member of the dataset. One cannot stand in for the others when answering which input produced a particular result. [Versioning in configuration](https://docs.kedro.org/en/1.8.0/catalog-data/how_to_configure_the_data_catalog/) · [Cache and transcoding examples](https://docs.kedro.org/en/1.8.0/catalog-data/data_catalog_yaml_examples/) · [Catalog in Python](https://docs.kedro.org/en/1.8.0/catalog-data/how_to_access_the_data_catalog_in_code/)
 
+## Type the values of a multi-output node
+
+Kedro uses the [output mapping](pipelines.md) to distribute values. The function
+can return a plain dictionary with a `TypedDict` annotation. Its field names
+match the keys of `outputs`. The catalog names can differ.
+
+```python
+class Outputs(TypedDict):
+    table: DataFrame[Counts]
+    summary: Summary
+    title: str
+```
+
+Here `Counts` is a Pandera schema for a table of nonnegative counts.
+`Summary` is a Pydantic model with a required integer total. The title is a
+string. For a saved report, use a Pydantic reference with its location and
+checksum. The file stays in its native format.
+
+The annotation lets mypy check the shape of the return value. It cannot
+check a count read at runtime. Validate the frame with `Counts.validate` or
+a configured [catalog validator](#enforcing-a-contract). Construct the summary
+as a model. At a JSON boundary, write `summary.model_dump(mode="json")` and
+parse the loaded document with `Summary.model_validate`. A fresh read crosses
+a new boundary even if the producer validated the original value.
+[Local check and limits](sources.md#what-the-checks-establish)
+
 ## Keep a report alongside a table
 
 A tool produces measurements for another calculation and an HTML report for a reader.
-Give each its own [node output](pipelines.md). For example, return a dictionary with
-keys `table`, `metadata` and `report`. Map them to three catalog names in `outputs`.
+Give each its own [node output](pipelines.md). The following adapter test compared
+serialized values. It tested an existing Polars adapter and made no performance
+comparison. Use pandas by default for new tables.
 
 | Catalog name | Value and adapter | What a fresh reader recovered in a local test |
 | --- | --- | --- |

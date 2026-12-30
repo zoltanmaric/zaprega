@@ -8,6 +8,7 @@ The revisit compared the original paths with the [versioned sitemap](https://doc
 
 ## What the checks establish
 
+- [Typed outputs](catalog.md#type-the-values-of-a-multi-output-node) used Kedro 1.8.0, pandas 3.1.2, Pandera 0.36.0 and Pydantic 2.14.4. A synthetic node returned a frame, a summary and a string. Strict mypy 2.4.1 with the Pandera plugin accepted the function. Runtime checks rejected a negative count and a missing total. A fresh local catalog reloaded Parquet and JSON for explicit validation. This check did not compare backends.
 - [Three named outputs](catalog.md#keep-a-report-alongside-a-table) used Kedro 1.8.0, [kedro-datasets 10.0.0](https://pypi.org/project/kedro-datasets/10.0.0/) and Polars 2.0.0. A synthetic node returned a typed dictionary with one row, a count and a short HTML string. The check saved each value locally, reopened it through a new catalog and called available preview methods. It did not test browser rendering, remote access, bundled assets or byte preservation.
 
 - [Batch replay](tracing.md#worked-batch-trace) separates the effect of replacing an archive from changing a cutoff. The original two-process check used versioned adapters from `kedro-datasets` 10.0.0.

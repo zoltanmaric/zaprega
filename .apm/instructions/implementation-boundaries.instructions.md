@@ -11,6 +11,12 @@ When naming a table or collection, describe what one row or item represents to i
 
 Use domain types in public operations. When a name needs an explanation, say what the value represents at the call site. Check whether an existing domain type expresses that meaning before refining the name. Decode external values at entry and exercise that entry point. Inspect the value reaching the consumer. For configurable inputs, exercise defaults and overrides where supported. Use named fields for distinct results and a schema for tables with a known shape.
 
+In Python, type every table input and output with a named Pandera schema and every structured record with a Pydantic model. Use these types in function signatures. Define the row, column types, keys and required relationships. Prefer pandas for new tables. Introduce Polars when measured performance gains on a critical path justify it.
+
+Validate data at entry and when a transformation produces a new or changed value. Pass validated values on without repeating checks on unchanged data. Keep raw dictionaries and untyped frames local to parsing or transformation. Serialize at storage and transport boundaries. Keep simple primitives when they express the full meaning and preserve native artifacts.
+
+For multiple Kedro outputs, prefer a `TypedDict` over a positional tuple. Use a Pandera-typed frame or a Pydantic model for each nonprimitive value, including a model for a file reference. Leave the outer mapping unwrapped.
+
 Before adding a project-local extension to a third-party tool, check its stock capabilities and supported configuration. Explain the remaining gap and maintenance cost, and obtain the owner’s agreement before implementing the extension.
 
 Prefer brief disruption over adding complexity to keep an unpublished interface continuously available, unless a dependent workflow requires continuity.
