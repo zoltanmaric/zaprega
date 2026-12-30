@@ -154,4 +154,4 @@ volumes when the behavior under test depends on volume.
 
 ## Dataset handoffs
 
-On 2026-12-30 the owner asked Zaprega to share [pipeline defaults](../../.apm/instructions/pipelines.instructions.md) across projects. Review which handoffs consumers need before choosing what to save. The owner chose Parquet for collections and JSON for documents, with exceptions for native formats and other consumer needs.
+On 2026-12-30 the owner asked Zaprega to share [pipeline defaults](../../.apm/instructions/pipelines.instructions.md) across projects. Review which handoffs consumers need before choosing what to save. The owner chose Parquet for collections and JSON for documents, with exceptions for native formats and other consumer needs. The owner clarified that repeating identifiers and context can make a record easier to understand or process independently and avoid unnecessary joins.
