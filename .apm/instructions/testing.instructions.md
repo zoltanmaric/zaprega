@@ -1,7 +1,11 @@
 ---
-description: Make expected results easy to verify when writing or changing tests.
+description: Choose representative test inputs and make expected results easy to verify.
 applyTo: "**"
 ---
+
+Use the smallest fixture that represents the behavior under test. Prefer a
+small real example when practical. Test pure decisions directly and use full
+data volumes when the behavior depends on volume.
 
 In tests, keep the inputs and calculation that explain the expected result visible together. Prefer a little repetition when a helper would hide the example. Select observations by domain key unless order is under test.
 
