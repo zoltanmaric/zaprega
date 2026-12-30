@@ -44,7 +44,7 @@ Give independently consumed results and reports separate named outputs.
 For example, return a `TypedDict` and map its keys to catalog names in
 `outputs`. Keep a rich report in its native format. If the worker’s files
 are temporary, publish the report with its assets before handing off a reference.
-[Node bindings](../../../zaprega-wiki/knowledge/kedro/pipelines.md) · [Task boundaries](../../../zaprega-wiki/knowledge/kedro/deployment.md#choose-and-validate-task-boundaries)
+[Table and report example](../../../zaprega-wiki/knowledge/kedro/catalog.md#keep-a-report-alongside-a-table) · [Task boundaries](../../../zaprega-wiki/knowledge/kedro/deployment.md#choose-and-validate-task-boundaries)
 
 Prefer a stock `kedro-datasets` adapter that preserves the required value.
 Check the resolved catalog entry and version. Keep transformations in named

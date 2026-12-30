@@ -8,6 +8,8 @@ The revisit compared the original paths with the [versioned sitemap](https://doc
 
 ## What the checks establish
 
+- [Three named outputs](catalog.md#keep-a-report-alongside-a-table) used Kedro 1.8.0, [kedro-datasets 10.0.0](https://pypi.org/project/kedro-datasets/10.0.0/) and Polars 2.0.0. A synthetic node returned a typed dictionary with one row, a count and a short HTML string. The check saved each value locally, reopened it through a new catalog and called available preview methods. It did not test browser rendering, remote access, bundled assets or byte preservation.
+
 - [Batch replay](tracing.md#worked-batch-trace) separates the effect of replacing an archive from changing a cutoff. The original two-process check used versioned adapters from `kedro-datasets` 10.0.0.
 - [Incremental loading](partitions.md#a-late-file-below-the-checkpoint) used fresh 10.0.0 adapters and a local filesystem. A two-node [rejection test](partitions.md#will-a-rejected-file-be-retried) used Kedro 1.8.0’s sequential runner and checked the saved checkpoint and a fresh load. Custom comparisons and remote consistency were outside the checks.
 - [Reruns](execution.md#can-an-existing-result-be-stale) compare the slicing tutorial’s `run_only_missing()` with the 1.8.0 runner’s `only_missing_outputs` argument. An existing output can survive a parameter change.
