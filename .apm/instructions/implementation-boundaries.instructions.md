@@ -23,6 +23,6 @@ Before adding a project-local extension to a third-party tool, check its stock c
 
 Prefer brief disruption over adding complexity to keep an unpublished interface continuously available, unless a dependent workflow requires continuity.
 
-Explain representation choices and the meaning of missing values in the model docstring. Document field conventions on the field. Include units and relevant measurement conditions in quantity names and docstrings. Preserve source column names at entry and explain their units and meaning in the schema. Keep model-specific encodings in model preparation.
+Explain representation choices and the meaning of missing values in the model docstring. Document field-specific conventions in the field’s docstring. Include units and relevant measurement conditions in quantity names and docstrings. Preserve source column names at entry and explain their units and meaning in the schema. Keep model-specific encodings in model preparation.
 
 In Python, prefer explicit keyword arguments wherever supported. Use keyword-only parameters for our functions and dataclasses.
