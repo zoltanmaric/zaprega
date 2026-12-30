@@ -164,6 +164,8 @@ The owner asked to share [Python data contracts](../../.apm/instructions/impleme
 
 The owner also asked to require fields that determine meaning and report invalid inputs where they enter. Use [fixtures](../../.apm/instructions/testing.instructions.md) that match the input contract of the operation under test. Exercise conversions through production code so test setup cannot hide a broken conversion.
 
+The owner asked that saving and loading a dataset preserve its logical type. A catalog adapter that silently turns one domain value into another hides work from the graph. External inputs can have typed references. A node should expose each result it produces. The owner also asked to inspect saved intermediate values independently of later nodes.
+
 ## Docstrings and domain names
 
 On 2026-12-30 the owner asked to adopt Kpler’s naming and docstring rules.

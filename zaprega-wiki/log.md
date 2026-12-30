@@ -225,3 +225,7 @@ Recorded the owner’s [defaults for simplifying handoffs, choosing stock adapte
 ## 2026-12-30 · Docstrings and domain names
 
 Recorded the [owner’s naming and docstring guidance](sources/rule-provenance.md#docstrings-and-domain-names) and aligned the [Kedro registry example](knowledge/kedro/pipelines.md#organising-public-pipelines).
+
+## 2026-12-30 · Dataset round trips
+
+Recorded the [owner’s handoff rule](sources/rule-provenance.md#dataset-handoffs) and updated the [Kedro skill](../.apm/skills/kedro/SKILL.md) to check types on fresh reads and inspect saved intermediate results directly.
