@@ -12,21 +12,27 @@ to `../.agents/skills`. For a new repository, create `.agents/skills` and
 apm install zoltanmaric/zaprega --target codex
 ```
 
-For an existing repository with handwritten root instructions, compile into an
-empty scratch directory. Run these commands from the project root:
+For a consuming repository with handwritten instructions, compile into an
+empty scratch directory. From the consumer's project root, run the following
+commands to list the generated instruction files by relative path.
 
 ```sh
 compiled_rules=$(mktemp -d)
 apm compile --target codex,claude --root "$compiled_rules"
-cat "$compiled_rules/AGENTS.md"
+(cd "$compiled_rules" && find . -type f -name AGENTS.md -print)
 ```
 
-Integrate the generated rule text into the active root `AGENTS.md`, preserving
-local clauses and a single copy of each shared rule. Review the diff. Repeat
-this comparison when updating the package. Consumers where both agents read
-`AGENTS.md` natively need only that file in the checkout; the generated Claude
-import stays in scratch. For a new repo that wants APM to own both root files,
-run `apm compile --target codex,claude` in place instead.
+For each listed `AGENTS.md`, integrate the generated rules at the same relative
+path in the checkout. Create that file if needed. For example, put the CI
+workflow rules in `.github/workflows/AGENTS.md`. Keep the generated scope
+headings, local clauses, and one copy of each shared rule. Review the diff
+and repeat these steps when updating the package.
+
+If Claude uses `CLAUDE.md` to import the rules, keep the `@AGENTS.md` import at
+each corresponding path and preserve any local Claude instructions. If both
+agents read `AGENTS.md` directly, leave the generated imports in scratch. For a
+new repository that wants APM to own the instructions, run
+`apm compile --target codex,claude` in place.
 
 For Zaprega development, run `apm install` in a clean checkout. This
 repository declares both targets. APM 0.39.2 installs into separate
