@@ -220,4 +220,4 @@ Recorded the owner's [CI timing and test coverage guidance](sources/rule-provena
 
 ## 2026-12-30 · Dataset handoffs
 
-Recorded the owner’s [defaults for simplifying handoffs and choosing storage formats](sources/rule-provenance.md#dataset-handoffs).
+Recorded the owner’s [defaults for simplifying handoffs, choosing stock adapters and preserving rich reports](sources/rule-provenance.md#dataset-handoffs).

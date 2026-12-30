@@ -155,3 +155,5 @@ volumes when the behavior under test depends on volume.
 ## Dataset handoffs
 
 On 2026-12-30 the owner asked Zaprega to share [pipeline defaults](../../.apm/instructions/pipelines.instructions.md) across projects. Review which handoffs consumers need before choosing what to save. The owner chose Parquet for collections and JSON for documents, with exceptions for native formats and other consumer needs. The owner clarified that repeating identifiers and context can make a record easier to understand or process independently and avoid unnecessary joins. The owner also asked to distinguish small, readable values from large or opaque payloads that readers can reference.
+
+The owner asked to preserve rich tool reports and use stock Kedro adapters where they fit. A tool can produce both structured data and an independently useful report. The format defaults allow both, even when Kedro-Viz cannot preview the report.
