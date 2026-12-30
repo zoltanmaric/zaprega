@@ -163,3 +163,12 @@ The first draft of [#80](https://github.com/zoltanmaric/zaprega/pull/80) changed
 The owner asked to share [Python data contracts](../../.apm/instructions/implementation-boundaries.instructions.md) across projects and repeat the boundary checks in the Kedro skill. Use Pandera for tables and Pydantic for structured values. Prefer pandas for new tables to support the owner's mypy workflow. Introduce Polars when measured gains on a critical path justify it. For [multiple node outputs](../knowledge/kedro/catalog.md#type-the-values-of-a-multi-output-node), the owner chose a bare `TypedDict` with independently typed values.
 
 The owner also asked to require fields that determine meaning and report invalid inputs where they enter. Use [fixtures](../../.apm/instructions/testing.instructions.md) that match the input contract of the operation under test. Exercise conversions through production code so test setup cannot hide a broken conversion.
+
+## Docstrings and domain names
+
+On 2026-12-30 the owner asked to adopt Kpler’s naming and docstring rules.
+In a graph preview, “Show where the recorded checks belong” left the reader
+guessing what a row contained. “Link each order to its inspection report”
+illustrates the level of detail a reader needs. The owner also flagged a
+generic “list pairs” step that never said what was paired. Use domain names
+in code and keep the first sentence useful when read on its own.

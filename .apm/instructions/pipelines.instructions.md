@@ -7,6 +7,8 @@ Implement new and changed data pipelines with Kedro. Use the Kedro skill and the
 
 For a product’s core pipelines, make the executable graph reachable from the product. When a change affects a visible handoff, use that graph in the reviewer handoff.
 
+Name Kedro objects for what they produce. Use `_node` for one node, `_nodes` for a collection and `_pipeline` for a pipeline. In an explicit registry, build each pipeline once before returning the mapping so each alias points to a named pipeline.
+
 Write Kedro nodes and configuration vertically, with trailing commas. Keep simple expressions compact.
 
 Before mapping each existing dataset to a new one, ask which handoffs you can merge, remove or reroute. Keep intermediate calculations in memory when no consumer needs a saved copy.

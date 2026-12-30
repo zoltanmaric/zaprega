@@ -221,3 +221,7 @@ Recorded the owner's [CI timing and test coverage guidance](sources/rule-provena
 ## 2026-12-30 · Dataset handoffs
 
 Recorded the owner’s [defaults for simplifying handoffs, choosing stock adapters and preserving rich reports](sources/rule-provenance.md#dataset-handoffs). Recorded how to [type and validate multiple outputs](knowledge/kedro/catalog.md#type-the-values-of-a-multi-output-node). Reviewed the [Kedro skill](../.apm/skills/kedro/SKILL.md) against the [Kedro guide](knowledge/kedro/index.md).
+
+## 2026-12-30 · Docstrings and domain names
+
+Recorded the [owner’s naming and docstring guidance](sources/rule-provenance.md#docstrings-and-domain-names) and aligned the [Kedro registry example](knowledge/kedro/pipelines.md#organising-public-pipelines).
