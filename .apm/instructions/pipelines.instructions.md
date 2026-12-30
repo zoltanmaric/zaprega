@@ -8,3 +8,7 @@ Implement new and changed data pipelines with Kedro. Use the Kedro skill and the
 For a product’s core pipelines, make the executable graph reachable from the product. When a change affects a visible handoff, use that graph in the reviewer handoff.
 
 Write Kedro nodes and configuration vertically, with trailing commas. Keep simple expressions compact.
+
+Before mapping each existing dataset to a new one, ask which handoffs you can merge, remove or reroute. Keep intermediate calculations in memory when no consumer needs a saved copy. Avoid embedding a full upstream result in a downstream result when a reference or shared identifier suffices.
+
+Prefer Parquet for collections of observations, measurements, decisions and results. Prefer JSON for individual documents, configuration, provenance and publication manifests. Preserve original files in their native formats. Keep outputs in native formats when consumers require them. Use other approaches when a specific need justifies them.

@@ -217,3 +217,7 @@ Recorded [who posts the checklist before human review](sources/rule-provenance.m
 ## 2026-12-30 · CI feedback time and test scope
 
 Recorded the owner's [CI timing and test coverage guidance](sources/rule-provenance.md#ci-feedback-time-and-test-scope).
+
+## 2026-12-30 · Dataset handoffs
+
+Recorded the owner’s [defaults for simplifying handoffs and choosing storage formats](sources/rule-provenance.md#dataset-handoffs).

@@ -151,3 +151,7 @@ The owner also asked to use the smallest representative fixtures, with real
 examples when practical. Exercise pure decisions directly and use full data
 volumes when the behavior under test depends on volume.
 [Testing instructions](../../.apm/instructions/testing.instructions.md)
+
+## Dataset handoffs
+
+On 2026-12-30 the owner asked Zaprega to share [pipeline defaults](../../.apm/instructions/pipelines.instructions.md) across projects. Review which handoffs consumers need before choosing what to save. The owner chose Parquet for collections and JSON for documents, with exceptions for native formats and other consumer needs.
