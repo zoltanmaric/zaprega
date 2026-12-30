@@ -14,5 +14,3 @@ Before mapping each existing dataset to a new one, ask which handoffs you can me
 Repeat small, readable values such as identifiers, names, counts and measurements when they help readers, avoid unnecessary joins or enable independent processing. Store large or opaque payloads, such as sequences and binary objects, once and reference them. Avoid copying entire upstream results without a concrete benefit.
 
 Prefer Parquet for collections of observations, measurements, decisions and results. Prefer JSON for individual documents, configuration, provenance and publication manifests. Choose other formats when they better serve the reader. Preserve original files and rich tool reports in their native formats.
-
-Prefer stock `kedro-datasets` adapters that meet the consumer’s needs. Give independently consumed results and reports separate named node outputs. Check Kedro-Viz preview support separately from storage support.
