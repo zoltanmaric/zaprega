@@ -44,3 +44,23 @@ init_typed = true
                     "Enable pydantic-mypy.warn_required_dynamic_aliases",
                 ],
             )
+
+    def test_toml_requires_exact_pydantic_keys_and_boolean_values(self) -> None:
+        with TemporaryDirectory() as directory:
+            config = Path(directory) / "pyproject.toml"
+            config.write_text("""[tool.mypy]
+plugins = ["pandera.mypy", "pydantic.mypy"]
+disallow_untyped_defs = true
+check_untyped_defs = true
+warn_unused_ignores = true
+[tool.pydantic-mypy]
+INIT_TYPED = true
+warn_required_dynamic_aliases = "true"
+""")
+            self.assertCountEqual(
+                violations(config=config),
+                [
+                    "Enable pydantic-mypy.init_typed",
+                    "Enable pydantic-mypy.warn_required_dynamic_aliases",
+                ],
+            )

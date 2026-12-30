@@ -14,29 +14,32 @@ REQUIRED = {
 
 def violations(*, config: Path) -> list[str]:
     """List missing plugins and disabled global checks in the project's config."""
-    parser = ConfigParser(interpolation=None)
+    checks = [(section, key) for section, keys in REQUIRED.items() for key in keys]
     with config.open(encoding="utf-8") as source:
         if config.suffix == ".toml":
             sections = tomllib.loads(source.read()).get("tool", {})
-            mypy = sections.get("mypy", {})
-            if isinstance(mypy.get("plugins"), list):
-                mypy["plugins"] = ",".join(mypy["plugins"])
-            parser.read_dict({name: sections.get(name, {}) for name in REQUIRED})
+            plugins = sections.get("mypy", {}).get("plugins", [])
+            disabled = [
+                (section, key)
+                for section, key in checks
+                if sections.get(section, {}).get(key) is not True
+            ]
         else:
+            parser = ConfigParser(interpolation=None)
             parser.read_file(source)
+            plugins = parser.get("mypy", "plugins", fallback="")
+            disabled = [
+                (section, key)
+                for section, key in checks
+                if not parser.getboolean(section, key, fallback=False)
+            ]
 
-    plugins = [
-        name.strip() for name in parser.get("mypy", "plugins", fallback="").split(",")
-    ]
+    if isinstance(plugins, str):
+        plugins = [name.strip() for name in plugins.split(",")]
     errors = [
         f"Add {name} to mypy plugins" for name in sorted(PLUGINS.difference(plugins))
     ]
-    errors.extend(
-        f"Enable {section}.{key}"
-        for section, keys in REQUIRED.items()
-        for key in keys
-        if not parser.getboolean(section, key, fallback=False)
-    )
+    errors.extend(f"Enable {section}.{key}" for section, key in disabled)
     return errors
 
 
