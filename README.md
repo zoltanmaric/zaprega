@@ -103,3 +103,8 @@ Discovery reads Python syntax without importing flow modules. Define flows as
 module-level subclasses with explicit imports. The check follows import aliases
 and unambiguous inheritance across tracked files. Dynamic class creation,
 re-exports and conditional imports can escape discovery.
+
+## Terraform modules
+
+The [AWS Batch budget guard](packages/aws-batch-budget-guard/README.md)
+blocks new jobs and stops outstanding work at two monthly spending thresholds.
